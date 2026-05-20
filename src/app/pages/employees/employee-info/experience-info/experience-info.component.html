@@ -1,0 +1,70 @@
+<div class="row">
+  <form [formGroup]="experienceInfoForm" (ngSubmit)="onSubmit()" #experienceForm="ngForm">
+    <div class="col-lg-12">
+      <nb-card>
+        <nb-card-body>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Organization <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="organization" placeholder="Organization" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Designation <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="designation" placeholder="Designation" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Joining Date</label>
+                <input nbInput fullWidth placeholder="Select Joining Date" [nbDatepicker]="joiningDatepicker"
+                       formControlName="joiningDate">
+                <nb-datepicker #joiningDatepicker></nb-datepicker>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Departure Date</label>
+                <input nbInput fullWidth placeholder="Select Departure Date" [nbDatepicker]="departureDatepicker"
+                       formControlName="departureDate">
+                <nb-datepicker #departureDatepicker></nb-datepicker>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Job Responsiblities</label>
+                <input type="text" nbInput fullWidth formControlName="responsibilities"
+                       placeholder="Job Responsiblities">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Address</label>
+                <input type="text" nbInput fullWidth formControlName="address" placeholder="Address">
+              </div>
+            </div>
+          </div>
+          <button type="submit" nbButton [disabled]="experienceForm.invalid">Submit</button>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </form>
+</div>
+
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header class="info-header">
+        Experience Information
+      </nb-card-header>
+      <ng2-smart-table
+        class="smart-table"
+        [settings]="settings"
+        [source]="source"
+      >
+      </ng2-smart-table>
+    </nb-card>
+  </div>
+</div>

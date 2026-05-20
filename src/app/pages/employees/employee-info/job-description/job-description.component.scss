@@ -1,0 +1,44 @@
+
+.file-button {
+  width: fit-content;
+  background: none !important;
+  border: none !important;
+}
+
+.close-btn {
+  float: right;
+  cursor: pointer;
+}
+
+.required-field {
+  color: red;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.custom-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: none;
+}
+
+.submit-button {
+  background-color: #2d8ac7;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pale-button {
+  background-color: #f0f0f0;
+  color: #ccc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}

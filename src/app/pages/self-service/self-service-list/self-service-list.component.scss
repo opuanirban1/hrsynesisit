@@ -1,0 +1,756 @@
+.body-Heading {
+  font-family: Poppins;
+  color: #424242;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.plr-0 {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.card {
+  border-radius: 1.25rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 5px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.reset-btn {
+  margin-left: 15px;
+  margin-right: 5px;
+  padding: 10px 50px 10px 50px!important;
+  float: right;
+  width: 125px;
+}
+
+.search-btn {
+  width: 100%;
+  height: 45px;
+}
+
+.whiteRow {
+  background-color: #FFFFFF;
+  border: solid 3px #EFF7F8;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+
+.headerHeight {
+  height: 66px;
+}
+
+.bodyHeight {
+  height: 56px;
+}
+
+.tableTitleFont {
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  color: #9E9E9E;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.tableDataFont {
+  color: #424242;
+  font-size: 1rem;
+  padding: 10px;
+  align-content: center;
+}
+
+.approvedFontColor {
+  color: #088B5C;
+}
+
+.rejectedFontColor {
+  color: #8B2708;
+}
+
+.ligthFontColor {
+  color: #9E9E9E;
+}
+
+.form-group {
+  margin-bottom: 0;
+  position: relative;
+  
+  .form-label {
+    color: #424242;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+}
+
+select.form-control {
+  height: 45px;
+  border: 1px solid #e9dddd;
+  border-radius: 5px;
+  padding: 0 10px;
+  color: #424242;
+  width: 100%;
+  box-sizing: border-box;
+  
+  option {
+    padding: 10px;
+  }
+}
+
+input.form-control {
+  height: 45px;
+  border: 1px solid #e9dddd;
+}
+
+.action-buttons {
+  padding: 5px;
+}
+
+.action-btn {
+  padding: 0.2rem 0.2rem;
+  min-width: 28px;
+  height: 28px;
+  
+  nb-icon {
+    font-size: 0.9rem;
+  }
+}
+
+button.action-btn[status="success"] nb-icon {
+  color: #fff;
+}
+
+button.action-btn[status="danger"] nb-icon {
+  color: #fff;
+}
+
+button.action-btn[status="info"] nb-icon {
+  color: #fff;
+}
+
+nb-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1050;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  outline: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.fade {
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+
+.fade.show {
+  opacity: 1;
+}
+
+.modal-dialog {
+  position: relative;
+  width: auto;
+  margin: 0.5rem;
+  pointer-events: none;
+  max-width: 500px;
+  margin: 1.75rem auto;
+}
+
+.modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  pointer-events: auto;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0.3rem;
+  outline: 0;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.modal-body {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 1rem;
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.75rem;
+  border-top: 1px solid #dee2e6;
+  gap: 0.5rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #000;
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+.hrLine, .hrLine2 {
+  margin: 0;
+  border-top: 1px solid #e9ecef;
+}
+
+/* ============================================
+   FIX: nb-autocomplete dropdown overflow
+   ============================================ */
+::ng-deep nb-autocomplete {
+  position: relative !important;
+}
+
+::ng-deep .cdk-overlay-container {
+  z-index: 10000 !important;
+}
+
+::ng-deep .cdk-overlay-pane {
+  max-width: 100vw !important;
+  overflow: visible !important;
+}
+
+::ng-deep nb-option-list {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  word-wrap: break-word !important;
+  box-sizing: border-box !important;
+  max-height: 300px !important;
+}
+
+::ng-deep nb-option {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+}
+
+/* ============================================
+   MEDIA QUERIES
+   ============================================ */
+
+/* Extra small devices (≤400px) */
+@media screen and (max-width: 400px) {
+  .body-Heading {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  
+  .container.plr-0,
+  nb-card,
+  nb-card-body {
+    overflow: visible !important;
+  }
+  
+  .form-group {
+    overflow: visible !important;
+    position: relative;
+  }
+  
+  select.form-control {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .row.align-items-end > div {
+    width: 100%;
+    margin-bottom: 10px;
+    overflow: visible !important;
+  }
+  
+  .search-btn {
+    width: 100%;
+    height: 40px;
+  }
+  
+  .table-responsive {
+    overflow-x: auto;
+  }
+  
+  table.table {
+    font-size: 11px;
+    min-width: 600px;
+  }
+  
+  .tableTitleFont, .tableDataFont {
+    padding: 6px;
+  }
+  
+  .modal-dialog {
+    max-width: 95%;
+    margin: 0.5rem auto;
+  }
+  
+  .modal-content {
+    padding: 0.5rem;
+  }
+  
+  .modalBodyAreaa {
+    margin: 5px 0;
+    padding: 6px;
+  }
+  
+  .modalBodyAreaa .col-sm-6,
+  .modalBodyAreaa .col-sm-12 {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  .form-group label {
+    font-size: 0.9rem;
+  }
+  
+  input.form-control,
+  select.form-control,
+  textarea.form-control {
+    font-size: 0.9rem;
+    height: 38px;
+  }
+  
+  textarea.form-control {
+    height: auto;
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  
+  .btn-primary-two,
+  .btn-default {
+    width: 100%;
+  }
+  
+  /* Autocomplete dropdown positioning for mobile */
+  ::ng-deep .cdk-overlay-pane {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90vw !important;
+    max-width: 90vw !important;
+    max-height: 60vh !important;
+    z-index: 99999 !important;
+  }
+  
+  ::ng-deep nb-option-list {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90vw !important;
+    max-width: 90vw !important;
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    z-index: 99999 !important;
+    background: #fff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  ::ng-deep nb-option {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    padding: 12px !important;
+  }
+}
+
+/* Small devices (401px–576px) */
+@media screen and (min-width: 401px) and (max-width: 576px) {
+  .container.plr-0,
+  nb-card,
+  nb-card-body {
+    overflow: visible !important;
+  }
+  
+  .form-group {
+    overflow: visible !important;
+    position: relative;
+  }
+  
+  select.form-control {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .row.align-items-end > div {
+    width: 100%;
+    margin-bottom: 12px;
+    overflow: visible !important;
+  }
+  
+  .search-btn {
+    width: 100%;
+    height: 42px;
+  }
+  
+  .button-container {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  
+  .table-responsive {
+    overflow-x: auto;
+  }
+  
+  table.table {
+    font-size: 12px;
+  }
+  
+  .modal-dialog {
+    max-width: 90%;
+    margin: 1rem auto;
+  }
+  
+  .modalBodyAreaa {
+    margin: 8px 0;
+    padding: 8px;
+  }
+  
+  .modalBodyAreaa .col-sm-6,
+  .modalBodyAreaa .col-sm-12 {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  
+  input.form-control,
+  select.form-control,
+  textarea.form-control {
+    font-size: 0.95rem;
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btn-primary-two,
+  .btn-default {
+    width: 100%;
+  }
+  
+  /* Autocomplete dropdown positioning for mobile */
+  ::ng-deep .cdk-overlay-pane {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90vw !important;
+    max-width: 90vw !important;
+    max-height: 60vh !important;
+    z-index: 99999 !important;
+  }
+  
+  ::ng-deep nb-option-list {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90vw !important;
+    max-width: 90vw !important;
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    z-index: 99999 !important;
+    background: #fff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3) !important;
+  }
+  
+  ::ng-deep nb-option {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    padding: 12px !important;
+  }
+}
+
+/* Mobile dropdown positioning (≤576px) */
+@media screen and (max-width: 576px) {
+  .button-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  
+  .reset-btn, .search-btn {
+    padding: 10px 50px;
+    width: 105px;
+    margin-top: 10px;
+  }
+  
+  .container.plr-0 {
+    padding-left: 12px;
+    padding-right: 12px;
+    overflow: visible !important;
+  }
+  
+  nb-card {
+    overflow: visible !important;
+  }
+  
+  nb-card-body {
+    padding: 12px;
+    overflow: visible !important;
+  }
+  
+  form .row.align-items-end {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    overflow: visible !important;
+  }
+  
+  form .row.align-items-end > div {
+    width: 100%;
+    overflow: visible !important;
+  }
+  
+  .form-group {
+    overflow: visible !important;
+    position: relative;
+  }
+  
+  .search-btn {
+    width: 100%;
+    height: 42px;
+    margin-top: 4px;
+  }
+  
+  .body-Heading {
+    text-align: center;
+    margin-bottom: 0.75rem;
+  }
+  
+  html, body {
+    overflow-x: hidden !important;
+  }
+  
+  /* Ensure select dropdowns work properly */
+  select.form-control {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    position: relative;
+  }
+}
+
+/* Medium devices (577px–992px) */
+@media screen and (min-width: 577px) and (max-width: 992px) {
+  .container.plr-0,
+  nb-card,
+  nb-card-body {
+    overflow: visible !important;
+  }
+  
+  .form-group {
+    overflow: visible !important;
+    position: relative;
+  }
+  
+  select.form-control {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .row.align-items-end > div {
+    width: 50%;
+    margin-bottom: 10px;
+    overflow: visible !important;
+  }
+  
+  .body-Heading {
+    font-size: 1.4rem;
+  }
+  
+  .search-btn {
+    width: 100%;
+  }
+  
+  .tableTitleFont, .tableDataFont {
+    font-size: 0.9rem;
+  }
+  
+  .modal-dialog {
+    max-width: 85%;
+  }
+  
+  .modalBodyAreaa .col-sm-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  
+  .modalBodyAreaa {
+    padding: 10px;
+  }
+  
+  .modal-footer {
+    justify-content: flex-end;
+  }
+  
+  .container.plr-0 {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  
+  form .row.align-items-end {
+    flex-wrap: wrap;
+    gap: 12px;
+    overflow: visible !important;
+  }
+  
+  form .row.align-items-end > div {
+    flex: 0 0 48%;
+    max-width: 48%;
+  }
+  
+  .search-btn {
+    width: auto;
+    min-width: 120px;
+  }
+  
+  .table-responsive {
+    overflow-x: auto !important;
+  }
+  
+  /* Autocomplete dropdown for medium devices */
+  ::ng-deep nb-option-list,
+  ::ng-deep .cdk-overlay-pane {
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  
+  ::ng-deep nb-option {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media screen and (min-width: 577px) and (max-width: 1040px) {
+  .button-container {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  
+  .reset-btn, .search-btn {
+    margin-bottom: 10px !important;
+    width: 100%;
+  }
+}
+
+/* Large devices (993px–1400px) */
+@media screen and (min-width: 993px) and (max-width: 1400px) {
+  .container.plr-0,
+  nb-card,
+  nb-card-body,
+  .form-group {
+    overflow: visible !important;
+  }
+  
+  .row.align-items-end > div {
+    overflow: visible !important;
+  }
+  
+  select.form-control {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .body-Heading {
+    font-size: 1.5rem;
+  }
+  
+  .tableTitleFont, .tableDataFont {
+    font-size: 0.95rem;
+  }
+  
+  .modal-dialog {
+    max-width: 75%;
+  }
+  
+  .modalBodyAreaa {
+    padding: 12px;
+  }
+}
+
+/* Extra large screens (≥1401px) */
+@media screen and (min-width: 1401px) {
+  .container.plr-0,
+  nb-card,
+  nb-card-body,
+  .form-group {
+    overflow: visible !important;
+  }
+  
+  .row.align-items-end > div {
+    overflow: visible !important;
+  }
+  
+  select.form-control {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .body-Heading {
+    font-size: 1.8rem;
+  }
+  
+  .tableTitleFont, .tableDataFont {
+    font-size: 1rem;
+  }
+  
+  .modal-dialog {
+    max-width: 65%;
+  }
+  
+  .modalBodyAreaa {
+    padding: 14px;
+  }
+}

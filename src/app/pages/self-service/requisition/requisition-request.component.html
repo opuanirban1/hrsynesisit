@@ -1,0 +1,112 @@
+<nb-card>
+  <nb-card-header>New Requisition</nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="form">
+      <div class="row">
+        <div class="col-md-6">
+          <label>Employee Type <span style="color: red;">*</span></label>
+          <nb-select fullWidth formControlName="employeeType" placeholder="Select Employee Type">
+            <nb-option *ngFor="let type of employeeTypes" [value]="type">{{type}}</nb-option>
+          </nb-select>
+        </div>
+        <div class="col-md-6">
+          <label>Department <span style="color: red;">*</span></label>
+          <nb-select fullWidth formControlName="department" placeholder="Select Department">
+            <nb-option *ngFor="let dept of departments" [value]="dept.longName">
+              {{dept.longName}}
+            </nb-option>
+          </nb-select>
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Designation <span style="color: red;">*</span></label>
+          <nb-select fullWidth formControlName="designation" placeholder="Select Designation">
+            <nb-option *ngFor="let designation of designations" [value]="designation.longName">
+              {{designation.longName}}
+            </nb-option>
+          </nb-select>
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Project <span style="color: red;">*</span></label>
+          <nb-select fullWidth formControlName="project" placeholder="Select Project">
+            <nb-option *ngFor="let project of projects" [value]="project.name">
+              {{project.name}}
+            </nb-option>
+          </nb-select>
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Required Position (Number of People) <span style="color: red;">*</span></label>
+          <input type="number" min="1" class="form-control" formControlName="requiredPosition" placeholder="Enter number">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Replacement Name (If Applicable)</label>
+          <input class="form-control" formControlName="replacementName" placeholder="Enter employee name">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Required Joining Date <span style="color: red;">*</span></label>
+          <input type="date" class="form-control" formControlName="requiredJoiningDate">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Years of Experience <span style="color: red;">*</span></label>
+          <input type="number" min="0" class="form-control" formControlName="yearsOfExperience" placeholder="Enter years">
+        </div>
+        <div class="col-md-12 mt-2">
+          <label>Educational Qualifications <span style="color: red;">*</span></label>
+          <nb-select multiple fullWidth formControlName="educationalQualifications" placeholder="Select qualifications (can select multiple)">
+            <nb-option *ngFor="let qual of educationalQualifications" [value]="qual">{{qual}}</nb-option>
+          </nb-select>
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Skills <span style="color: red;">*</span></label>
+          <small class="text-muted d-block mb-2">Type and press comma (,) or Enter to add</small>
+          <div class="tags-input-container">
+            <div class="tags-list" *ngIf="skills.length > 0">
+              <span *ngFor="let skill of skills; let i = index" class="tag-chip">
+                {{skill}}
+                <button type="button" class="tag-close" (click)="removeSkill(i)">
+                  <nb-icon icon="close-outline"></nb-icon>
+                </button>
+              </span>
+            </div>
+            <input 
+              type="text" 
+              class="form-control tag-input" 
+              [(ngModel)]="skillInput"
+              [ngModelOptions]="{standalone: true}"
+              placeholder="Enter a skill (e.g., Java, Communication)"
+              (input)="onSkillInput($event)"
+              (keydown)="onSkillKeydown($event)">
+          </div>
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Certifications (optional)</label>
+          <small class="text-muted d-block mb-2">Type and press comma (,) or Enter to add</small>
+          <div class="tags-input-container">
+            <div class="tags-list" *ngIf="certifications.length > 0">
+              <span *ngFor="let cert of certifications; let i = index" class="tag-chip certification-chip">
+                {{cert}}
+                <button type="button" class="tag-close" (click)="removeCertification(i)">
+                  <nb-icon icon="close-outline"></nb-icon>
+                </button>
+              </span>
+            </div>
+            <input 
+              type="text" 
+              class="form-control tag-input" 
+              [(ngModel)]="certificationInput"
+              [ngModelOptions]="{standalone: true}"
+              placeholder="Enter a certification (e.g., PMP, AWS Certified)"
+              (input)="onCertificationInput($event)"
+              (keydown)="onCertificationKeydown($event)">
+          </div>
+        </div>
+        <div class="col-md-12 mt-2">
+          <label>Job Description <span style="color: red;">*</span></label>
+          <textarea rows="3" class="form-control" formControlName="jobDescription"></textarea>
+        </div>
+      </div>
+    </form>
+  </nb-card-body>
+  <nb-card-footer>
+    <button nbButton status="primary" (click)="save()">Submit</button>
+  </nb-card-footer>
+</nb-card>

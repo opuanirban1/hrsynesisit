@@ -1,0 +1,16 @@
+.notice {
+  display: flex;
+  justify-content: center;
+}
+
+/* styles.css or styles.scss */
+.bigger-icon {
+  font-size: 32px;
+  cursor: pointer; /* Adjust the size as per your requirement */
+}
+
+.bigger-icon:hover {
+  color: #3f4fda;
+}
+
+

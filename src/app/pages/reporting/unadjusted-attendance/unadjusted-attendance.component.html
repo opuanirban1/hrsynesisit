@@ -1,0 +1,17 @@
+<nb-card>
+  <nb-card-header>
+    Yearly Unadjusted attendance report of {{date| date: 'yyyy'}}
+
+    <span style="float: right"  class="file-btn" *ngIf="userRole=='SUPER_ADMIN' || userRole=='ADMIN'">
+                        <button (click)="downloadDailyPrevAttendanceReport()" nbButton
+                                status="primary" appearance="outline"
+                                shape="rectangle" size="small" class="add-button ">Unadjusted Attendance Report <nb-icon
+                          icon="download-outline"></nb-icon></button>
+                    </span>
+  </nb-card-header>
+
+  <nb-card-body>
+    <ng2-smart-table [settings]="settings" [source]="unadjustedAttendanceList">
+    </ng2-smart-table>
+  </nb-card-body>
+</nb-card>

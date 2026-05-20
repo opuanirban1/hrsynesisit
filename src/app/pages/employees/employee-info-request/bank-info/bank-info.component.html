@@ -1,0 +1,121 @@
+<form [formGroup]="bankInformationFrom">
+  <nb-card>
+    <nb-card-body>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Bank Name</label>
+          <span class="text-danger">*</span>
+          <input id="bankName" class="form-control" formControlName="bankName"
+                 [ngClass]="[isThisChange('bankName')?'red-solid-border':'']"
+                 placeholder="Enter Bank Name">
+          <div class="alert-message"
+               *ngIf="bankInformationFrom.controls['bankName']?.invalid && bankInformationFrom.controls['bankName']?.touched">
+            <p class="alert-message"
+               [hidden]="!bankInformationFrom.controls['bankName'].errors['required']">
+              Bank Name is required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Branch Name</label>
+          <span class="text-danger">*</span>
+          <input id="branchName" class="form-control" formControlName="branchName"
+                 [ngClass]="[isThisChange('branchName')?'red-solid-border':'']"
+                 placeholder="Enter Branch Name" required>
+          <div class="alert-message"
+               *ngIf="bankInformationFrom.controls['branchName']?.invalid && bankInformationFrom.controls['branchName']?.touched">
+            <p class="alert-message"
+               [hidden]="!bankInformationFrom.controls['branchName'].errors['required']">
+              Branch Name is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Account Number</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" placeholder="Enter Account Number"
+                 [ngClass]="[isThisChange('accountNumber')?'red-solid-border':'']"
+                 formControlName="accountNumber" id="accountNumber" required>
+          <div class="alert-message"
+               *ngIf="bankInformationFrom.controls['accountNumber']?.invalid && bankInformationFrom.controls['accountNumber']?.touched">
+            <p class="alert-message"
+               [hidden]="!bankInformationFrom.controls['accountNumber'].errors['required']">
+              Account Number is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Account Name</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="accountName" [ngClass]="[isThisChange('accountName')?'red-solid-border':'']"
+                 required    placeholder="Enter Account Name">
+          <div class="alert-message"
+               *ngIf="bankInformationFrom.controls['accountName']?.invalid && bankInformationFrom.controls['accountName']?.touched">
+            <p class="alert-message"
+               [hidden]="!bankInformationFrom.controls['accountName'].errors['required']">
+              Account Name is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+
+        <div class="col-md-6">
+          <label>Routing Number</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" placeholder="Enter Routing Number"
+                 [ngClass]="[isThisChange('routingNumber')?'red-solid-border':'']"
+                 formControlName="routingNumber" id="routingNumber" required>
+          <div class="alert-message"
+               *ngIf="bankInformationFrom.controls['routingNumber']?.invalid && bankInformationFrom.controls['routingNumber']?.touched">
+            <p class="alert-message"
+               [hidden]="!bankInformationFrom.controls['routingNumber'].errors['required']">
+              Routing Number is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="userRole === 'EMPLOYEE'|| isAdmin">
+          <button class="save" [disabled]="isDisabled" (click)="onSubmit()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Save & Continue
+          </button>
+        </div>
+        <!--                <div class="col-md-12" style="margin-top: 10px; display: flex; justify-content: end"-->
+        <!--                     *ngIf="userRole=== 'SUPER_ADMIN' || userRole === 'ADMIN'">-->
+        <!--                     <button class="btn-add" type="submit"(click)="approveBankInfo()"-->
+        <!--                             [disabled]="bankInfo.changesColumns===null || bankInfo.changesColumns===''">-->
+        <!--                        <nb-icon icon="checkmark-circle-2-outline"></nb-icon>-->
+        <!--                        Verify & Continue-->
+        <!--                    </button>-->
+        <!--                </div>-->
+        <div class="col-md-12"
+             *ngIf="status !== 'APPROVE' && (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')">
+          <button class="btn verify-continue" *ngIf="status === STATUS.PENDING && approvalPermission.includes('VERIFY')"
+                  type="submit"
+                  (click)="approveBankInfo()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Verify
+          </button>
+          <p *ngIf="(status===STATUS.VERIFY || status===STATUS.APPROVED)&& (approvalPermission.includes('VERIFY') || approvalPermission.includes('APPROVE'))"
+             class="p-style"> Bank information is already {{getStatusPastTense()}}</p>
+          <button class="btn verify-continue" *ngIf="status === STATUS.VERIFY && approvalPermission.includes('APPROVE')"
+                  type="submit"
+                  (click)="approveBankInfo()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Approve
+          </button>
+        </div>
+      </div>
+
+
+    </nb-card-body>
+  </nb-card>
+</form>

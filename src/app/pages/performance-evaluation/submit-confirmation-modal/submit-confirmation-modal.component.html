@@ -1,0 +1,86 @@
+<nb-card class="submit-confirmation-modal">
+  <nb-card-header>
+    <div class="modal-header-content">
+      <h3>Review & Submit Evaluation</h3>
+      <button nbButton ghost size="small" (click)="cancel()" class="close-button">
+        <nb-icon icon="close-outline"></nb-icon>
+      </button>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <p class="modal-intro">Please review the summary below. Click <strong>Final Submit</strong> to submit this evaluation. Once submitted, it cannot be modified.</p>
+
+    <div class="summary-section" *ngIf="context">
+      <h4 class="section-title">Employee</h4>
+      <div class="summary-row">
+        <span class="label">Name:</span>
+        <span class="value">{{ context.employeeName || '–' }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Employee ID:</span>
+        <span class="value">{{ context.employeeId || '–' }}</span>
+      </div>
+
+      <h4 class="section-title">Scores</h4>
+      <div class="scores-grid">
+        <div class="score-card">
+          <span class="score-label">Functional Performance</span>
+          <span class="score-value">{{ context.functionalScore?.toFixed(2) ?? '–' }}</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Behavioral Performance</span>
+          <span class="score-value">{{ context.behavioralScore?.toFixed(2) ?? '–' }}</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Self Score (KRA/KPI)</span>
+          <span class="score-value">{{ context.totalSelfScore?.toFixed(2) ?? '–' }}</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Supervisor Score (KRA/KPI)</span>
+          <span class="score-value">{{ context.totalSupervisorScore?.toFixed(2) ?? '–' }}</span>
+        </div>
+      </div>
+
+      <h4 class="section-title">Ratings</h4>
+      <div class="summary-row">
+        <span class="label">Performance Rating:</span>
+        <span class="value">{{ context.performanceRating || '–' }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Behavioral Grade:</span>
+        <span class="value">{{ context.behavioralGrade || '–' }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Final Combined Rating:</span>
+        <span class="value highlight">{{ context.finalCombinedRating || '–' }}</span>
+      </div>
+
+      <h4 class="section-title">Recommendation</h4>
+      <div class="summary-row">
+        <span class="label">Recommendation to P&C:</span>
+        <span class="value">{{ context.recommendationType || '–' }}</span>
+      </div>
+
+      <h4 class="section-title">Comments Summary</h4>
+      <div class="comment-block" *ngIf="context.employeeStrength">
+        <span class="label">Employee Strength:</span>
+        <p class="comment-text">{{ context.employeeStrength }}</p>
+      </div>
+      <div class="comment-block" *ngIf="context.developmentArea">
+        <span class="label">Development Area & Career Plan:</span>
+        <p class="comment-text">{{ context.developmentArea }}</p>
+      </div>
+      <div class="comment-block" *ngIf="context.discussionSummary">
+        <span class="label">Summary of Discussion and Action Plan:</span>
+        <p class="comment-text">{{ context.discussionSummary }}</p>
+      </div>
+    </div>
+  </nb-card-body>
+  <nb-card-footer>
+    <button nbButton status="basic" (click)="cancel()">Cancel</button>
+    <button nbButton status="success" (click)="confirmSubmit()">
+      <nb-icon icon="checkmark-circle-outline"></nb-icon>
+      Final Submit
+    </button>
+  </nb-card-footer>
+</nb-card>

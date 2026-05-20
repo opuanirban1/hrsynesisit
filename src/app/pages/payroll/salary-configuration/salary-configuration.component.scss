@@ -1,0 +1,14 @@
+.add-button {
+  float: right;
+  font-weight: 500;
+  background: red;
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .add-button{
+    float: none !important;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+}

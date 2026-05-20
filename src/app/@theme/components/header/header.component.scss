@@ -1,0 +1,107 @@
+@import '~bootstrap/scss/mixins/breakpoints';
+@import '~@nebular/theme/styles/global/breakpoints';
+@import '../../styles/themes';
+
+@include nb-install-component() {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    width: calc(#{nb-theme(sidebar-width)} - #{nb-theme(header-padding)});
+  }
+
+  nb-action {
+    height: auto;
+    display: flex;
+    align-content: center;
+  }
+
+  nb-user {
+    cursor: pointer;
+  }
+
+  ::ng-deep nb-search button {
+    padding: 0 !important;
+  }
+
+  .header-container {
+    display: block;
+    // align-items: left;
+    width: auto;
+    position: relative;
+    margin: 5% auto 5% auto;
+    background-color: rgba(228, 228, 228, 0.3);
+    //padding: 2%;
+    border-radius: 1.25rem;
+
+    :hover {
+      background-color: rgba(228, 228, 228, 0.6);
+      border-radius: 1.25rem;
+    }
+
+    .sidebar-toggle {
+      @include nb-ltr(padding-right, 1.25rem);
+      @include nb-rtl(padding-left, 1.25rem);
+      text-decoration: none;
+      color: nb-theme(text-hint-color);
+
+      nb-icon {
+        font-size: 1.75rem;
+      }
+    }
+
+    .logo-img {
+      width: 120%;
+      height: 120%;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .control-item {
+      display: none;
+    }
+    .user-action {
+      border: none;
+      padding: 0;
+    }
+  }
+
+  @include media-breakpoint-down(is) {
+    nb-select {
+      display: none;
+    }
+  }
+}
+
+
+/* When the browser is for mobile device */
+@media screen and (min-width: 576px) {
+
+  .header-container-mobile {
+    display: none !important;
+  }
+
+}
+
+@media screen and (max-width: 575px) {
+
+  /*.header-container-mobile {
+    display: block;
+  }
+
+  .header-container {
+    display: none;
+  }*/
+}
+
+/* When the browser is for mobile device */
+@media screen and (min-width: 299px) and (max-width: 576px) {
+
+  .header-container-mobile .logo-container {
+    margin-top: 10px !important;
+    margin-left: 300px !important;
+  }
+}

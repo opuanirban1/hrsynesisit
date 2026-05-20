@@ -1,0 +1,801 @@
+<ngx-attendance-leave-new-ui></ngx-attendance-leave-new-ui>
+
+<div class="container" *ngIf="listDataMainDiv">
+  <!-- responsive wrapper start -->
+  <div class="d-flex bd-highlight responsive-filter-bar">
+    <div class="p-2 flex-grow-1 bd-highlight body-Heading">
+      <div class="col-md-8 responsive-col">
+        <form [formGroup]="attendanceForm">
+          <div class="form-group">
+            <input formControlName="employeeName"
+                   #autoInput
+                   [(ngModel)]="employeeName"
+                   nbInput
+                   type="text"
+                   (input)="onChange()"
+                   placeholder="Enter Employee Name"
+                   [nbAutocomplete]="auto"
+                   fullWidth
+                   required/>
+
+            <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+              <nb-option *ngFor="let option of filteredOptions | async"
+                         [value]="option?.name"
+                         (click)="storeNameAndID(option)">
+                {{ option?.name }}
+              </nb-option>
+            </nb-autocomplete>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!--    <div class="p-2 flex-grow-1 bd-highlight body-Heading">Attendance Report</div>-->
+    <div class="p-2 bd-highlight responsive-action-group">
+      <!--      <form class="form-inline">-->
+      <div class="input-group mb-2 mr-sm-2">
+        <!--        <div class="input-group-prepend">-->
+        <!--          <div class="input-group-text">-->
+        <!--            <img src="assets/images/search-Icon.png">-->
+        <!--          </div>-->
+        <!--        </div>-->
+
+        <!--        <input type="text" class="form-control searchInput" id="inlineFormInputGroupUsername2"-->
+        <!--               placeholder="Search Employee Name"-->
+        <!--               [(ngModel)]="searchText"-->
+        <!--               (input)="filterData()">-->
+      </div>
+      <!--      </form>-->
+    </div>
+    <!--    <div class="p-2 bd-highlight">-->
+    <!--      <button class="btn btn-link downloadBtn">-->
+    <!--        <img src="assets/images/download-icon.png"> Download Report-->
+    <!--      </button>-->
+    <!--    </div>-->
+    <div class="p-2 bd-highlight responsive-action-group">
+      <button (click)="filterDivButton()" class="btn btn-link downloadBtnList">
+        <img src="assets/images/list-icon.png" class="hide-on-mobile">
+      </button>
+    </div>
+  </div>
+  <!-- responsive wrapper end -->
+
+  <!-- responsive wrapper start -->
+  <div class="container cardCustom" *ngIf="filterDivArea">
+    <div class="d-flex align-content-start flex-wrap bd-highlight mb-3 responsive-filter-controls">
+      <div class="p-2 bd-highlight inputCustomWidth1 responsive-input-group">
+        <input type="date" [max]="maxDate" [(ngModel)]="attendanceDate" placeholder="Attendance Date"
+               class="form-control">
+      </div>
+      <div class="p-2 bd-highlight inputCustomWidth1 responsive-input-group" *ngIf="userRole !== 'EMPLOYEE'">
+        <nb-select fullWidth [(ngModel)]="isMyTeam" placeholder="Select Option">
+          <nb-option [value]="false">{{ "All Employee." }}</nb-option>
+          <nb-option [value]="true">{{ "My Team" }}</nb-option>
+        </nb-select>
+      </div>
+      <div class="p-2 bd-highlight responsive-button-group">
+        <button class="btn btn-link downloadBtnList" (click)="getAttendanceInformation()">Apply Filter</button>
+      </div>
+    </div>
+  </div>
+  <!-- responsive wrapper end -->
+
+  <div class="container plr-0">
+    <div class="table-responsive">
+      <table class="table">
+        <tr class="whiteRow headerHeight">
+          <td class="tableTitleFont">Name</td>
+          <td class="tableTitleFont">Designation</td>
+          <!--          <td class="tableTitleFont">Team Name</td>-->
+          <td class="tableTitleFont">Department</td>
+          <td class="tableTitleFont">From Date</td>
+          <!--          <td class="tableTitleFont">To date</td>-->
+          <td class="tableTitleFont">In Time</td>
+          <td class="tableTitleFont">Out Time</td>
+          <td class="tableTitleFont">Status</td>
+        </tr>
+        <tr class="whiteRow bodyHeight" *ngFor="let option of filteredData">
+          <td class="tableDataFont">
+            <a class="click-cursor" (click)="showDetailsInfo(option)">{{ option.employeeName }}</a>
+          </td>
+          <td class="tableDataFont">{{ option.designation }}</td>
+          <td class="tableDataFont">{{ option.department }}</td>
+          <td class="tableDataFont">{{ option.attendanceDate }}</td>
+          <!--          <td class="tableDataFont">Work from Office</td>-->
+          <td class="tableDataFont">{{ convertTimeToDate(option.inTime) | date: 'h:mm:ss a' }}</td>
+          <td class="tableDataFont">{{ convertTimeToDate(option.outTime) | date: 'h:mm:ss a' }}</td>
+          <td class="tableDataFont"><p
+            class="{{setAttendanceStatus(option?.inTime).toLowerCase()}}">{{ setAttendanceStatus(option?.inTime) }}</p>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="container plr-0" *ngIf="profileInformationMainDiv">
+  <div class="col-sm-12 ditailsTitle ligthFontColor"><img (click)="backListButton()" src="assets/images/back-Vector.png"
+                                                          alt=""> Team Members/
+    <span>{{ attendanceInfo?.employeeName == null ? employeeInfo?.fullName : attendanceInfo?.employeeName }}</span>
+  </div>
+
+  <!-- responsive wrapper start -->
+  <div class="row responsive-profile-section">
+    <div class="col-sm-2 responsive-profile-image">
+      <div class="col-sm-12 profileBox profileBoxHeight">
+        <img [src]="employeeProfilePicture" class="img-thumbnail profileImg">
+      </div>
+    </div>
+    <div class="col-sm-4 whiteBox tesxtStyle P-2 responsive-profile-info">
+      <table class="infoTable">
+        <tr>
+          <td class="txtLigthtColor infoTable txt-left" style="width: 40%;">Name</td>
+          <td
+            class="proName txt-left">{{ attendanceInfo?.employeeName == null ? employeeInfo?.fullName : attendanceInfo?.employeeName }}
+          </td>
+        </tr>
+        <tr>
+          <td class="txtLigthtColor infoTable txt-left">ID</td>
+          <td class="txtDarkColor txt-left">
+            #{{ attendanceInfo?.employeeId == null ? employeeInfo?.id : attendanceInfo?.employeeId }}
+          </td>
+        </tr>
+        <tr>
+          <td class="txtLigthtColor infoTable txt-left">Designation</td>
+          <td
+            class="txtDarkColor txt-left">{{ attendanceInfo?.designation == null ? employeeInfo?.designation?.longName : attendanceInfo?.designation }}
+          </td>
+        </tr>
+        <!--        <tr>-->
+        <!--          <td class="txtLigthtColor infoTable txt-left">Team</td>-->
+        <!--          <td class="txtDarkColor txt-left">UX-eGovernment team</td>-->
+        <!--        </tr>-->
+        <tr>
+          <td class="txtLigthtColor infoTable txt-left">Department</td>
+          <td
+            class="txtDarkColor txt-left">{{ attendanceInfo?.department == null ? employeeInfo?.department?.longName : attendanceInfo?.department }}
+          </td>
+        </tr>
+      </table>
+
+    </div>
+
+    <div class="col-sm-3 responsive-profile-details">
+      <div class="col-sm-12  whiteBox tesxtStyle P-2 profileBoxHeight2">
+        <table class="infoTable">
+          <tr>
+            <td class="txtLigthtColor infoTable txt-left" style="width: 50%;">Email</td>
+            <td class="txtDarkColor txt-left">{{ employeeInfo?.officialEmail || 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="txtLigthtColor infoTable txt-left">Phone Number</td>
+            <td class="txtDarkColor txt-left">{{ employeeInfo?.phoneNumber }}</td>
+          </tr>
+          <tr>
+            <td class="txtLigthtColor infoTable txt-left">Location</td>
+            <td class="txtDarkColor txt-left">{{ employeeInfo?.workLocation }}</td>
+          </tr>
+          <tr>
+            <td class="txtLigthtColor infoTable txt-left">Line Manager</td>
+            <td class="txtDarkColor txt-left">{{ supervisorName }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="col-sm-3 responsive-profile-attendance">
+      <div class="col-sm-12  whiteBox tesxtStyle P-2 profileBoxHeight2">
+        <table class="infoTable">
+          <tr>
+            <td class="txtLigthtColor infoTable txt-left" style="width: 50%;">In time</td>
+            <td class="txtDarkColor txt-left">
+              {{ getTodayAttendance()?.inTime ? (convertTimeToDate(getTodayAttendance()?.inTime) | date: 'h:mm:ss a') : 'Not Available' }}
+            </td>
+          </tr>
+          <tr>
+            <td class="txtLigthtColor infoTable txt-left">Out time</td>
+            <td class="txtDarkColor txt-left">
+              {{ getTodayAttendance()?.outTime ? (convertTimeToDate(getTodayAttendance()?.outTime) | date: 'h:mm:ss a') : 'Not Available' }}
+            </td>
+          </tr>
+          <tr>
+            <td class="txtLigthtColor infoTable txt-left">Weekends</td>
+            <td class="txtDarkColor txt-left">Friday & Saturday</td>
+          </tr>
+          <tr>
+            <td class="txtLigthtColor infoTable txt-left">Status</td>
+            <td class="txtDarkColor txt-left">{{ getTodayAttendance()?.inTime ? (setAttendanceStatus(getTodayAttendance()?.inTime) === 'Late' ? 'Late' : 'Present') : 'Absent' }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- responsive wrapper end -->
+
+
+  <!-- responsive wrapper start -->
+  <div class="row mt-20">
+    <div class="col-sm-12 responsive-tab-buttons">
+      <button (click)="jobCardButton()" class="tabBtnCustom">Monthly Job Card</button>
+      <button (click)="analyticsButton()" class="tabBtnCustom">Analytics</button>
+      <button (click)="historyButton()" class="tabBtnCustom">History</button>
+    </div>
+  </div>
+  <!-- responsive wrapper end -->
+
+  <div class="container plr-0" *ngIf="jobCardMaidDiv">
+    <div class="d-flex bd-highlight">
+      <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Monthly Job Card</div>
+      <div class="p-2 bd-highlight">
+        <div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button class="btn btn-link downloadBtn" (click)="downloadPageAsPDF('Monthly Job Card')">
+              <img src="assets/images/download-icon.png"> Download PDF
+            </button>
+            <nb-select class="d-select" placeholder="Year" [(ngModel)]="year"
+                       style="font-size: 11px; appearance: none; width: 100px;" (selectedChange)="fetchReportData()">
+              <nb-option *ngFor="let yearOption of yearOptions" [value]="yearOption" style="font-size: 11px;">
+                {{ yearOption }}
+              </nb-option>
+            </nb-select>
+            <nb-select class="d-select" placeholder="Month" [(ngModel)]="month"
+                       style="font-size: 11px; appearance: none; width: 140px;" (selectedChange)="fetchReportData()">
+              <nb-option *ngFor="let option of options" [value]="option.value"
+                         [disabled]="option.value > getMonth && year === currentYear"
+                         style="font-size: 11px;">
+                {{ option.viewValue }}
+              </nb-option>
+            </nb-select>
+          </div>
+        </div>
+      </div>
+      <!--      <div class="p-2 bd-highlight">-->
+      <!--        <button class="btn btn-link downloadBtn">-->
+      <!--          <img src="assets/images/download-icon.png"> Download Card-->
+      <!--        </button>-->
+      <!--      </div>-->
+    </div>
+
+    <div class="table-responsive">
+      <table class="table">
+        <tr class="whiteRow headerHeight" style="background: #F9F9F9;">
+          <td class="tableTitleFont">SL#</td>
+          <td class="tableTitleFont">Date/Day</td>
+          <td class="tableTitleFont text-center">In Time</td>
+          <td class="tableTitleFont text-center">Out Time</td>
+          <td class="tableTitleFont text-center">Remarks</td>
+          <th class="tableTitleFont text-center">On Leave</th>
+          <td class="tableTitleFont text-center">Status</td>
+          <td class="tableTitleFont text-center">Working Hour</td>
+          <td class="tableTitleFont text-center">Action</td>
+        </tr>
+
+        <tr class="whiteRow bodyHeight" *ngFor="let item of reportData; let i = index"
+            [ngStyle]="{'background-color': ((item.isWeekend|| item.isHoliday || item.remarks?.toLowerCase() ==='weekend' || item.remarks?.toLowerCase() ==='holiday'||item.status==='Absent') && item.status==='Absent') ? '#BDB7AB' : ''}">
+          <td class="tableDataFont">{{ i + 1 }}</td>
+          <td>
+            {{ formatDate(item?.attendanceDate) }}
+          </td>
+          <td class="tableDataFont text-center">{{ item?.inTime ? formateTime(item.inTime) : "-" }}</td>
+          <td class="tableDataFont text-center">{{ item?.outTime ? formateTime(item.outTime) : "-" }}</td>
+          <td class="tableDataFont remarks-column text-center">
+            <i class="fas fa-info-circle"
+               *ngIf="item.remarks && item.remarks.length>=12 && !item.isOutstation"
+               (click)="openRemarksModal(item.remarks)"
+               style="cursor: pointer; font-size: 18px;"></i>
+            <span *ngIf="item.remarks && item.remarks.length<12 && !item.isOutstation">{{ item.remarks }}</span>
+            <span *ngIf="item.remarks && item.isOutstation">Outstation</span>
+          </td>
+          <td class="tableDataFont text-center">{{ item?.onLeave ? "Yes" : "-" }}</td>
+          <td class="tableDataFont text-center">{{ item?.status }}</td>
+          <td class="tableDataFont text-center">{{ item?.duration ? formateTime(item?.duration) : "-" }}</td>
+          <td class="tableDataFont text-center">
+            <button nbButton size="tiny" status="primary" *ngIf="item.isOutstation"
+                    (click)="getOutstationLocation(item)">
+              View in Map
+            </button>
+            <br *ngIf="item.isOutstation">
+            <button nbButton size="tiny" status="basic"
+                    (click)="updateAttendance(item)">
+              Request
+            </button>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="row" style="display: flex; align-items: center" fullWidth *ngIf="extraInfo !== null">
+      <div class="col-6">
+        <p><b>Total Leave: {{ extraInfo?.totalLeave }}</b></p>
+        <p style="color: red" *ngIf="extraInfo?.totalAbsent!==0"><b>Absent: {{ extraInfo?.totalAbsent }} </b>(Not
+          adjusted yet.)</p>
+      </div>
+      <div class="col-6" style="padding-right: 2%">
+        <div class="row" fullWidth style="display: flex;justify-content: flex-end;">
+          <b>Total Working Hour: <span
+            [ngClass]="getStyle(extraInfo?.totalDuration)">{{ formateTime(extraInfo?.totalDuration) }}</span></b>
+        </div>
+        <div class="row" fullWidth style="display: flex;justify-content: flex-end; margin-top: 2px;">
+          <span *ngIf="getExpectedTotalHours() !== null && daysOfMonth !== null">
+          (Total Present Hour: {{ getExpectedTotalHours() }}; {{ daysOfMonth - extraInfo?.totalHoliday }}d)
+          </span>
+          <span *ngIf="getExpectedTotalHours() === null || daysOfMonth === null">
+            <small><i>Calculating...</i></small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container plr-0 " *ngIf="analyticsMaidDiv">
+    <div class="d-flex bd-highlight">
+      <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Attendance Information </div>
+      <div class="p-2 bd-highlight">
+        <div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button class="btn btn-link downloadBtn" (click)="downloadPageAsPDF('Attendance Information')">
+              <img src="assets/images/download-icon.png"> Download PDF
+            </button>
+            <nb-select class="d-select" placeholder="Year" [(ngModel)]="year"
+                       style="font-size: 11px; appearance: none; width: 100px;" (selectedChange)="fetchReportData()">
+              <nb-option *ngFor="let yearOption of yearOptions" [value]="yearOption" style="font-size: 11px;">
+                {{ yearOption }}
+              </nb-option>
+            </nb-select>
+            <nb-select class="d-select" placeholder="Month" [(ngModel)]="month"
+                       style="font-size: 11px; appearance: none; width: 140px;" (selectedChange)="fetchReportData()">
+              <nb-option *ngFor="let option of options" [value]="option.value"
+                         [disabled]="option.value > getMonth && year === currentYear"
+                         style="font-size: 11px;">
+                {{ option.viewValue }}
+              </nb-option>
+            </nb-select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- responsive wrapper start -->
+    <div class="row mt-20 responsive-charts-grid">
+
+      <div class="col-sm-6 responsive-chart-item">
+        <div class="col-sm-12 cardCustom paiChartDivHeight">
+          <div class="d-flex justify-content-between bd-highlight mb-3 borderBottom">
+            <div class="p-2 bd-highlight">Working hours</div>
+            <div class="p-2 bd-highlight">
+              <span class="btn btn-link calendarBtn">
+                {{ liveDate | date : "MMMM, yyyy" }} <img src="assets/images/calendar.png" class="hide-on-mobile">
+              </span>
+            </div>
+          </div>
+          <div class="work-hour-chart">
+            <ngx-half-donut-chart [value]="month" [employeeId]="employeeId"></ngx-half-donut-chart>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 responsive-chart-item">
+        <div class="col-sm-12 cardCustom paiChartDivHeight">
+          <div class="d-flex justify-content-between bd-highlight mb-3 borderBottom">
+            <div class="p-2 bd-highlight">Work Location</div>
+            <div class="p-2 bd-highlight">
+              <span class="btn btn-link calendarBtn">
+                {{ liveDate | date : " yyyy" }} <img src="assets/images/calendar.png" class="hide-on-mobile">
+              </span>
+            </div>
+
+          </div>
+          <div class="work-location-chart">
+            <ngx-bar-cgart-for-work-location [employeeId]="employeeId"></ngx-bar-cgart-for-work-location>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 responsive-chart-item">
+        <div class="col-sm-12 cardCustom paiChartDivHeight">
+          <div class="d-flex justify-content-between bd-highlight mb-3 borderBottom">
+            <div class="p-2 bd-highlight">Leave Type</div>
+            <div class="p-2 bd-highlight">
+              <span class="btn btn-link calendarBtn">
+                {{ liveDate | date : " yyyy" }} <img src="assets/images/calendar.png" class="hide-on-mobile">
+              </span>
+            </div>
+          </div>
+          <div class="leave-type-chart">
+            <ngx-doughnut-chart-for-leave-count></ngx-doughnut-chart-for-leave-count>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 responsive-chart-item">
+        <div class="col-sm-12 cardCustom paiChartDivHeight">
+          <div class="d-flex justify-content-between bd-highlight mb-3 borderBottom">
+            <div class="p-2 bd-highlight">Check-in-times</div>
+            <div class="p-2 bd-highlight">
+              <span class="btn btn-link calendarBtn">
+                {{ liveDate | date : "MMMM, yyyy" }} <img src="assets/images/calendar.png" class="hide-on-mobile">
+              </span>
+            </div>
+          </div>
+          <div class="checkin-time-chart">
+            <ngx-doughnut-chart-for-check-in-time [value]="month"
+                                                  [employeeId]="employeeId"></ngx-doughnut-chart-for-check-in-time>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- responsive wrapper end -->
+  </div>
+
+  <div class="container plr-0 " *ngIf="historyMaidDiv">
+    <div class="d-flex bd-highlight">
+      <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Attendance Information</div>
+      <button class="btn btn-link downloadBtn" (click)="downloadPageAsPDF('Leave History')">
+        <img src="assets/images/download-icon.png"> Download PDF
+      </button>
+    </div>
+
+    <!-- responsive wrapper start -->
+    <div class="col-sm-12 cardCustom mt-20 responsive-leave-summary">
+      <div class="d-flex responsive-leave-container">
+        <div class="p-2 flex-fill availableTxt responsive-leave-total" style="border-right: #E9ECED solid 1px;">
+          <h2>{{ getTotalAvailableLeaves() }}</h2>
+          <b>Available Leave(s)</b>
+        </div>
+        <div class="p-2 flex-fill responsive-leave-breakdown">
+          <div class="row">
+            <div class="col-sm-12" style="font-size: 18px; color: #49454F; margin-bottom: 10px; margin-top: 10px">
+              Available Leave(s) breakdown
+            </div>
+            <ng-container *ngFor="let leave of filteredLeaveTypesAndBalance">
+            <!-- Temporarily hide Earned leave from this breakdown; remove the Earned check from *ngIf to show it again. -->
+            <div class="col-sm-2 responsive-leave-type" *ngIf="leave.leaveType !== 'Earned'">
+              <div class="col-sm-12 boxDiv"
+                   [ngClass]="{'ligthBGcColor': leave.leaveType === 'Paternity' || leave.leaveType === 'Matrimonial'}">
+                <b>{{ leave.leaveType }}</b><br>
+                <ng-container *ngIf="leave.leaveType?.toLowerCase() === 'without pay'; else normalBalance">
+                  Balance: N/a
+                </ng-container>
+                <ng-template #normalBalance>
+                  Balance: {{ leave.leaveBalance }}
+                </ng-template>
+<!--                <nb-icon icon="list-outline" class="info-icon" *ngIf="leave.leaveType==='Earned'"-->
+<!--                         (click)="openEarnedDetailsModal()"-->
+<!--                         nbTooltip="View Details"></nb-icon>-->
+                <nb-icon icon="list-outline" class="info-icon" *ngIf="leave.leaveType==='Alternative'"
+                         (click)="openAlternativeDetailsModal()"
+                         nbTooltip="View Details"></nb-icon>
+                <nb-icon icon="list-outline" class="info-icon" *ngIf="leave.leaveType==='Without Pay'"
+                         (click)="openLWPDetailsModal()"
+                         nbTooltip="View Details"></nb-icon>
+                <br>
+                <ng-container *ngIf="leave.leaveType?.toLowerCase() === 'without pay'; else normalSpent">
+                  Spent: {{ leave.leaveBalance }}
+                </ng-container>
+                <ng-template #normalSpent>
+                  Spent: {{ leave.leaveSpent || 0 }}
+                </ng-template>
+
+              </div>
+              <!--              <div class="col-sm-12 boxDiv"-->
+              <!--                   [ngClass]="{'ligthBGcColor': leave.leaveType === 'Paternity' || leave.leaveType === 'Matrimonial'}">-->
+              <!--                <b>{{ leave.leaveType }}</b><br>-->
+              <!--                Balance: {{ leave.leaveBalance }} <nb-icon icon="list-outline" class="info-icon" *ngIf="leave.leaveType==='Earned'" (click)="openEarnedDetailsModal()"-->
+              <!--                                                         nbTooltip="View Details"></nb-icon>-->
+              <!--                <nb-icon icon="list-outline" class="info-icon" *ngIf="leave.leaveType==='Alternative'" (click)="openAlternativeDetailsModal()"-->
+              <!--                         nbTooltip="View Details"></nb-icon><br>-->
+              <!--                Spent: {{ leave.days==null?leave.leaveSpent:(leave.days - leave.leaveBalance) || 0 }}-->
+              <!--              </div>-->
+            </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- responsive wrapper end -->
+    <hr class="hrLine">
+    <div class="d-flex bd-highlight" style="margin-bottom: 1.5%">
+      <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Leave Taken <b>{{ totalApprovedLeaveDays }} days</b>
+      </div>
+      <div class="p-2 bd-highlight">
+        <span>Leave History of </span>
+        <span class="btn btn-link downloadBtn">
+          {{ liveDate | date : " yyyy" }} <img src="assets/images/calendar.png">
+        </span>
+      </div>
+      <!--      <div class="p-2 bd-highlight">-->
+      <!--        <button class="btn btn-link downloadBtn">-->
+      <!--          Download Card <img src="assets/images/download-icon.png">-->
+      <!--        </button>-->
+      <!--      </div>-->
+    </div>
+
+
+    <div class="table-responsive">
+      <table class="table">
+        <tr class="whiteRow headerHeight">
+          <td class="tableTitleFont">Applicable From</td>
+          <td class="tableTitleFont">Applicable To</td>
+          <td class="tableTitleFont">No of Days</td>
+          <td class="tableTitleFont">Leave Type</td>
+          <td class="tableTitleFont text-center">Remarks</td>
+          <td class="tableTitleFont text-center">Status</td>
+        </tr>
+        <tr *ngIf="!leaveHistory || leaveHistory.length === 0" class="whiteRow bodyHeight">
+          <td colspan="6" class="tableDataFont text-center">No leave history available</td>
+        </tr>
+        <tr *ngFor="let leave of leaveHistory" class="whiteRow bodyHeight">
+          <td class="tableDataFont">{{ leave.applicableFrom }}</td>
+          <td class="tableDataFont">{{ leave.applicableTo }}</td>
+          <td class="tableDataFont">{{ leave.noOfDays }}</td>
+          <td class="tableDataFont">{{ leave.leaveType }}</td>
+          <td class="tableDataFont remarks-column text-center">
+            <i class="fas fa-info-circle"
+               *ngIf="leave.remarks"
+               (click)="openRemarksModal(leave.remarks)"
+               style="cursor: pointer; font-size: 18px;"></i>
+          </td>
+          <td class="tableDataFont text-center">
+            <div class="row">
+              <div class="col-md-12">
+
+                <div class="col-md-6" style="float: left;padding-left: 30%;">
+                  <span>
+                    <strong [ngClass]="{
+                      'ligthFontColor': leave.status === 'Pending',
+                      'rejectedFontColor': leave.status === 'Rejected',
+                      'approvedFontColor': leave.status === 'Approved'
+                    }">{{ leave.isCancelled ? 'Cancelled' : leave.status }}</strong></span>
+                </div>
+
+                <!--                <div class="col-md-6" style="float: left;padding-right: 25%;">-->
+                <!--                  <div class="dropdown-container" *ngIf="leave.status === 'Pending' && !leave.isCancelled">-->
+                <!--                    <button class="btn btn-link p-0 three-dots" type="button" (click)="toggleActions(leave)">-->
+                <!--                      &#x22EE;-->
+                <!--                    </button>-->
+                <!--                    <div class="dropdown-actions" *ngIf="leave.showActions">-->
+                <!--                      <div class="action-item" (click)="editLeave(leave)">-->
+                <!--                        <i class="fas fa-edit"></i> Edit-->
+                <!--                      </div>-->
+                <!--                      <div class="action-item delete" (click)="CancelLeave(leave)">-->
+                <!--                        <i class="fas fa-times-circle"></i> Cancel-->
+                <!--                      </div>-->
+                <!--                    </div>-->
+                <!--                  </div>-->
+                <!--                </div>-->
+              </div>
+            </div>
+
+
+          </td>
+
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- responsive modal start -->
+<div class="modal fade" tabindex="-1"
+     [ngClass]="{'show': isRemarksModalOpen, 'fade': true, 'modal-open-block': isRemarksModalOpen}">
+  <div class="modal-dialog responsive-modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Remarks</h6>
+        <button type="button" class="close" (click)="closeRemarksModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="row modalBodyAreaa">
+          <div class="col-sm-12">
+            <b>{{ selectedRemarks }}</b>
+          </div>
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeRemarksModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- responsive modal end -->
+
+<!-- responsive modal start -->
+<div class="modal fade" tabindex="-1"
+     [ngClass]="{'show': isEarnedModalOpen, 'fade': true, 'modal-open-block': isEarnedModalOpen}"
+     (click)="closeEarnedModal()">
+  <div class="modal-dialog responsive-modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Earned Leave Balance Details</h6>
+        <button type="button" class="close" (click)="closeEarnedModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="alternative-details">
+          <table class="table">
+            <thead>
+            <tr>
+              <th>Year</th>
+              <th>Earned leave count</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let detail of earnedLeaveDetails">
+              <td>{{ detail.leaveYear }}</td>
+              <td>{{ detail.leaveCount }}<span class="note-text-black" *ngIf="detail.leaveYear !== currentYear"> (forwarded)</span>
+              </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+              <td><strong>Available Earn Leave</strong></td>
+              <td><strong>{{ getTotalLeaveCount() }}</strong></td>
+            </tr>
+            </tfoot>
+          </table>
+          <div *ngIf="earnedLeaveDetails?.length === 0" class="no-records">
+            No records found
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="w-100">
+          <p class="note-text">* Details shown are from January 1, 2020 onwards</p>
+        </div>
+        <button type="button" class="btn btn-default" (click)="closeEarnedModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- responsive modal end -->
+
+<!-- responsive modal start -->
+<div class="modal fade" tabindex="-1"
+     [ngClass]="{'show': isAlternativeModalOpen, 'fade': true, 'modal-open-block': isAlternativeModalOpen}"
+     (click)="closeAlternativeModal()">
+  <div class="modal-dialog responsive-modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Alternative Leave Balance Details</h6>
+        <button type="button" class="close" (click)="closeAlternativeModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="alternative-details">
+          <table class="table">
+            <thead>
+            <tr>
+              <th>Date</th>
+              <th>Leave Added</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let detail of alternativeLeaveDetails">
+              <td>{{ detail.workOnOffDay | date:'mediumDate' }}</td>
+              <td>{{ detail.leaveBalance }}</td>
+            </tr>
+            </tbody>
+          </table>
+          <div *ngIf="alternativeLeaveDetails?.length === 0" class="no-records">
+            No records found
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="w-100">
+          <p class="note-text">* Details shown are from January 1, 2025 onwards</p>
+        </div>
+        <button type="button" class="btn btn-default" (click)="closeAlternativeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- responsive modal end -->
+
+<!-- responsive modal start -->
+<div class="modal fade" tabindex="-1"
+     [ngClass]="{'show': isLWPModalOpen, 'fade': true, 'modal-open-block': isLWPModalOpen}"
+     (click)="closeLWPModal()">
+  <div class="modal-dialog responsive-modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Leave Without Pay Details</h6>
+        <button type="button" class="close" (click)="closeLWPModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="alternative-details">
+          <table class="table">
+            <thead>
+            <tr>
+              <th>Applicable From</th>
+              <th>Applicable To</th>
+              <th>No of Days</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let detail of lwpLeaveDetails">
+              <td>{{ detail.applicableFrom }}</td>
+              <td>{{ detail.applicableTo }}</td>
+              <td>{{ detail.noOfDays }}</td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+              <td colspan="2"><strong>Total Requests: {{ getTotalLWPRequests() }}</strong></td>
+              <td><strong>Total Days: {{ getTotalLWPDays() }}</strong></td>
+            </tr>
+            </tfoot>
+          </table>
+          <div *ngIf="lwpLeaveDetails?.length === 0" class="no-records">
+            No records found
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="w-100">
+          <p class="note-text">* Details shown are from January 1, {{ currentYear }} onwards</p>
+        </div>
+        <button type="button" class="btn btn-default" (click)="closeLWPModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- responsive modal end -->
+
+<!-- responsive modal start -->
+<div class="modal fade" tabindex="-1"
+     [ngClass]="{'show': isMapModalOpen, 'fade': true, 'modal-open-block': isMapModalOpen}" (click)="closeMapModal()">
+  <div class="modal-dialog modal-lg map-modal-dialog responsive-modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Map View</h6>
+        <button type="button" class="close" (click)="closeMapModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <!--<hr class="hrLine">-->
+      <div class="modal-body">
+        <div class="d-flex maps-row row" *ngIf="mapCenter">
+          <div class="col-md-12">
+            <p><strong>Outstation:</strong> {{ outstationAttendance.remarks }}</p>
+          </div>
+          <br>
+          <div class="mb-2" [ngClass]="mapEnd ? 'map-col-half' : 'map-col-full'">
+            <div class="mb-1 font-weight-bold"><strong>Start location</strong></div>
+            <div id="osmMap" class="map-canvas"></div>
+          </div>
+          <div class="mb-2 map-col-half" *ngIf="outstationLocation.workEndLatitude !== null">
+            <div class="mb-1 font-weight-bold"><strong>End location</strong></div>
+            <div id="osmMapEnd" class="map-canvas"></div>
+          </div>
+        </div>
+        <div class="mt-2 small" *ngIf="mapCenter">
+          <div class="d-flex align-items-center mt-1">
+            <div class="marker-dot marker-dot--start"></div>
+            <span class="mr-3">Start marker</span>
+            <div *ngIf="outstationLocation.workEndLatitude !== null" class="marker-dot marker-dot--end ml-12"></div>
+            <span *ngIf="outstationLocation.workEndLatitude !== null"> End marker</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeMapModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- responsive modal end -->

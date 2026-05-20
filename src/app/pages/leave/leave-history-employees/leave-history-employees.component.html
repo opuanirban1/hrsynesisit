@@ -1,0 +1,102 @@
+<nb-card>
+  <nb-card-header>
+    Employee Leave History
+  </nb-card-header>
+  <nb-card-header>
+    <div aria-labelledby="headingThree" data-parent="#accordion">
+      <div class="card-body col-md-12">
+        <div class="row report-filter align-items-end" [formGroup]="dateForm">
+          <div class="col-md-2-4">
+            <div class="form-group">
+              <label>From Date:</label>
+              <input
+                class="report-select"
+                nbInput
+                fullWidth
+                placeholder="Select Date"
+                [nbDatepicker]="fromDate"
+                formControlName="fromDate"
+              />
+              <nb-datepicker #fromDate [max]="maxDate"></nb-datepicker>
+            </div>
+          </div>
+
+          <div class="col-md-2-4">
+            <div class="form-group">
+              <label>To Date:</label>
+              <input
+                class="report-select"
+                nbInput
+                fullWidth
+                placeholder="Select Date"
+                [nbDatepicker]="toDate"
+                formControlName="toDate"
+              />
+              <nb-datepicker #toDate [min]="minToDate"></nb-datepicker>
+            </div>
+          </div>
+
+          <div class="col-md-2-4">
+            <label>Employee Name:</label>
+            <div class="form-group" [formGroup]="leaveForm">
+              <input formControlName="employeeName" #autoInput nbInput type="text" (input)="onChange()"
+                placeholder="Enter Employee Name" [nbAutocomplete]="auto" fullWidth required />
+              <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+                <nb-option *ngFor="let option of filteredOptions | async" [value]="option?.name"
+                  (click)="storeNameAndID(option)">
+                  {{ option?.name }}
+                </nb-option>
+              </nb-autocomplete>
+            </div>
+          </div>
+
+          <div class="col-md-2-4">
+            <label>Leave Type:</label>
+            <div class="form-group" [formGroup]="leaveType">
+              <select class="ddlBox bg-white" formControlName="leaveType" nbInput fullWidth
+                (change)="onLeaveTypeSelectionChange($event.target.value)">
+                <option value="" disabled selected class="ash-text">Select Type</option>
+                <option class="fw-bold" *ngFor="let option of leaveTypes" [value]="option?.leaveType">
+                  {{ option?.leaveType }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+<!--          <div class="col-md-2-4">-->
+<!--            <label>Status</label>-->
+<!--            <div class="form-group" [formGroup]="statusForm">-->
+<!--              <select class="ddlBox bg-white" formControlName="leaveStatus" nbInput fullWidth-->
+<!--                (change)="onLeaveStatusSelectionChange($event.target.value)">-->
+<!--                <option value="" disabled selected class="ash-text">Select Status</option>-->
+<!--                <option class="fw-bold" *ngFor="let status of leaveStatus" [value]="status.value">-->
+<!--                  {{ status.label }}-->
+<!--                </option>-->
+<!--              </select>-->
+<!--            </div>-->
+<!--          </div>-->
+
+          <div  class="col-md-2-4">
+            <div class="form-group d-flex justify-content-end">
+              <button class="btn search-button" [disabled]="isApplyDisabled()" (click)="search()">Search</button>
+              <button class="btn reset-button" (click)="onResetButtonClick()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <nb-card-header class="file-btn" *ngIf="showDnBtn">
+      <div class="pb-3" *ngIf="date">Date Wise attendance report of {{ getFormattedDate() }}</div>
+      <span>
+        <button (click)="downloadReport()" nbButton status="primary" appearance="outline" shape="rectangle" size="small"
+          class="add-button ">
+          Download Report<nb-icon icon="download-outline"></nb-icon></button>
+      </span>
+    </nb-card-header>
+    <ng2-smart-table [settings]="settings" [source]="source">
+    </ng2-smart-table>
+  </nb-card-body>
+</nb-card>

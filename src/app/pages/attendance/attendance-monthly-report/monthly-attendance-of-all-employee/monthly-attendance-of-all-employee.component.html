@@ -1,0 +1,41 @@
+<div class="row" [nbSpinner]="loading" nbSpinnerStatus="success" nbSpinnerSize="giant">
+
+  <div class="col-lg-12">
+    <form class="row" style="display: flex;justify-content: end;" [formGroup]="reportForm">
+
+      <div class="col-sm-3">
+        <div class="form-group">
+          <input nbInput fullWidth placeholder="Year"
+                 formControlName="year" required>
+        </div>
+      </div>
+
+      <div class="col-sm-3">
+        <div class="form-group">
+          <nb-select formControlName="month" fullWidth placeholder="Month">
+            <nb-option (click)="onMonthChange('January',1)" value="january">January</nb-option>
+            <nb-option (click)="onMonthChange('February',2)" value="february">February</nb-option>
+            <nb-option (click)="onMonthChange('March',3)" value="march">March</nb-option>
+            <nb-option (click)="onMonthChange('April',4)" value="april">April</nb-option>
+            <nb-option (click)="onMonthChange('May',5)" value="may">May</nb-option>
+            <nb-option (click)="onMonthChange('June',6)" value="june">June</nb-option>
+            <nb-option (click)="onMonthChange('July',7)" value="july">July</nb-option>
+            <nb-option (click)="onMonthChange('August',8)" value="august">August</nb-option>
+            <nb-option (click)="onMonthChange('September',9)" value="september">September</nb-option>
+            <nb-option (click)="onMonthChange('October',10)" value="october">October</nb-option>
+            <nb-option (click)="onMonthChange('November',11)" value="november">November</nb-option>
+            <nb-option (click)="onMonthChange('December',12)" value="december">December</nb-option>
+          </nb-select>
+        </div>
+      </div>
+
+      <div class="col-sm-2">
+        <span fullWidth class="file-btn"><button (click)="getMonthlyReport()" nbButton
+                                                 status="info" appearance="ghost" fullWidth>Download
+            <nb-icon icon="arrow-circle-down-outline"></nb-icon></button>
+        </span>
+      </div>
+
+    </form>
+  </div>
+</div>

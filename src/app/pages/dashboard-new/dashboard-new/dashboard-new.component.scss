@@ -1,0 +1,923 @@
+.form-dashboard {
+  border-radius: 18px;
+  border-bottom-left-radius: 0;
+}
+
+.info-header-dashboard {
+  text-align: center;
+  color: #8f9bb3;
+}
+
+.form-dashboard-header {
+  font-size: 24px;
+  font-weight: unset;
+  padding-top: 15px;
+}
+
+.top-right-info-btn {
+  float: right;
+  font-family: Poppins;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 27px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  color: #FF1E1E;
+  background: #FFEDED;
+  border: solid 1px #FF1E1E;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.top-right-info-btn img {
+  margin-right: 10px;
+}
+
+.modal {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+
+.hrLine {
+  background-color: #DEE0E3;
+  margin: -10px 14px -10px 14px;
+}
+
+.hrLine2 {
+  background-color: #DEE0E3;
+  margin: 2px 14px -10px 14px;
+}
+
+.modal-header {
+  border: none;
+  flex-shrink: 0;
+}
+
+.modal-footer {
+  border: none;
+  flex-shrink: 0;
+}
+
+.modal-dialog {
+  max-width: max-content;
+  margin: 1.75rem auto;
+  width: 85%;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.modal-content {
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+}
+
+.modal-body .p-2 {
+  overflow: visible;
+}
+
+.modal-title {
+  font-family: Poppins;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.btn-default-tow {
+  border-radius: 5px;
+  border: 1px solid #08558B;
+  color: #08558B;
+  font-size: 1.1rem;
+  font-family: Poppins;
+  margin-right: 10px;
+}
+
+.btn-default-tow:disabled {
+  border-radius: 5px;
+  border: 1px solid #AAAAAA;
+  color: #424242;
+  background-color: #DFDFDF;
+  font-size: 1.1rem;
+  font-family: Poppins;
+  margin-right: 10px;
+}
+
+.btn-primary-two {
+  background-color: #085587;
+  color: #FFF;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.see-more {
+  cursor: pointer;
+  font-weight: bold;
+  color: blue;
+  padding: 5px 10px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  text-align: center;
+  width: 100%;
+}
+
+.see-more:hover:hover {
+  background-color: #e2e6ea;
+}
+
+.modalBodyAreaa {
+  border: solid 1px #DEE0E3;
+  margin-left: 1px;
+  margin-right: 1px;
+  margin-top: 10px;
+  border-radius: 5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  overflow: visible;
+}
+
+// Fix scroll issue in leave types section
+.modal-body {
+  .p-2.flex-fill {
+    overflow: visible !important;
+    
+    .modalBodyAreaa {
+      overflow: visible !important;
+      max-height: none !important;
+    }
+    
+    .modalBodyAreaaInnerBox {
+      overflow: visible !important;
+    }
+  }
+}
+
+.modalBodyAreaaInnerBox {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  padding-top: 10px;
+  font-size: 1rem;
+  height: 60px;
+}
+
+.modalBodyAreaaInnerBox b {
+  font-weight: 700;
+}
+
+.modalBodyAreaaInnerBox p {
+  margin-top: 10px;
+}
+
+.modalBodyAreaaInnerBox span {
+  float: right;
+  margin-top: -50px;
+}
+
+.rotatatArror {
+  margin-top: 6px;
+}
+
+.otherLeavesMainDiv {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.otherLeavesDiv {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  padding: 10px 10px;
+  background-color: #FFF;
+  text-align: left;
+}
+
+.otherLeavesDiv :hover {
+  border: solid 1px #DEE0E3 !important;
+}
+
+button:focus {
+  outline: none;
+  outline: 0px auto -webkit-focus-ring-color;
+}
+
+.otherLeavesDiv :hover {
+  display: block;
+  cursor: pointer;
+}
+
+.hide {
+  display: none;
+}
+
+.otherLeavesDiv:hover + .hide {
+  display: block;
+  color: red;
+}
+
+.form-group label {
+  margin-top: 16px;
+  font-family: Poppins;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+.amountBox {
+  text-align: center;
+  opacity: 0px;
+  background-color: #08558B1A;
+  border: 1px solid #08558B;
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.modalRigthBox {
+  border: solid 1px #DEE0E3;
+  border-radius: 4px;
+  margin-top: 10px;
+  padding: 10px;
+}
+
+.live-date-text {
+  font-size: 14px;
+  color: #8f9bb3;
+  margin-top: 10px;
+}
+
+body, html {
+  overflow-x: hidden;
+}
+
+.form-dashboard,
+.modalBodyAreaa,
+.modalBodyAreaaInnerBox,
+.modalRigthBox,
+.otherLeavesMainDiv,
+.otherLeavesDiv,
+.amountBox {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Override overflow for tabset to ensure tabs are visible but contained */
+.form-dashboard {
+  /* Allow horizontal scroll only for tabset, not for other content */
+  overflow-x: hidden;
+  overflow-y: visible;
+  
+  nb-route-tabset {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Global: Force tabs to always be visible, prevent responsive dropdown */
+::ng-deep .form-dashboard nb-route-tabset {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  
+  /* Hide any responsive select/dropdown */
+  nb-select,
+  .responsive-select,
+  .tabset-select {
+    display: none !important;
+  }
+  
+  /* Force tabset to always display with proper overflow */
+  .tabset {
+    display: flex !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    width: 100%;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    
+    /* Hide scrollbar but keep functionality */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  
+  ul.tabset {
+    display: flex !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .tab-link {
+    display: inline-block !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+/* Mobile: Allow horizontal scroll for tabs only */
+@media (max-width: 992px) {
+  .form-dashboard {
+    overflow-x: hidden !important; /* Keep hidden for other content */
+    overflow-y: visible !important;
+    
+    /* Allow scroll only for tabset */
+    nb-route-tabset {
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+    }
+  }
+}
+
+/* Desktop & Large Screens (≥1000px) */
+@media (min-width: 1000px) {
+  .modal-dialog {
+    max-height: 90vh;
+    margin: 1rem auto;
+  }
+  .modal-content {
+    max-height: 90vh;
+  }
+  .modal-body {
+    max-height: calc(90vh - 150px);
+    overflow-y: auto;
+  }
+}
+
+/* Large Desktop (≥1800px) */
+@media (min-width: 1800px) {
+  .modal-dialog {
+    width: 90% !important;
+    max-width: 90%;
+  }
+  .modal-title {
+    font-size: 18px;
+    line-height: 32px;
+  }
+}
+
+/* Desktop (1400px - 1799px) */
+@media (min-width: 1400px) and (max-width: 1799px) {
+  .modal-dialog {
+    width: 85% !important;
+    max-width: 85%;
+  }
+  .modal-title {
+    font-size: 16px;
+    line-height: 30px;
+  }
+}
+
+/* Large Tablet (1200px - 1399px) */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .modal-dialog {
+    width: 80% !important;
+    max-width: 80%;
+  }
+  .modal-title {
+    font-size: 15px;
+    line-height: 28px;
+  }
+}
+
+/* Tablet (1000px - 1199px) */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .modal-dialog {
+    width: 75% !important;
+    max-width: 75%;
+  }
+  .modal-title {
+    font-size: 15px;
+    line-height: 26px;
+  }
+}
+
+/* Small Tablet (900px - 999px) */
+@media (min-width: 900px) and (max-width: 999px) {
+  .modal-dialog {
+    width: 70% !important;
+    max-width: 70%;
+  }
+  .modal-title {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
+
+/* Tablet Landscape (768px - 899px) */
+@media (min-width: 768px) and (max-width: 899px) {
+  .modal-dialog {
+    width: 65% !important;
+    max-width: 65%;
+  }
+  .modal-title {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+/* Tablet Portrait (577px - 767px) */
+@media (min-width: 577px) and (max-width: 767px) {
+  .modal-dialog {
+    width: 60% !important;
+    max-width: 60%;
+  }
+  .modal-title {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+/* Tablets & Small Laptops (≤992px) */
+@media (max-width: 992px) {
+  .modal .d-flex {
+    flex-direction: column !important;
+  }
+
+  .modal .p-2.flex-fill {
+    max-width: 100% !important;
+  }
+
+  .modal-dialog {
+    width: 95% !important;
+    max-width: 95% !important;
+    max-height: 90vh;
+    margin: 0.5rem auto;
+    padding: 0 10px;
+  }
+
+  .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 90vh;
+  }
+
+  .modal-body {
+    max-height: calc(90vh - 150px);
+  }
+
+  .modal-title {
+    font-size: 14px;
+    line-height: 20px;
+    padding-right: 30px;
+  }
+
+  .form-dashboard-header {
+    text-align: center;
+  }
+
+  .top-right-info-btn {
+    float: none;
+    display: block;
+    margin: 10px auto;
+  }
+
+  /* Ensure tabs are visible on tablets */
+  .form-dashboard {
+    overflow-x: visible !important;
+    
+    nb-card-body {
+      overflow-x: visible !important;
+      overflow-y: visible !important;
+    }
+    
+    nb-route-tabset {
+      overflow-x: visible !important;
+      overflow-y: visible !important;
+    }
+  }
+}
+
+/* Mobile Devices (≤576px) */
+@media (max-width: 576px) {
+  .form-dashboard-header {
+    font-size: 20px;
+    padding-top: 12px;
+  }
+
+  .top-right-info-btn {
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    margin-top: 8px;
+    line-height: 1.3;
+    width: 100%;
+    text-align: center;
+  }
+
+  .top-right-info-btn img {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+  }
+
+  .live-date-text {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .btn-default-tow {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    font-size: 0.9rem;
+  }
+
+  .modal-dialog {
+    margin: 0.5rem;
+    padding: 0 5px;
+    width: calc(100vw - 10px) !important;
+    max-width: calc(100vw - 10px) !important;
+    max-height: 90vh;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-body {
+    max-height: calc(90vh - 120px);
+    flex: 1 1 auto;
+  }
+
+  .modal-title {
+    font-size: 13px;
+    line-height: 18px;
+    padding-right: 25px;
+  }
+
+  .modal-header {
+    padding: 10px 15px;
+    flex-shrink: 0;
+  }
+
+  .modal-footer {
+    flex-shrink: 0;
+  }
+
+  .modal-header .close {
+    font-size: 24px;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+  }
+
+  /* Ensure tabs are visible on mobile with proper containment */
+  .form-dashboard {
+    overflow-x: hidden !important; /* Prevent page overflow */
+    overflow-y: visible !important;
+    
+    nb-card {
+      overflow: hidden; /* Contain card content */
+    }
+    
+    nb-card-body {
+      overflow-x: hidden !important; /* Prevent card body overflow */
+      overflow-y: visible !important;
+      padding: 0 !important;
+    }
+    
+    nb-route-tabset {
+      overflow-x: auto !important; /* Allow horizontal scroll for tabs */
+      overflow-y: visible !important;
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      position: relative !important;
+      z-index: 1 !important;
+      box-sizing: border-box !important;
+    }
+  }
+}
+
+/* Small Phones (≤400px) */
+@media (max-width: 400px) {
+  .form-dashboard-header {
+    font-size: 16px;
+    padding-top: 8px;
+  }
+
+  .top-right-info-btn {
+    font-size: 0.9rem;
+    padding: 5px 8px;
+    margin-top: 5px;
+    line-height: 1.1;
+  }
+
+  .top-right-info-btn img {
+    width: 12px;
+    height: 12px;
+    margin-right: 5px;
+  }
+
+  .live-date-text {
+    font-size: 10px;
+    margin-top: 5px;
+  }
+
+  .modal-dialog {
+    margin: 0.5rem;
+    padding: 0 3px;
+    width: calc(100vw - 6px) !important;
+    max-width: calc(100vw - 6px) !important;
+  }
+
+  .modal-title {
+    font-size: 12px;
+    line-height: 16px;
+    padding-right: 20px;
+  }
+
+  .modal-header {
+    padding: 8px 12px;
+  }
+
+  .modal-header .close {
+    font-size: 20px;
+  }
+}
+
+/* Very Small Screens (≤320px) */
+@media (max-width: 320px) {
+  .form-dashboard-header {
+    font-size: 14px;
+    padding-top: 6px;
+  }
+
+  .top-right-info-btn {
+    font-size: 0.75rem;
+    padding: 4px 6px;
+    margin-top: 4px;
+    line-height: 1.1;
+  }
+
+  .top-right-info-btn img {
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+  }
+
+  .live-date-text {
+    font-size: 9px;
+    margin-top: 4px;
+  }
+
+  .modal-dialog {
+    margin: 0.5rem;
+    padding: 0 2px;
+    width: calc(100vw - 4px) !important;
+    max-width: calc(100vw - 4px) !important;
+  }
+
+  .modal-title {
+    font-size: 11px;
+    line-height: 14px;
+    padding-right: 18px;
+  }
+
+  .modal-header {
+    padding: 6px 10px;
+  }
+
+  .modal-header .close {
+    font-size: 18px;
+  }
+}
+
+/* Ensure nb-route-tabset tabs are visible on all screen sizes */
+::ng-deep .form-dashboard nb-route-tabset {
+  display: block !important;
+  width: 100%;
+  overflow: visible !important;
+
+  /* Prevent responsive dropdown/select from appearing */
+  nb-select,
+  select,
+  .responsive-select {
+    display: none !important;
+  }
+
+  .tabset {
+    display: flex !important;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    flex-wrap: nowrap;
+    
+    /* Hide scrollbar but keep functionality */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  ul.tabset {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .tab-link {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: fit-content;
+  }
+}
+
+/* Ensure nb-card properly contains tabs */
+.form-dashboard {
+  nb-card {
+    overflow: hidden; /* Contain card content */
+  }
+  
+  nb-card-body {
+    overflow-x: hidden !important; /* Prevent horizontal overflow of card body */
+    overflow-y: visible !important;
+    padding: 0 !important; /* Remove padding that might cause overflow */
+  }
+  
+  /* Allow horizontal scroll only for tabset */
+  nb-route-tabset {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Responsive tab styles for small screens */
+@media (max-width: 992px) {
+  ::ng-deep .form-dashboard nb-route-tabset {
+    display: block !important;
+    
+    .tabset {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    
+    ul.tabset {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    
+    .tab-link {
+      display: inline-block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      padding: 0.75rem 1rem !important;
+      font-size: 0.875rem !important;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  ::ng-deep .form-dashboard nb-route-tabset {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    box-sizing: border-box !important;
+    
+    /* Force hide any responsive dropdown/select */
+    nb-select,
+    select,
+    .responsive-select,
+    .tabset-select {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      height: 0 !important;
+      width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    /* Force show tabset with proper containment */
+    .tabset {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      flex-wrap: nowrap !important;
+      height: auto !important;
+      min-height: 48px !important;
+      box-sizing: border-box !important;
+      -webkit-overflow-scrolling: touch;
+      
+      /* Hide scrollbar but keep functionality */
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+    
+    ul.tabset {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: auto !important;
+      min-height: 48px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+    }
+    
+    li {
+      display: inline-block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      height: auto !important;
+      flex-shrink: 0 !important;
+    }
+    
+    .tab-link {
+      display: inline-block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      padding: 0.5rem 0.75rem !important;
+      font-size: 0.75rem !important;
+      min-width: auto !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      height: auto !important;
+      line-height: 1.5 !important;
+      color: #2a2a2a !important;
+      background-color: transparent !important;
+      cursor: pointer !important;
+      text-decoration: none !important;
+      border: none !important;
+      position: relative !important;
+      z-index: 1 !important;
+    }
+    
+    .tab-link.active {
+      color: #08558b !important;
+      font-weight: 600 !important;
+    }
+    
+    /* Ensure tab content is visible */
+    nb-tab {
+      display: block !important;
+    }
+    
+    /* Ensure router outlet content is visible */
+    router-outlet {
+      display: block !important;
+    }
+  }
+}

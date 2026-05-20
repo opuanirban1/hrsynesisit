@@ -1,0 +1,316 @@
+<!-- Type selector -->
+<div class="row input-container">
+    <div class="col-md-4">
+        <label>Select Type</label>
+        <span class="text-danger">*</span>
+        <select class="form-control" [(ngModel)]="selectedType" (change)="onTypeSelect(selectedType)">
+            <option value="">-- Select Type --</option>
+            <option [value]="TRAINING_TYPE.TRAINING">Training</option>
+            <option [value]="TRAINING_TYPE.CERTIFICATION">Certification</option>
+            <option [value]="TRAINING_TYPE.OTHER">Other</option>
+        </select>
+    </div>
+</div>
+
+<!-- ═══════════════════ TRAINING FORM ═══════════════════ -->
+<form [formGroup]="trainingAndCertificateFrom" *ngIf="selectedType === TRAINING_TYPE.TRAINING">
+    <nb-card>
+        <nb-card-body>
+
+            <div class="row input-container">
+                <div class="col-md-6">
+                    <label>Training Title</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" formControlName="trainingTitle"
+                           [ngClass]="[isThisChange('trainingTitle') ? 'red-solid-border' : '']"
+                           placeholder="Enter Training Title">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['trainingTitle']?.invalid && trainingAndCertificateFrom.controls['trainingTitle']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['trainingTitle'].errors['required']">
+                            Training Title is required!
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label>Training Institution</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" formControlName="institute"
+                           [ngClass]="[isThisChange('institute') ? 'red-solid-border' : '']"
+                           placeholder="Enter Training Institution">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['institute']?.invalid && trainingAndCertificateFrom.controls['institute']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['institute'].errors['required']">
+                            Training Institution is required!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row input-container">
+                <div class="col-md-6">
+                    <label>Start Date</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" type="date" formControlName="startDate"
+                           [ngClass]="[isThisChange('startDate') ? 'red-solid-border' : '']">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['startDate']?.invalid && trainingAndCertificateFrom.controls['startDate']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['startDate'].errors['required']">
+                            Start Date is required!
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label>Duration</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" formControlName="duration"
+                           [ngClass]="[isThisChange('duration') ? 'red-solid-border' : '']"
+                           placeholder="Enter Duration">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['duration']?.invalid && trainingAndCertificateFrom.controls['duration']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['duration'].errors['required']">
+                            Duration is required!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row input-container">
+                <div class="col-md-6">
+                    <label>End Date</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" type="date" formControlName="endDate"
+                           [ngClass]="[isThisChange('endDate') ? 'red-solid-border' : '']">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['endDate']?.invalid && trainingAndCertificateFrom.controls['endDate']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['endDate'].errors['required']">
+                            End Date is required!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row input-container">
+                <div class="col-md-12">
+                    <label>Training Summary</label>
+                    <textarea class="form-control" formControlName="remarks"
+                              [ngClass]="[isThisChange('remarks') ? 'red-solid-border' : '']"
+                              placeholder="Enter Training Summary" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="row input-container">
+                <div class="col-md-12 d-flex justify-content-end">
+                    <button class="btn-add" type="button" (click)="add()" [disabled]="!trainingAndCertificateFrom.valid">
+                        <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                        ADD
+                    </button>
+                </div>
+            </div>
+
+        </nb-card-body>
+    </nb-card>
+</form>
+
+<!-- ═══════════════════ CERTIFICATION FORM ═══════════════════ -->
+<form [formGroup]="trainingAndCertificateFrom" *ngIf="selectedType === TRAINING_TYPE.CERTIFICATION">
+    <nb-card>
+        <nb-card-body>
+
+            <div class="row input-container">
+                <div class="col-md-6">
+                    <label>Certification Name</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" formControlName="certificationName"
+                           [ngClass]="[isThisChange('certificationName') ? 'red-solid-border' : '']"
+                           placeholder="Enter Certification Name">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['certificationName']?.invalid && trainingAndCertificateFrom.controls['certificationName']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['certificationName'].errors['required']">
+                            Certification Name is required!
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label>Issued By</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" formControlName="issuedBy"
+                           [ngClass]="[isThisChange('issuedBy') ? 'red-solid-border' : '']"
+                           placeholder="Enter Issuing Organization">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['issuedBy']?.invalid && trainingAndCertificateFrom.controls['issuedBy']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['issuedBy'].errors['required']">
+                            Issued By is required!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row input-container">
+                <div class="col-md-6">
+                    <label>License Number</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" formControlName="licenseNumber"
+                           [ngClass]="[isThisChange('licenseNumber') ? 'red-solid-border' : '']"
+                           placeholder="Enter License Number">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['licenseNumber']?.invalid && trainingAndCertificateFrom.controls['licenseNumber']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['licenseNumber'].errors['required']">
+                            License Number is required!
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label>Issue Date</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" type="date" formControlName="issueDate"
+                           [ngClass]="[isThisChange('issueDate') ? 'red-solid-border' : '']">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['issueDate']?.invalid && trainingAndCertificateFrom.controls['issueDate']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['issueDate'].errors['required']">
+                            Issue Date is required!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row input-container">
+                <div class="col-md-6">
+                    <label>Duration</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" formControlName="duration"
+                           [ngClass]="[isThisChange('duration') ? 'red-solid-border' : '']"
+                           placeholder="Enter Duration">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['duration']?.invalid && trainingAndCertificateFrom.controls['duration']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['duration'].errors['required']">
+                            Duration is required!
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label>Expiry Date</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" type="date" formControlName="expiryDate"
+                           [ngClass]="[isThisChange('expiryDate') ? 'red-solid-border' : '']">
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['expiryDate']?.invalid && trainingAndCertificateFrom.controls['expiryDate']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['expiryDate'].errors['required']">
+                            Expiry Date is required!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row input-container">
+                <div class="col-md-12">
+                    <label>Certification Summary</label>
+                    <textarea class="form-control" formControlName="remarks"
+                              [ngClass]="[isThisChange('remarks') ? 'red-solid-border' : '']"
+                              placeholder="Enter Certification Summary" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="row input-container">
+                <div class="col-md-6">
+                    <label>Certificate Document Link</label>
+                    <span class="text-danger">*</span>
+                    <input class="form-control" formControlName="attachmentLink"
+                           [ngClass]="[trainingAndCertificateFrom.controls['attachmentLink']?.invalid && trainingAndCertificateFrom.controls['attachmentLink']?.touched ? 'red-solid-border' : '']"
+                           placeholder="Google Drive or OneDrive link">
+                    <small class="text-muted">Paste a shareable link from Google Drive or OneDrive</small>
+                    <div class="alert alert-warning mt-1 p-2" style="font-size: 0.8rem;">
+                        <nb-icon icon="alert-triangle-outline" style="margin-right: 4px;"></nb-icon>
+                        <strong>Important:</strong> Make sure the link is set to <strong>"Anyone with the link can view"</strong> before submitting. Links with restricted access cannot be opened by reviewers.
+                    </div>
+                    <div class="alert-message"
+                         *ngIf="trainingAndCertificateFrom.controls['attachmentLink']?.invalid && trainingAndCertificateFrom.controls['attachmentLink']?.touched">
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['attachmentLink'].errors['required']">
+                            Attachment link is required!
+                        </p>
+                        <p class="alert-message"
+                           [hidden]="!trainingAndCertificateFrom.controls['attachmentLink'].errors['pattern']">
+                            Must be a valid Google Drive or OneDrive link.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <button class="btn-add" type="button" (click)="add()" [disabled]="!trainingAndCertificateFrom.valid">
+                        <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                        ADD
+                    </button>
+                </div>
+            </div>
+
+        </nb-card-body>
+    </nb-card>
+</form>
+
+<!-- ═══════════════════ TABLE ═══════════════════ -->
+<div class="row" *ngIf="selectedType">
+    <div class="col-lg-12">
+        <nb-card>
+            <nb-card-header class="info-header">
+                {{ selectedType === TRAINING_TYPE.TRAINING ? 'Training' :
+                   selectedType === TRAINING_TYPE.CERTIFICATION ? 'Certification' : 'Other' }} Information
+            </nb-card-header>
+            <ng2-smart-table
+                    class="smart-table"
+                    [settings]="settings"
+                    [source]="source"
+                    (userRowSelect)="onRowSelect($event)"
+                    (deleteConfirm)="onDeleteConfirm($event)">
+            </ng2-smart-table>
+            <!-- Save — only shown after user clicks ADD, hidden once VERIFY or APPROVE -->
+            <div class="row input-container"
+                 *ngIf="hasNewRecords
+                        && selectedType !== TRAINING_TYPE.OTHER
+                        && status !== STATUS.VERIFY
+                        && status !== STATUS.APPROVED">
+                <div class="col-md-12" *ngIf="userRole === 'EMPLOYEE' || isAdmin">
+                    <button Class="save" type="button" [disabled]="changeLength === 0"
+                            (click)="onSubmit()">
+                        <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                        Save & Continue
+                    </button>
+                </div>
+            </div>
+
+            <!-- Verify / Approve — shown for any type as long as records exist -->
+            <div class="row input-container"
+                 *ngIf="trainingAndCertificateList.length !== 0 && status !== STATUS.APPROVED
+                        && (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN') && !isAdmin">
+                <div class="col-md-12">
+                    <button class="btn verify-continue"
+                            *ngIf="status === STATUS.PENDING && approvalPermission.includes('VERIFY')"
+                            type="button" (click)="approveTrainingAndCertificate()">
+                        <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                        Verify
+                    </button>
+                    <p *ngIf="(status === STATUS.VERIFY || status === STATUS.APPROVED)
+                               && (approvalPermission.includes('VERIFY') || approvalPermission.includes('APPROVE'))"
+                       class="p-style">
+                        Training and certificate information is already {{ getStatusPastTense() }}
+                    </p>
+                    <button class="btn verify-continue"
+                            *ngIf="status === STATUS.VERIFY && approvalPermission.includes('APPROVE')"
+                            type="button" (click)="approveTrainingAndCertificate()">
+                        <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                        Approve
+                    </button>
+                </div>
+            </div>
+        </nb-card>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="row" *ngIf="rowData?.employeeId !== userId?.id" style="justify-content: center">
+  <button style="margin-right: 4px; border-radius: 50%;" size="small"
+          *ngIf="rowData.status!=='Approved' && rowData.status!=='Rejected'"
+          class="tb-button" nbButton
+          status="success"
+          (click)="approve()">
+    <nb-icon icon="checkmark-outline"></nb-icon>
+  </button>
+  <button style="border-radius: 50%;" size="small" class="tb-button" nbButton status="danger"
+          *ngIf="rowData.status!=='Approved'&& rowData.status!=='Rejected'"
+          (click)="reject()">
+    <nb-icon icon="close-outline"></nb-icon>
+  </button>
+
+</div>
+<div class="row" *ngIf="rowData?.employeeId === userId?.id" style="justify-content: center">
+  <button style="border-radius: 50%;" size="small" class="tb-button" nbButton status="danger"
+          *ngIf="rowData.status!=='Approved'&& rowData.status!=='Rejected'&& rowData.isCancelled ===false"
+          (click)="cancel()">
+    <nb-icon icon="close-outline"></nb-icon>
+  </button>
+  <span class="row" *ngIf="rowData.status!=='Pending' && rowData.isCancelled ===false" style="justify-content: center">
+    {{rowData?.status}}
+  </span>
+</div>
+<!--<div *ngIf="rowData.status!=='pending' && rowData.employeeId !== userId.id" class="row" style="justify-content: center">-->
+<!--  <div *ngIf="rowData.status==='approved'" style="color: #3f4fda">-->
+<!--    <nb-icon icon="checkmark-outline"></nb-icon>-->
+<!--  </div>-->
+
+<!--  <div *ngIf="rowData.status==='rejected'" style="color: #3f4fda">-->
+<!--    <nb-icon icon="close-outline"></nb-icon>-->
+<!--  </div>-->
+<!--</div>-->
+

@@ -1,0 +1,442 @@
+<ngx-attendance-leave-new-ui></ngx-attendance-leave-new-ui>
+
+<div class="container" *ngIf="listDataMainDiv">
+    <div class="d-flex bd-highlight">
+        <div class="p-2 flex-grow-1 bd-highlight body-Heading">Attendance Report</div>
+        <div class="p-2 bd-highlight">
+            <form class="form-inline">
+                <div class="input-group mb-2 mr-sm-2">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text">
+                        <img src="assets/images/search-Icon.png">
+                    </div>
+                  </div>
+                  <input type="text" class="form-control searchInput"  id="inlineFormInputGroupUsername2" placeholder="Search...">
+                </div>
+              </form>
+        </div>
+        <div class="p-2 bd-highlight">
+            <button class="btn btn-link downloadBtn">
+               <img src="assets/images/download-icon.png"> Download Report
+            </button>
+        </div>
+        <div class="p-2 bd-highlight">
+          <button (click)="filterDivButton()" class="btn btn-link downloadBtnList">
+             <img src="assets/images/list-icon.png">
+          </button>
+      </div>
+    </div>
+
+    <div class="container cardCustom" *ngIf="filterDivArea">
+      <div class="d-flex align-content-start flex-wrap bd-highlight mb-3">
+        <div class="p-2 bd-highlight inputCustomWidth1"> <input type="text" placeholder="Form" class="form-control"></div>
+        <div class="p-2 bd-highlight inputCustomWidth1"> <input type="text" placeholder="Form" class="form-control"></div>
+        <div class="p-2 bd-highlight inputCustomWidth1"> <input type="text" placeholder="Form" class="form-control"></div>
+        <div class="p-2 bd-highlight"><button class="btn btn-link downloadBtnList">Apply Filter</button></div>
+      </div>
+    </div>
+
+    <div class="container plr-0">
+      <div class="table-responsive">
+        <table class="table">
+          <tr class="whiteRow">
+            <td class="tableTitleFont">Name</td>
+            <td class="tableTitleFont">Designation</td>
+            <td class="tableTitleFont">Team Name</td>
+            <td class="tableTitleFont">Department</td>
+            <td class="tableTitleFont">From Date</td>
+            <td class="tableTitleFont">To date</td>
+            <td class="tableTitleFont">Office Hour</td>
+            <td class="tableTitleFont">Work Hour</td>
+            <td class="tableTitleFont">Deviation</td>
+          </tr>
+          <tr class="whiteRow">
+            <td class="tableDataFont">
+              <img (click)="showDetailsInfo()" src="assets/images/profifle-Img.png" class="imgRadious"> Shihabul Islam Shajib
+            </td>
+            <td class="tableDataFont">UX Lead</td>
+            <td class="tableDataFont">E-government</td>
+            <td class="tableDataFont">Software Development & Implementation</td>
+            <td class="tableDataFont">20-08-2024</td>
+            <td class="tableDataFont">Work from Office</td>
+            <td class="tableDataFont">08:13:16am</td>
+            <td class="tableDataFont">10:46:58am</td>
+            <td class="tableDataFont"><b>On Time</b></td>
+          </tr>
+          <tr class="whiteRow">
+            <td class="tableDataFont">
+              <img (click)="showDetailsInfo()" src="assets/images/profifle-Img.png" class="imgRadious"> Shihabul Islam Shajib
+            </td>
+            <td class="tableDataFont">UX Lead</td>
+            <td class="tableDataFont">E-government</td>
+            <td class="tableDataFont">Software Development & Implementation</td>
+            <td class="tableDataFont">20-08-2024</td>
+            <td class="tableDataFont">Work from Office</td>
+            <td class="tableDataFont">08:13:16am</td>
+            <td class="tableDataFont">10:46:58am</td>
+            <td class="tableDataFont"><b class="lateColor">Late</b></td>
+          </tr>
+          <tr class="whiteRow">
+            <td class="tableDataFont">
+              <img (click)="showDetailsInfo()" src="assets/images/profifle-Img.png" class="imgRadious"> Shihabul Islam Shajib
+            </td>
+            <td class="tableDataFont">UX Lead</td>
+            <td class="tableDataFont">E-government</td>
+            <td class="tableDataFont">Software Development & Implementation</td>
+            <td class="tableDataFont">20-08-2024</td>
+            <td class="tableDataFont">Work from Office</td>
+            <td class="tableDataFont">08:13:16am</td>
+            <td class="tableDataFont">10:46:58am</td>
+            <td class="tableDataFont"><b class="earlyColor">Late</b></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+</div>
+
+
+<div class="container plr-0" *ngIf="profileInformationMainDiv">
+  <div class="col-sm-12 ditailsTitle ligthFontColor"><img (click)="backListButton()" src="assets/images/back-Vector.png" alt=""> Team Members/ <span>Nadia Sultana</span> </div>
+
+  <div class="row">
+    <div class="col-sm-2">
+        <div class="col-sm-12 profileBox profileBoxHeight">
+            <img src="assets/images/female1.png" class="img-thumbnail profileImg">
+        </div>
+    </div>
+    <div class="col-sm-4 whiteBox tesxtStyle P-2">
+        <table class="infoTable">
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left" style="width: 40%;">Name</td>
+                <td class="proName txt-left">Nadia Sultana</td>
+            </tr>
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left">ID</td>
+                <td class="txtDarkColor txt-left">#10199</td>
+            </tr>
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left">Designation</td>
+                <td class="txtDarkColor txt-left">Junior UX Designer</td>
+            </tr>
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left">Team</td>
+                <td class="txtDarkColor txt-left">UX-eGovernment team</td>
+            </tr>
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left">Department</td>
+                <td class="txtDarkColor txt-left">Software Development & Implementation</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div class="col-sm-3">
+        <div class="col-sm-12  whiteBox tesxtStyle P-2 profileBoxHeight2">
+            <table class="infoTable">
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left" style="width: 50%;">Email</td>
+                    <td class="txtDarkColor txt-left">sihiabatmail.com</td>
+                </tr>
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left">Phone Number</td>
+                    <td class="txtDarkColor txt-left">01715 167 399</td>
+                </tr>
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left">Location</td>
+                    <td class="txtDarkColor txt-left">BDBL 2nd Floor</td>
+                </tr>
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left">Line Manager</td>
+                    <td class="txtDarkColor txt-left">Shihabul Islam Shajib</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-sm-3">
+      <div class="col-sm-12  whiteBox tesxtStyle P-2 profileBoxHeight2">
+          <table class="infoTable">
+              <tr>
+                  <td class="txtLigthtColor infoTable txt-left" style="width: 50%;">In time</td>
+                  <td class="txtDarkColor txt-left">09:00 AM</td>
+              </tr>
+              <tr>
+                  <td class="txtLigthtColor infoTable txt-left">Out time</td>
+                  <td class="txtDarkColor txt-left">06:00 PM</td>
+              </tr>
+              <tr>
+                  <td class="txtLigthtColor infoTable txt-left">Weekends</td>
+                  <td class="txtDarkColor txt-left">Friday & Satterday</td>
+              </tr>
+              <tr>
+                  <td class="txtLigthtColor infoTable txt-left">Status</td>
+                  <td class="txtDarkColor txt-left">On Time</td>
+              </tr>
+          </table>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row mt-20">
+    <div class="col-sm-12">
+        <button (click)="jobCardButton()" class="tabBtnCustom">Monthly Job Card</button>
+        <button (click)="analyticsButton()" class="tabBtnCustom">Analytics</button>
+        <button (click)="historyButton()" class="tabBtnCustom">History</button>
+    </div>
+ </div>
+
+ <div class="container plr-0" *ngIf="jobCardMaidDiv">
+    <div class="d-flex bd-highlight">
+      <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Monthly Job Card</div>
+        <div class="p-2 bd-highlight">
+          <button class="btn btn-link downloadBtn">
+            September 2024 <img src="assets/images/calendar.png">
+          </button>
+        </div>
+        <div class="p-2 bd-highlight">
+            <button class="btn btn-link downloadBtn">
+              <img src="assets/images/download-icon.png"> Download Card
+            </button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table">
+        <tr class="whiteRow">
+          <td class="tableTitleFont">Date/Day</td>
+          <td class="tableTitleFont">In Time</td>
+          <td class="tableTitleFont">Out Time</td>
+          <td class="tableTitleFont">Remarks</td>
+          <td class="tableTitleFont">Status</td>
+          <td class="tableTitleFont">Working Hour</td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">1st, Sunday</td>
+          <td class="tableDataFont">09.02 AM</td>
+          <td class="tableDataFont">06.45 PM</td>
+          <td class="tableDataFont"></td>
+          <td class="tableDataFont">On-Time</td>
+          <td class="tableDataFont"><b>09.45 hr</b></td>
+        </tr>
+        <tr class="remarksBg">
+          <td class="tableDataFont">1st, Sunday</td>
+          <td class="tableDataFont"></td>
+          <td class="tableDataFont"></td>
+          <td class="tableDataFont">Family Dependency</td>
+          <td class="tableDataFont">On Leave</td>
+          <td class="tableDataFont"><b>On Time</b></td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">1st, Sunday</td>
+          <td class="tableDataFont">09.02 AM</td>
+          <td class="tableDataFont">06.45 PM</td>
+          <td class="tableDataFont"></td>
+          <td class="tableDataFont">On-Time</td>
+          <td class="tableDataFont"><b>09.45 hr</b></td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">1st, Sunday</td>
+          <td class="tableDataFont">09.02 AM</td>
+          <td class="tableDataFont">06.45 PM</td>
+          <td class="tableDataFont"></td>
+          <td class="tableDataFont">On-Time</td>
+          <td class="tableDataFont"><b>09.45 hr</b></td>
+        </tr>
+        <tr class="remarksBg">
+          <td class="tableDataFont">1st, Sunday</td>
+          <td class="tableDataFont"></td>
+          <td class="tableDataFont"></td>
+          <td class="tableDataFont">Family Dependency</td>
+          <td class="tableDataFont">On Leave</td>
+          <td class="tableDataFont"><b>On Time</b></td>
+        </tr>
+      </table>
+    </div>
+ </div>
+
+ <div class="container plr-0" *ngIf="analyticsMaidDiv">
+  <div class="d-flex bd-highlight">
+    <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Attendance Information</div>
+      <div class="p-2 bd-highlight">
+          <button class="btn btn-link downloadBtn">
+            <img src="assets/images/download-icon.png"> Download Report
+          </button>
+      </div>
+      <div class="p-2 bd-highlight">
+        <button class="btn btn-link downloadBtn">
+           September 2024 <img src="assets/images/calendar.png">
+        </button>
+      </div>
+    </div>
+
+    <div class="row mt-20">
+
+      <div class="col-sm-6">
+        <div class="col-sm-12 cardCustom paiChartDivHeight">
+          <div class="d-flex justify-content-between bd-highlight mb-3 borderBottom">
+            <div class="p-2 bd-highlight">Working hours</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6">
+        <div class="col-sm-12 cardCustom paiChartDivHeight">
+          <div class="d-flex justify-content-between bd-highlight mb-3 borderBottom">
+            <div class="p-2 bd-highlight">Work Location</div>
+            <div class="p-2 bd-highlight">
+              <button class="btn btn-link calendarBtn">
+                2024 <img src="assets/images/calendar.png">
+             </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6">
+        <div class="col-sm-12 cardCustom paiChartDivHeight">
+          <div class="d-flex justify-content-between bd-highlight mb-3 borderBottom">
+            <div class="p-2 bd-highlight">Leave Type</div>
+            <div class="p-2 bd-highlight">
+              <button class="btn btn-link calendarBtn">
+                2024 <img src="assets/images/calendar.png">
+             </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6">
+        <div class="col-sm-12 cardCustom paiChartDivHeight">
+          <div class="d-flex justify-content-between bd-highlight mb-3 borderBottom">
+            <div class="p-2 bd-highlight">Check-in-times</div>
+            <div class="p-2 bd-highlight">
+              <button class="btn btn-link calendarBtn">
+                2024 <img src="assets/images/calendar.png">
+             </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+ </div>
+
+ <div class="container plr-0" *ngIf="historyMaidDiv">
+    <div class="d-flex bd-highlight">
+      <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Attendance Information</div>
+    </div>
+
+    <div class="col-sm-12 cardCustom mt-20">
+      <div class="d-flex bd-highlight">
+        <div class="p-2 flex-fill bd-highlight availableTxt ">
+          <h2>12</h2>
+          <b>Available Leave(s)</b>
+        </div>
+        <div class="p-2 flex-fill bd-highlight">
+          <div class="row">
+            <div class="col-sm-12">Available Leave(s) breakdown</div>
+            <div class="col-sm-2">
+              <div class="col-sm-12 boxDiv">
+                <b>Casual</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2">
+              <div class="col-sm-12 boxDiv">
+                <b>Sick</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2">
+              <div class="col-sm-12 boxDiv">
+                <b>Earned</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2">
+              <div class="col-sm-12 boxDiv">
+                <b>Alternative</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2 ">
+              <div class="col-sm-12 boxDiv ligthBGcColor">
+                <b>Paternal</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2 ">
+              <div class="col-sm-12 boxDiv ligthBGcColor">
+                <b>Matrimonial</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex bd-highlight">
+      <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Leave Taken  <b>5days</b></div>
+        <div class="p-2 bd-highlight">
+          Leave History of
+          <button class="btn btn-link downloadBtn">
+             <img src="assets/images/calendar.png"> 2024
+          </button>
+        </div>
+        <div class="p-2 bd-highlight">
+            <button class="btn btn-link downloadBtn">
+               Download Card <img src="assets/images/download-icon.png">
+            </button>
+        </div>
+    </div>
+
+
+
+    <div class="table-responsive">
+      <table class="table">
+        <tr class="whiteRow">
+          <td class="tableTitleFont">Applicable From</td>
+          <td class="tableTitleFont">Applicable To</td>
+          <td class="tableTitleFont">No of Days</td>
+          <td class="tableTitleFont">Leave Type</td>
+          <td class="tableTitleFont">Remarks</td>
+          <td class="tableTitleFont">Status</td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">1</td>
+          <td class="tableDataFont">Casual</td>
+          <td class="tableDataFont">Family Dependency</td>
+          <td class="tableDataFont"><b class="ligthFontColor">Pending</b></td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">1</td>
+          <td class="tableDataFont">Casual</td>
+          <td class="tableDataFont">Family Dependency</td>
+          <td class="tableDataFont"><b class="rejectedFontColor">Rejected</b></td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">1</td>
+          <td class="tableDataFont">Casual</td>
+          <td class="tableDataFont">Family Dependency</td>
+          <td class="tableDataFont"><b class="approvedFontColor">Approved</b></td>
+        </tr>
+      </table>
+    </div>
+ </div>
+
+</div>

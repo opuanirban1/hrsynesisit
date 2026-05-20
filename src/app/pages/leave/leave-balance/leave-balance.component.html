@@ -1,0 +1,45 @@
+<nb-card>
+  <nb-card-header>
+    Leave Balances
+    <div class="row d-flex" aria-labelledby="headingThree" data-parent="#accordion" [formGroup]="leaveForm">
+      <div class="col-md-3 ">
+        <div class="form-group" >
+          <input formControlName="employeeName" #autoInput nbInput type="text"
+            (input)="onChange()" placeholder="Enter Employee Name" [nbAutocomplete]="auto" [(ngModel)]="selectedValue"
+            fullWidth required />
+          <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+            <nb-option *ngFor="let option of filteredOptions | async" [value]="option?.name"
+              (click)="storeNameAndID(option)">
+              {{ option?.name }}
+            </nb-option>
+          </nb-autocomplete>
+        </div>
+      </div>
+      <div class="col-md-3 ">
+        <div class="form-group" >
+          <nb-select formControlName="status" [placeholder]="statusPlaceholder" fullWidth>
+            <nb-option *ngFor="let status of statusOptions" [value]="status.value">{{status.label}}</nb-option>
+          </nb-select>
+        </div>
+      </div>
+      <div class="col-md-3 ">
+        <div class="form-group d-flex justify-content-end">
+        <button class="btn search-button" (click)="getLeaveBalances()" [disabled]="!leaveForm.valid">Submit</button>
+        <button class="btn reset-button" (click)="onResetButtonClick()">Reset</button>
+        </div>
+      </div>
+      <div class="col-md-3 text-right">
+        <span class="file-btn">
+          <button (click)="downloadReport()" nbButton status="primary" appearance="outline" shape="rectangle" size="small"
+            class="add-button ">
+            Download Report<nb-icon icon="download-outline"></nb-icon></button>
+        </span>
+      </div>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body>
+    <ng2-smart-table [settings]="settings" [source]="source">
+    </ng2-smart-table>
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,102 @@
+
+<div class="row">
+  <div class="col-md-2 padding-remove">
+    <ngx-min-card title="Sick Leave" balance="{{sickLeave}}" spend="{{sickLeaveSpend}}" icon="thermometer" status="warning"></ngx-min-card>
+  </div>
+  <div class="col-md-2 padding-remove"  >
+    <ngx-min-card title="Casual Leave"  balance="{{casualLeave}}" spend="{{casualLeaveSpend}}" icon="person-outline" status="info"></ngx-min-card>
+  </div>
+  <div class="col-sm-2 padding-remove">
+    <ngx-min-card title="Matrimonial Leave"  balance="{{matrimonialLeave}}" spend="{{matrimonialLeaveSpend}}" icon="heart" status="danger"></ngx-min-card>
+  </div>
+  <div class="col-sm-2 padding-remove" *ngIf="isMale===true">
+    <ngx-min-card title="Paternal Leave"  balance="{{paternalLeave}}" spend="{{paternalLeaveSpend}}" icon="person-outline" status="info"></ngx-min-card>
+  </div>
+  <div class="col-sm-2 padding-remove" *ngIf="isMale===false">
+    <ngx-min-card title="Maternal Leave"  balance="{{maternalLeave}}" spend="{{maternalLeaveSpend}}" icon="person-outline" status="info"></ngx-min-card>
+  </div>
+  <div class="col-sm-2 padding-remove">
+    <ngx-min-card title="Earned Leave"  balance="{{earnedLeave}}" spend="{{earnedLeaveSpend}}" icon="person-outline" status="info"></ngx-min-card>
+  </div>
+  <div class="col-sm-2 padding-remove">
+    <ngx-min-card title="Alternative Leave"  balance="{{alternativeLeave}}" spend="{{alternativeLeaveSpend}}" icon="person-outline" status="info"></ngx-min-card>
+  </div>
+
+</div>
+<div class="row">
+  <div class="col-sm-3 padding-remove">
+    <ngx-mini-card title="Total Employees" count="{{countEmployee}}" icon="people" status="primary"></ngx-mini-card>
+  </div>
+  <div class="col-sm-3 padding-remove">
+    <ngx-mini-card title="Employees present today" count="{{totalPresent}}" icon="people" status="success"></ngx-mini-card>
+  </div>
+  <div class="col-sm-3 padding-remove">
+    <ngx-mini-card title="Employees on-leave today" count="{{totalOnLeave}}" icon="person-outline" status="warning"></ngx-mini-card>
+  </div>
+  <div class="col-sm-3 padding-remove">
+    <ngx-mini-card title="Employees absent today" count="{{totalAbsent}}" icon="person" status="danger"></ngx-mini-card>
+  </div>
+  <!--<div class="col-sm-3">
+    <ngx-mini-card title="Total Projects" count="{{countProject}}" icon="grid-outline" status="info"></ngx-mini-card>
+  </div>-->
+</div>
+<div class="row">
+  <!-- <div class="col-xxxl-3 col-xxl-4 col-lg-5 col-md-6">
+    <ngx-solar [chartValue]="solarValue"></ngx-solar>
+  </div> -->
+  <div class="col-lg-12">
+    <ngx-pie-chart></ngx-pie-chart>
+  </div>
+  <!--<div class="col-lg-6">
+    <ngx-solar [chartValue]="solarValue"></ngx-solar>
+    <ngx-traffic></ngx-traffic>
+  </div>-->
+</div>
+<!--<div class="row">
+  <div class="col-lg-12">
+    <ngx-ecommerce-visitors-analytics></ngx-ecommerce-visitors-analytics>
+  </div>
+</div>-->
+<!-- <div class="row">
+  <div class="col-xxxl-3 col-md-6" *ngFor="let statusCard of statusCards">
+    <ngx-status-card [title]="statusCard.title" [type]="statusCard.type">
+      <i [ngClass]="statusCard.iconClass"></i>
+    </ngx-status-card>
+  </div>
+
+</div> -->
+
+<!-- <div class="row">
+  <div class="col-xxxl-3 col-xxl-4 col-lg-5 col-md-6">
+    <ngx-temperature></ngx-temperature>
+  </div>
+
+  <div class="col-xxxl-9 col-xxl-8 col-lg-7 col-md-6">
+    <ngx-electricity></ngx-electricity>
+  </div>
+</div> -->
+
+<!-- <div class="row">
+  <div class="col-xxxl-9 col-xl-12">
+    <ngx-rooms></ngx-rooms>
+  </div>
+
+  <div class="col-xxxl-3 col-xxl-4 col-lg-7 col-md-6">
+    <ngx-contacts></ngx-contacts>
+  </div>
+
+  <div class="col-xxxl-3 col-xxl-4 col-lg-5 col-md-6">
+    <ngx-solar [chartValue]="solarValue"></ngx-solar>
+
+    <ngx-kitten></ngx-kitten>
+  </div>
+
+  <div class="col-xxxl-3 col-xxl-4 col-md-5">
+    <ngx-traffic></ngx-traffic>
+    <ngx-weather></ngx-weather>
+  </div>
+
+  <div class="col-xxxl-6 col-xxl-12 col-md-7">
+    <ngx-security-cameras></ngx-security-cameras>
+  </div>
+</div> -->

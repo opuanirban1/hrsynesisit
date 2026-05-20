@@ -1,0 +1,195 @@
+.submit-confirmation-modal {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+
+  nb-card-header {
+    padding: 0.6rem 0.85rem;
+  }
+
+  nb-card-body {
+    padding: 0.6rem 0.85rem;
+  }
+
+  nb-card-footer {
+    padding: 0.5rem 0.85rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .modal-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      padding-right: 0.25rem;
+    }
+
+    .close-button {
+      margin: -4px -4px -4px 0;
+      flex-shrink: 0;
+    }
+  }
+
+  .modal-intro {
+    margin: 0 0 0.6rem;
+    color: #495057;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .summary-section {
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #343a40;
+      margin: 0.5rem 0 0.25rem;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid #e9ecef;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding: 0.2rem 0;
+      font-size: 0.8rem;
+
+      .label {
+        color: #6c757d;
+        flex-shrink: 0;
+        min-width: 0;
+      }
+
+      .value {
+        font-weight: 500;
+        text-align: right;
+        min-width: 0;
+        word-break: break-word;
+        font-size: 0.8rem;
+
+        &.highlight {
+          font-weight: 700;
+          color: #0095ff;
+        }
+      }
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+      margin: 0.4rem 0;
+
+      .score-card {
+        padding: 0.4rem 0.5rem;
+        background: #f8f9fa;
+        border-radius: 4px;
+        border: 1px solid #e9ecef;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+
+        .score-label {
+          font-size: 0.7rem;
+          color: #6c757d;
+          line-height: 1.2;
+        }
+
+        .score-value {
+          font-size: 0.95rem;
+          font-weight: 700;
+          color: #343a40;
+        }
+      }
+    }
+
+    .comment-block {
+      margin-top: 0.35rem;
+
+      .label {
+        font-size: 0.75rem;
+        color: #6c757d;
+        display: block;
+        margin-bottom: 0.15rem;
+      }
+
+      .comment-text {
+        margin: 0;
+        padding: 0.35rem 0.5rem;
+        background: #f8f9fa;
+        border-radius: 4px;
+        font-size: 0.78rem;
+        line-height: 1.35;
+        white-space: pre-wrap;
+        max-height: 52px;
+        overflow-y: auto;
+      }
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .submit-confirmation-modal {
+    max-width: 100%;
+    margin: 0 0.5rem;
+
+    nb-card-header,
+    nb-card-body {
+      padding: 0.5rem 0.65rem;
+    }
+
+    nb-card-footer {
+      padding: 0.5rem 0.65rem;
+      flex-direction: column-reverse;
+
+      button {
+        width: 100%;
+        padding: 0.4rem 0.5rem;
+      }
+    }
+
+    .modal-header-content h3 {
+      font-size: 0.95rem;
+    }
+
+    .modal-intro {
+      font-size: 0.78rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-section {
+      .section-title {
+        margin-top: 0.4rem;
+        font-size: 0.78rem;
+      }
+
+      .summary-row {
+        padding: 0.15rem 0;
+        font-size: 0.78rem;
+      }
+
+      .scores-grid {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .comment-block .comment-text {
+        padding: 0.3rem 0.4rem;
+        max-height: 44px;
+        font-size: 0.75rem;
+      }
+    }
+  }
+}

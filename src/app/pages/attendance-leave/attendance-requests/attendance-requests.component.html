@@ -1,0 +1,230 @@
+<ngx-attendance-leave-new-ui></ngx-attendance-leave-new-ui>
+<div class="container plr-0">
+  <div class="d-flex bd-highlight">
+    <div class="p-2 flex-grow-1">
+      <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input"
+               [checked]="isAllSelected()"
+               (change)="toggleSelectAll()" style="margin-top: 10px; ">
+        <label class="form-check-label" style="font-size: 24px; margin-top: 10px; margin-left: 10px;"> Attendance
+          Requests</label>
+      </div>
+    </div>
+    <div class="p-2 bd-highlight mt-10 width" *ngIf="userRole !== 'EMPLOYEE'">
+      <nb-select fullWidth [(ngModel)]="isMyTeam" (selectedChange)="getAttendanceRequest()" placeholder="Select Option" >
+        <nb-option [value]="false">{{ "All Employee" }}</nb-option>
+        <nb-option [value]="true">{{ "My Team" }}</nb-option>
+      </nb-select>
+    </div>
+    <!-- <div class="p-2 bd-highlight mt-10">
+      <button nbButton status="primary" (click)="navigateToOutstationRequest()">
+        Outstation Request
+      </button>
+    </div> -->
+    <div class="p-2 bd-highlight mt-10">
+      <input type="text" class="searchInput"
+             id="inlineFormInputGroupUsername2"
+             placeholder="Search Employee Name"
+             [(ngModel)]="searchText"
+             (input)="filterData()"
+             name="search">
+      <div *ngIf="selectedItems.length > 1"
+           style="justify-content: center; float: right; margin-left: 10px">
+        <button style="margin-right: 4px; border-radius: 50%;" size="small"
+                class="tb-button" nbButton
+                status="success" (click)="approveSelected()">
+          <nb-icon icon="checkmark-outline"></nb-icon>
+        </button>
+        <button style="border-radius: 50%;" size="small" class="tb-button" nbButton status="danger" (click)="rejectSelected()">
+          <nb-icon icon="close-outline"></nb-icon>
+        </button>
+      </div>
+    </div>
+
+
+<!--    <div *ngIf="selectedItems.length > 0" class="row"-->
+<!--         style="justify-content: center">-->
+<!--      <div *ngIf="option.isApproved==='approved'" style="color: #3f4fda">-->
+<!--        <nb-icon icon="checkmark-outline"></nb-icon>-->
+<!--      </div>-->
+
+<!--      <div *ngIf="option.isApproved==='rejected'" style="color: #3f4fda">-->
+<!--        <nb-icon icon="close-outline"></nb-icon>-->
+<!--      </div>-->
+<!--    </div>-->
+
+  </div>
+</div>
+
+<div class="container plr-0">
+  <div class="table-responsive">
+    <table class="table">
+      <tr class="whiteRow headerHeight">
+        <td class="tableTitleFont">Name</td>
+        <td class="tableTitleFont">Employee ID</td>
+        <td class="tableTitleFont">Date</td>
+        <td class="tableTitleFont">In Time</td>
+        <td class="tableTitleFont">Out Time</td>
+        <td class="tableTitleFont">Applying Date</td>
+        <td class="tableTitleFont">Remarks</td>
+        <td class="tableTitleFont">Action</td>
+      </tr>
+      <tbody class="row-spacing">
+      <tr class="whiteRow bodyHeight" *ngFor="let option of filteredData">
+        <td class="tableDataFont">
+          <input type="checkbox" class="checkbox-design" [checked]="isSelected(option)"
+                 (change)="toggleSelection(option)" *ngIf="option.isApproved === 'pending' && option.employeeId !== userId.id">
+          <span class="imgRadious"> {{ option.employeeName }}</span>
+        </td>
+        <td class="tableDataFont">{{ option.employeeId }}</td>
+        <td class="tableDataFont">{{ option.attendanceDate | date : "dd-MM-yyyy" }}</td>
+        <td class="tableDataFont">
+          <div *ngIf="option.inTimeAttendance !== option.inTime">
+            <span style="color: red; text-decoration: line-through;">{{ option.inTimeAttendance }}</span><br>
+            <span style="color: green;">{{ option.inTime }}</span>
+          </div>
+          <div *ngIf="option.inTimeAttendance === option.inTime">
+            <span style="color: green;">{{ option.inTime }}</span>
+          </div>
+
+
+        </td>
+        <td class="tableDataFont">
+          <div *ngIf="option.outTimeAttendance !== option.outTime">
+            <span style="color: red; text-decoration: line-through;">{{ option.outTimeAttendance }}</span><br>
+            <span style="color: green;">{{ option.outTime }}</span>
+          </div>
+          <div *ngIf="option.outTimeAttendance === option.outTime">
+            <span style="color: green;">{{ option.outTime }}</span>
+          </div>
+        </td>
+        <td class="tableDataFont">{{ option.createdAt | date: "dd-MM-yyyy h:mm:ss a" }}</td>
+<!--        <td class="tableDataFont">{{ option.remarks }}</td>-->
+          <td class="tableDataFont remarks-column text-center">
+              <i class="fas fa-info-circle"
+                 *ngIf="option.remarks"
+                 (click)="openRemarksModal(option.remarks)"
+                 style="cursor: pointer; font-size: 18px;"></i>
+          </td>
+        <td class="tableDataFont">
+          <div *ngIf="option.isApproved==='pending' && option.employeeId !== userId.id && selectedItems.length < 2" class="row"
+               style="justify-content: center">
+            <button style="margin-right: 4px; border-radius: 50%;" size="small"
+                    class="tb-button" nbButton
+                    status="success"
+                    (click)="approve(option.employeeId,option.id)">
+              <nb-icon icon="checkmark-outline"></nb-icon>
+            </button>
+            <button style="border-radius: 50%;" size="small" class="tb-button" nbButton status="danger"
+                    (click)="reject(option.employeeId,option.id)">
+              <nb-icon icon="close-outline"></nb-icon>
+            </button>
+          </div>
+
+          <div *ngIf="option.isApproved!=='pending' && option.employeeId !== userId.id" class="row"
+               style="justify-content: center">
+            <div *ngIf="option.isApproved==='approved'" style="color: #3f4fda">
+              <nb-icon icon="checkmark-outline"></nb-icon>
+            </div>
+
+            <div *ngIf="option.isApproved==='rejected'" style="color: #3f4fda">
+              <nb-icon icon="close-outline"></nb-icon>
+            </div>
+          </div>
+
+          <div *ngIf="option.employeeId === userId.id" class="row" style="justify-content: center">
+            {{ option.isApproved }}
+          </div>
+          <!--                        <img (click)="openModal()" src="assets/images/reject.png" style="margin-left: 10px;">-->
+        </td>
+
+      </tr>
+      <!--        <tr class="whiteRow">-->
+      <!--          <td class="tableDataFont">-->
+      <!--            <input type="checkbox" class="form-check-input" style="margin-top: 15px; margin-left: -5px;">-->
+      <!--            <img  src="assets/images/profifle-Img.png" class="imgRadious" style="margin-left:10px;"> Shihabul Islam Shajib-->
+      <!--          </td>-->
+      <!--          <td class="tableDataFont">08-09-2024</td>-->
+      <!--          <td class="tableDataFont">09.00 AM</td>-->
+      <!--          <td class="tableDataFont">06.00 PM</td>-->
+      <!--          <td class="tableDataFont">20-08-2024</td>-->
+      <!--          <td class="tableDataFont">Forgot to punch</td>-->
+      <!--          <td class="tableDataFont">-->
+      <!--            <img src="assets/images/approvalCheck.png" >-->
+      <!--            <img src="assets/images/reject.png" style="margin-left: 10px;">-->
+      <!--          </td>-->
+      <!--        </tr>-->
+      <!--        <tr class="whiteRow">-->
+      <!--          <td class="tableDataFont">-->
+      <!--            <input type="checkbox" class="form-check-input" style="margin-top: 15px; margin-left: -5px;">-->
+      <!--            <img  src="assets/images/profifle-Img.png" class="imgRadious" style="margin-left:10px;"> Shihabul Islam Shajib-->
+      <!--          </td>-->
+      <!--          <td class="tableDataFont">08-09-2024</td>-->
+      <!--          <td class="tableDataFont">09.00 AM</td>-->
+      <!--          <td class="tableDataFont">06.00 PM</td>-->
+      <!--          <td class="tableDataFont">20-08-2024</td>-->
+      <!--          <td class="tableDataFont">Forgot to punch</td>-->
+      <!--          <td class="tableDataFont">-->
+      <!--            <img src="assets/images/approvalCheck.png" >-->
+      <!--            <img  src="assets/images/reject.png" style="margin-left: 10px;">-->
+      <!--          </td>-->
+      <!--        </tr>-->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpen, 'fade': true}"
+     [style.display]="isModalOpen ? 'block' : 'none'" (click)="closeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Rejection Reason</h6>
+        <button type="button" class="close" (click)="closeModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="row modalBodyAreaa">
+          <div class="col-sm-12">
+            <textarea class="form-control" rows="4"></textarea>
+          </div>
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeModal()">Cancel</button>
+        <button type="button" class="btn btn-danger">Reject</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isRemarksModalOpen, 'fade': true}"
+     [style.display]="isRemarksModalOpen ? 'block' : 'none'">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title">Remarks</h6>
+                <button type="button" class="close" (click)="closeRemarksModal()">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <hr class="hrLine">
+            <div class="modal-body">
+                <div class="row modalBodyAreaa">
+                    <div class="col-sm-12">
+                        <b>{{ selectedRemarks }}</b>
+                    </div>
+                </div>
+            </div>
+            <hr class="hrLine2">
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="closeRemarksModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

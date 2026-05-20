@@ -1,0 +1,65 @@
+
+.file-button {
+  width: fit-content;
+  background: none !important;
+  border: none !important;
+}
+
+.close-btn {
+  float: right;
+  cursor: pointer;
+}
+
+.required-field {
+  color: red;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.alert-message p{
+  color: red;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.custom-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: none;
+}
+
+.submit-button {
+  background-color: #2d8ac7;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pale-button {
+  background-color: #f0f0f0;
+  color: #ccc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.header-btn {
+  background: #00d68f !important;
+  color: white !important;
+  float: right
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .header-btn {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+}

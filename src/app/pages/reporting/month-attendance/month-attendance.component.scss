@@ -1,0 +1,163 @@
+.apply-button {
+  background-color: white;
+  color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  margin-left: 150px;
+  font-size: medium
+}
+
+.apply-button:hover {
+  color: white;
+  background-color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+}
+
+.apply-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+
+.report-filter {
+  box-sizing: border-box !important;
+}
+
+.reset-button {
+  background-color: white;
+  color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  font-size: medium
+}
+
+.reset-button:hover {
+  color: white;
+  background-color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+}
+
+.reset-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.report-select {
+  max-width: 100% !important;
+  width: 100%;
+}
+
+// Mobile Media Queries
+@media only screen and (max-width: 480px) {
+  .apply-button {
+    padding: 8px 20px;
+    margin-left: 10px;
+    margin-right: 5px;
+    font-size: small;
+    width: auto;
+  }
+
+  .reset-button {
+    padding: 8px 20px;
+    margin-right: 5px;
+    font-size: small;
+    width: auto;
+  }
+
+  .report-filter {
+    padding: 10px;
+    margin: 5px;
+  }
+
+  .report-select {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+}
+
+@media only screen and (max-width: 360px) {
+  .apply-button {
+    padding: 6px 15px;
+    margin-left: 5px;
+    font-size: 12px;
+  }
+
+  .reset-button {
+    padding: 6px 15px;
+    font-size: 12px;
+  }
+
+  .report-filter {
+    padding: 5px;
+    margin: 2px;
+  }
+
+  .report-select {
+    font-size: 12px;
+  }
+}
+
+@media only screen and (max-width: 320px) {
+  .apply-button {
+    padding: 5px 12px;
+    margin-left: 2px;
+    font-size: 11px;
+  }
+
+  .reset-button {
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .report-filter {
+    padding: 3px;
+  }
+
+  .report-select {
+    font-size: 11px;
+  }
+}
+
+// Landscape orientation for mobile phones
+@media only screen and (max-height: 500px) and (orientation: landscape) {
+  .apply-button {
+    padding: 6px 15px;
+    margin-left: 10px;
+  }
+
+  .reset-button {
+    padding: 6px 15px;
+  }
+
+  .report-filter {
+    padding: 5px;
+  }
+}
+
+// High DPI mobile screens
+@media only screen and (-webkit-min-device-pixel-ratio: 2) and (max-width: 480px) {
+  .apply-button,
+  .reset-button {
+    border-width: 1px;
+  }
+}
+
+// Touch-friendly adjustments
+@media only screen and (max-width: 480px) and (pointer: coarse) {
+  .apply-button,
+  .reset-button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 20px;
+  }
+}

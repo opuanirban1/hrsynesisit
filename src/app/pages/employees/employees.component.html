@@ -1,0 +1,42 @@
+<!-- <div class="row" class="form-employee">
+  <ngx-employee-info></ngx-employee-info>
+</div> -->
+<div class="row">
+  <div class="col-md-12">
+    <nb-card class="employee-card">
+
+      <nb-card-header class="card-title">
+        <div class="row" style="display: flex; justify-content: center" fullWidth>COMPANY EMPLOYEES
+          <!--          <nb-icon icon="people"></nb-icon>-->
+        </div>
+        <div class="row" style="display: flex; justify-content: center" fullWidth> Total
+          Employee: {{countEmployee}}</div>
+      </nb-card-header>
+      <nb-card-body>
+        <!-- <button nbButton (click)="createUser()" status="primary">Create User</button> -->
+        <div class="row table-top">
+          <div class="col-md-6">
+            <input nbInput #search placeholder="Search Employee . . ." class="search-input"
+                   (keydown)='onSearch(search.value)'>
+          </div>
+          <div class="col-md-6">
+            <button nbButton (click)="createUser()" status="primary" appearance="outline" shape="rectangle"
+                    size="medium"
+                    class="add-button" style="margin-left: 8px">Add Employee
+              <nb-icon icon="person-add-outline"></nb-icon>
+            </button>
+            <button nbButton (click)="downloadExcel()" status="success" appearance="outline" shape="rectangle"
+                    size="medium"
+                    class="add-button" style="margin-left: 10px">Download Excel
+              <nb-icon icon="download-outline"></nb-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- <div class="blank"></div> -->
+        <ng2-smart-table [settings]="settings" [source]="source">
+        </ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

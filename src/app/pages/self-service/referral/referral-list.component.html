@@ -1,0 +1,165 @@
+<nb-card>
+  <nb-card-header>
+    <div class="row align-items-center">
+      <div class="col-md-6">Referral List</div>
+      <div class="col-md-6 text-right">
+        <button nbButton status="primary" (click)="navigateToNewReferral()">New Referral</button>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Candidate Name</th>
+            <th>Candidate Email</th>
+            <th>Job Opening</th>
+            <th>Position</th>
+            <th>Referred By</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let referral of referrals">
+            <td>{{referral.candidateName}}</td>
+            <td>{{referral.candidateEmail}}</td>
+            <td>{{referral.jobOpening || '—'}}</td>
+            <td>{{referral.positionAppliedFor || '—'}}</td>
+            <td>{{referral.referredByName}}</td>
+            <td>{{referral.referralDate | date}}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(referral.status)">
+                {{referral.status}}
+              </span>
+            </td>
+            <td>
+              <button nbButton size="tiny" status="info" (click)="viewDetails(referral)">View</button>
+              <button *ngIf="isHR" nbButton size="tiny" status="success" class="ml-1" (click)="openUpdateStatus(referral)">Update Status</button>
+            </td>
+          </tr>
+          <tr *ngIf="referrals.length === 0">
+            <td colspan="8" class="text-center">No referrals found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </nb-card-body>
+</nb-card>
+
+<!-- Details Modal -->
+<div *ngIf="showDetailsModal" class="modal-overlay" (click)="closeDetailsModal()">
+  <div class="modal-container details-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="header-content">
+        <span class="modal-badge" [ngClass]="getStatusClass(selectedReferral?.status)">
+          {{selectedReferral?.status}}
+        </span>
+        <h3>Referral Details</h3>
+      </div>
+      <button class="close-btn" (click)="closeDetailsModal()">
+        <nb-icon icon="close-outline"></nb-icon>
+      </button>
+    </div>
+
+    <div class="modal-body" *ngIf="selectedReferral">
+      <div class="candidate-section">
+        <div class="candidate-info">
+          <h4>{{selectedReferral.candidateName}}</h4>
+          <p class="position">{{selectedReferral.positionAppliedFor || 'Position not specified'}}</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Email</span>
+          <span class="value">{{selectedReferral.candidateEmail}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Phone</span>
+          <span class="value">{{selectedReferral.candidatePhone || '—'}}</span>
+        </div>
+        <div class="info-item" *ngIf="selectedReferral.jobOpening">
+          <span class="label">Job Opening</span>
+          <span class="value">{{selectedReferral.jobOpening}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Relationship</span>
+          <span class="value">{{selectedReferral.relationship || '—'}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Referred By</span>
+          <span class="value">{{selectedReferral.referredByName}}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Date</span>
+          <span class="value">{{selectedReferral.referralDate | date:'mediumDate'}}</span>
+        </div>
+        <div class="info-item" *ngIf="selectedReferral.resumeUri">
+          <span class="label">Resume</span>
+          <a class="value link" [href]="selectedReferral.resumeUri" target="_blank">View Resume</a>
+        </div>
+      </div>
+
+      <div class="remarks-section" *ngIf="selectedReferral.remarks">
+        <span class="label">Remarks</span>
+        <p class="remarks-text">{{selectedReferral.remarks}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Status Update Modal -->
+<div *ngIf="showStatusModal" class="modal-overlay" (click)="closeStatusModal()">
+  <div class="modal-container status-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Update Status</h3>
+      <button class="close-btn" (click)="closeStatusModal()">
+        <nb-icon icon="close-outline"></nb-icon>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-field">
+        <label>Status</label>
+        <select [(ngModel)]="newStatus" class="status-select">
+          <option value="PENDING">Pending</option>
+          <option value="SHORTLISTED">Shortlisted</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Remarks</label>
+        <textarea [(ngModel)]="hrRemarks" rows="4" placeholder="Add any notes..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeStatusModal()">Cancel</button>
+      <button class="btn-primary" (click)="openConfirmModal()">Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Warning Confirmation Modal -->
+<div *ngIf="showConfirmModal" class="modal-overlay confirm-overlay" (click)="closeConfirmModal()">
+  <div class="modal-container confirm-modal" (click)="$event.stopPropagation()">
+    <div class="confirm-icon">
+      <nb-icon icon="alert-triangle-outline" status="warning"></nb-icon>
+    </div>
+    <h3 class="confirm-title">Confirm Status Update</h3>
+    <p class="confirm-message">
+      Are you sure you want to change the status of <strong>{{selectedReferral?.candidateName}}</strong> 
+      to <span class="badge" [ngClass]="getStatusClass(newStatus)">{{newStatus}}</span>?
+    </p>
+    <p class="confirm-warning">This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn-secondary" (click)="closeConfirmModal()">Cancel</button>
+      <button class="btn-warning" (click)="confirmUpdateStatus()">Yes, Update Status</button>
+    </div>
+  </div>
+</div>
+

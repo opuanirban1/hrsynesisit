@@ -1,0 +1,71 @@
+<div class="row">
+  <div class="col-lg-8 hero">
+    <img class="vector" src="../../../assets/images/landing-vector.svg" alt="logo">
+    <img style="margin-top: 13px;" class="tagline" src="../../../assets/images/Tagline.png" alt="logo">
+  </div>
+  <div class="col-lg-4 auth">
+    <h1 id="title" class="title-text">Sign Up</h1>
+
+    <nb-alert *ngIf="showErrorMessage" outline="danger" role="alert">
+      <p class="alert-title"><b>Error!</b></p>
+      <li class="alert-message">{{errorMessage}}</li>
+    </nb-alert>
+
+    <nb-alert *ngIf="showSuccessMessage" outline="success" role="alert">
+      <p class="alert-title"><b>Success!</b></p>
+      <li class="alert-message">{{successMessage}}</li>
+    </nb-alert>
+
+    <form [formGroup]="registerForm" aria-labelledby="title">
+
+      <div class="form-control-group">
+        <label class="label" for="input-name">Employee ID:</label>
+        <input formControlName="id" (input)="getEmployeeName($event.target.value)" class="input" nbInput
+               placeholder="Employee ID" type="number" autofocus fullWidth fieldSize="large">
+      </div>
+
+      <div class="form-control-group">
+        <label class="label" for="input-name">Full Name: </label>
+        <input formControlName="name" disabled class="input" nbInput id="input-name"
+               placeholder="Enter the name from employee record" autofocus fullWidth fieldSize="large">
+      </div>
+
+      <div class="form-control-group">
+        <label class="label" for="input-username">Email Address:</label>
+        <input formControlName="username" class="input" nbInput
+               id="input-username"
+               placeholder="Enter email address" autofocus
+               pattern=".+@.+..+" fullWidth fieldSize="large">
+      </div>
+
+      <div class="form-control-group">
+        <label class="label" for="input-password">Password:</label>
+        <input formControlName="password" class="input" nbInput
+               type="password"
+               id="input-password"
+               placeholder="Password" fullWidth fieldSize="large" (input)="checkLength($event.target.value)">
+      </div>
+
+      <div class="form-control-group">
+        <label class="label" for="input-re-password">Repeat password:</label>
+        <input (input)="checkPassword($event.target.value)"
+               formControlName="repass" class="input" nbInput
+               type="password"
+               id="input-re-password" placeholder="Confirm Password" fullWidth fieldSize="large">
+      </div>
+
+    </form>
+    <div>
+      <button (click)="onSubmit()" style="background: #2d8ac7; color: white" type="submit" nbButton fullWidth
+              size="large">
+        <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+        Sign Up
+      </button>
+    </div>
+
+    <section class="another-action" aria-label="Sign in">
+      Already have an account? <a class="text-link" routerLink="../">Sign in</a>
+    </section>
+  </div>
+</div>
+<div class="copyright">Powered By&nbsp;<img class="footer" src="../../../assets/images/synesisiit2.png"></div>

@@ -1,0 +1,145 @@
+.apply-button {
+  background-color: white;
+  color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  margin-left: 15px;
+  font-size: medium
+}
+
+.apply-button:hover {
+  color: white;
+  background-color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+}
+
+.apply-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+
+.report-filter {
+  box-sizing: border-box !important;
+}
+
+.reset-button {
+  background-color: white;
+  color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  font-size: medium
+}
+
+.reset-button:hover {
+  color: white;
+  background-color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+}
+
+.reset-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.report-select {
+  max-width: 100% !important;
+  width: 100%;
+}
+@media screen and (min-width: 299px) and (max-width: 767px) {
+  .apply-button {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+    margin-left: 0px;
+  }
+
+
+  .reset-button {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+
+  }
+
+
+}
+@media screen and (min-width: 768px) and (max-width: 932px) {
+  .apply-button {
+    margin-left: 5px;
+  }
+
+
+}
+
+$scrollbar-height: 16px;
+$scrollbar-thumb-color: #c1c1c1;
+$scrollbar-track-color: #f1f1f1;
+$scrollbar-thumb-hover: #a8a8a8;
+
+@mixin horizontal-scrollbar {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thick;
+  scrollbar-color: $scrollbar-thumb-color $scrollbar-track-color;
+
+  &::-webkit-scrollbar {
+    height: $scrollbar-height;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $scrollbar-track-color;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $scrollbar-thumb-color;
+    border-radius: 10px;
+
+    &:hover {
+      background: $scrollbar-thumb-hover;
+    }
+  }
+}
+
+.table-scroll-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.top-scrollbar {
+  @include horizontal-scrollbar;
+  width: 100%;
+  height: $scrollbar-height;
+  margin-bottom: 5px;
+  position: relative;
+
+  .top-scrollbar-content {
+    height: 1px;
+  }
+}
+
+.table-container {
+  @include horizontal-scrollbar;
+  width: 100%;
+}
+
+nb-card-body {
+  overflow: visible;
+}
+
+::ng-deep ng2-smart-table {
+  .ng2-smart-table {
+    overflow: visible;
+  }
+}

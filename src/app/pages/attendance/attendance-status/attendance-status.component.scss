@@ -1,0 +1,42 @@
+.late {
+  color: #ffaa00;
+  margin-top: auto;
+  margin-bottom: auto;
+  border: 2px solid #ffaa00;
+  border-radius: 1rem;
+  padding: 5%;
+  width: 8rem;
+}
+
+.on-time {
+  color: #00d68f;
+  margin-top: auto;
+  margin-bottom: auto;
+  border: 2px solid #00d68f;
+  border-radius: 1rem;
+  padding: 5%;
+  width: 8rem;
+  //width: 6rem;
+  font-size: 12px;
+}
+.on-leave {
+  color: #02d946;
+  margin-top: auto;
+  margin-bottom: auto;
+  border: 2px solid #02d946;
+  border-radius: 1rem;
+  padding: 5%;
+  width: 8rem;
+  //width: 6rem;
+  font-size: 12px;
+}
+
+.absent {
+  color: #fc5757;
+  margin-top: auto;
+  margin-bottom: auto;
+  border: 2px solid #fc5757;
+  border-radius: 1rem;
+  padding: 5%;
+  width: 8rem;
+}

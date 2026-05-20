@@ -1,0 +1,87 @@
+<br/>
+<div [hidden]="hideJobCard" *ngIf="reportData !== null" style="padding:0%5%5%5%" class="container-fluid" #content>
+  <div class="text-center">
+    <h1>Synesis IT</h1>
+    <h3>Job Card</h3>
+    <p>
+      <b>For the month of
+        {{ month.charAt(0).toUpperCase() + month.slice(1) }}-{{ year }}</b>
+    </p>
+    <br/>
+    <div class="row">
+      <div class="col">
+        <div class="text-left">
+          <p>
+            <b>Employee ID: </b> <b>{{ employeeID }}</b>
+          </p>
+          <p><b>Name: </b> {{ name }}</p>
+          <p><b>Designation: </b>{{ designation }}</p>
+          <!--          <p><b>Section: </b> DUMMY</p>-->
+          <p><b>Department: </b> {{ department }}</p>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: end" class="col">
+        <div class="text-left">
+          <p><b>General In Time: </b> 09:30</p>
+          <p><b>General Out Time: </b> 18:30</p>
+          <p><b>General Weekends: </b> FRI, SAT</p>
+          <p><b>Location: </b> BDBL 2nd Floor</p>
+        </div>
+      </div>
+    </div>
+    <br/>
+    <table style="margin-top: 20px; " class="table table-bordered table-hover">
+      <thead>
+      <tr style="">
+        <th scope="col">SL#</th>
+        <th scope="col">Date / Day</th>
+        <th scope="col">In Time</th>
+        <th scope="col">Out Time</th>
+        <th scope="col">Remarks</th>
+        <th scope="col">On Leave</th>
+        <th scope="col">Status</th>
+        <th scope="col">Working Hour</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr title="Press to update attendance" *ngFor="let item of reportData; let i = index"
+          (click)="updateAttendance(item)"
+          [ngStyle]="{'background-color': (item.isWeekend|| item.isHoliday || item.remarks?.toLowerCase() ==='weekend' || item.remarks?.toLowerCase() ==='holiday') ? '#BDB7AB' : ''}">
+        <th scope="row">{{ i + 1 }}</th>
+        <td>
+          {{ formatDate(item.attendanceDate) }}
+        </td>
+        <td>{{ item.inTime ? formateTime(item.inTime) : "-" }}</td>
+        <td>{{ item.outTime ? formateTime(item.outTime) : "-" }}</td>
+        <td>{{ item.remarks }}</td>
+        <td>{{ item.onLeave ? "Yes" : "-" }}</td>
+        <td>{{ item.status }}</td>
+        <td>{{ item.duration ? formateTime(item.duration) : "00:00" }}</td>
+      </tr>
+
+      </tbody>
+    </table>
+    <br/>
+  </div>
+  <div class="row" style="display: flex; align-items: center" fullWidth *ngIf="extraInfo !== null">
+    <div class="col-6">
+      <p><b>Total Leave: {{ extraInfo?.totalLeave }}</b></p>
+      <p style="color: red" *ngIf="extraInfo?.totalAbsent!==0"><b>Absent: {{ extraInfo?.totalAbsent }} </b>(Not adjusted yet.)</p>
+    </div>
+    <div class="col-6" style="padding-right: 2%">
+      <div class="row" fullWidth style="display: flex;justify-content: flex-end;">
+        <b>Total Working Hour: <span [ngClass]="getStyle(extraInfo?.totalDuration)">{{ formateTime(extraInfo?.totalDuration) }}</span></b>
+      </div>
+      <div class="row" fullWidth style="display: flex;justify-content: flex-end; margin-top: 2px;">
+          <span *ngIf="getExpectedTotalHours() !== null && daysOfMonth !== null">
+          (Total Present Hour: {{ getExpectedTotalHours()}}; {{ daysOfMonth - extraInfo?.totalHoliday }}d)
+          </span>
+        <span *ngIf="getExpectedTotalHours() === null || daysOfMonth === null">
+            <small><i>Calculating...</i></small>
+          </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="display: flex; justify-content: center;" fullWidth *ngIf="hideJobCard=== true">No Data Found</div>

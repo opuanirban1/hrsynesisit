@@ -1,0 +1,62 @@
+// Breakpoints
+$breakpoint-small: 768px;
+$breakpoint-tablet: 1024px;
+
+// Chart scaling
+$scale-small: 0.8;
+$scale-tablet: 0.9;
+
+.chart-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  .chart-wrapper {
+    width: 100%;
+    transition: width 0.3s ease-in-out;
+
+    @media (max-width: $breakpoint-small) {
+      width: 200%;
+      min-width: 200%;
+    }
+
+    @media (min-width: 769px) and (max-width: $breakpoint-tablet) {
+      width: 150%;
+      min-width: 150%;
+    }
+  }
+
+  ::ng-deep {
+    canvasjs-chart {
+      @media (max-width: $breakpoint-small) {
+        transform: scale($scale-small);
+        transform-origin: top left;
+        width: calc(100% / #{$scale-small}) !important;
+
+        .canvasjs-chart-title {
+          font-size: 12px !important;
+        }
+
+        .canvasjs-chart-canvas {
+          font-size: 9px !important;
+        }
+
+        .canvasjs-chart-credit,
+        .canvasjs-chart-legend {
+          font-size: 8px !important;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: $breakpoint-tablet) {
+        transform: scale($scale-tablet);
+        transform-origin: top left;
+        width: calc(100% / #{$scale-tablet}) !important;
+
+        .canvasjs-chart-title {
+          font-size: 15px !important;
+        }
+      }
+    }
+  }
+}
+

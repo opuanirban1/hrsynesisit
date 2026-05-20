@@ -1,0 +1,24 @@
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card fullWidth>
+      <nb-card-header class="info-header row">
+        <div class="col-sm-8"><h5>{{departmentName}}</h5></div>
+        <div class="col-sm-4">
+          <nb-select fullWidth placeholder="Select Department"
+                     (selectedChange)="onDepartmentSelect($event)">
+            <nb-option *ngFor="let option of departmentList" [value]="option">{{option.longName}}</nb-option>
+          </nb-select>
+
+        </div>
+        <!--        <nb-icon icon="layers-outline"></nb-icon>-->
+      </nb-card-header>
+      <nb-card-body>
+
+        <ngx-organo-child [departmentId]="departmentId"
+                          [departmentName]="departmentName"></ngx-organo-child>
+
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+

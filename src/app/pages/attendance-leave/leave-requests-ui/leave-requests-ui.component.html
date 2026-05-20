@@ -1,0 +1,173 @@
+<ngx-attendance-leave-new-ui></ngx-attendance-leave-new-ui>
+<div class="container plr-0">
+    <div class="d-flex bd-highlight">
+        <div class="p-2 flex-grow-1 bd-highlight">
+            <div class="form-group form-check">
+                <input type="checkbox" class="form-check-input" style="margin-top: 10px; ">
+                <label class="form-check-label" style="font-size: 1.6rem; margin-top: 10px; margin-left: 10px;"> Leave Requests</label>
+            </div>
+        </div>
+        <div class="p-2 bd-highlight">
+            <form class="form-inline">
+                <div class="input-group mb-2 mr-sm-2">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text">
+                        <img src="assets/images/search-Icon.png">
+                    </div>
+                  </div>
+                  <input type="text" class="form-control searchInput"  id="inlineFormInputGroupUsername2" placeholder="Search...">
+                </div>
+              </form>
+        </div>
+    </div>
+
+    <div class="container plr-0">
+      <div class="table-responsive">
+        <table class="table">
+          <tr class="whiteRow">
+            <td class="tableTitleFont">Name</td>
+            <td class="tableTitleFont">Date</td>
+            <td class="tableTitleFont">In Time</td>
+            <td class="tableTitleFont">Out Time</td>
+            <td class="tableTitleFont">Applying Date</td>
+            <td class="tableTitleFont">Remarks</td>
+            <td class="tableTitleFont">Action</td>
+          </tr>
+          <tr class="whiteRow">
+            <td class="tableDataFont">
+              <input type="checkbox" class="form-check-input" style="margin-top: 15px; margin-left: -5px;"> 
+              <img (click)="openModalLeaveBalance()" src="assets/images/profifle-Img.png" class="imgRadious" style="margin-left:10px;"> Shihabul Islam Shajib
+            </td>
+            <td class="tableDataFont">08-09-2024</td>
+            <td class="tableDataFont">09.00 AM</td>
+            <td class="tableDataFont">06.00 PM</td>
+            <td class="tableDataFont">20-08-2024</td>
+            <td class="tableDataFont">Forgot to punch</td>
+            <td class="tableDataFont">
+                <img (click)="openModalLeaveBalance()" src="assets/images/approvalCheck.png" > 
+                <img (click)="openModal()" src="assets/images/reject.png" style="margin-left: 10px;"> 
+            </td>
+          </tr>
+          <tr class="whiteRow">
+            <td class="tableDataFont">
+              <input type="checkbox" class="form-check-input" style="margin-top: 15px; margin-left: -5px;"> 
+              <img (click)="openModalLeaveBalance()" src="assets/images/profifle-Img.png" class="imgRadious" style="margin-left:10px;"> Shihabul Islam Shajib
+            </td>
+            <td class="tableDataFont">08-09-2024</td>
+            <td class="tableDataFont">09.00 AM</td>
+            <td class="tableDataFont">06.00 PM</td>
+            <td class="tableDataFont">20-08-2024</td>
+            <td class="tableDataFont">Forgot to punch</td>
+            <td class="tableDataFont">
+                <img (click)="openModalLeaveBalance()" src="assets/images/approvalCheck.png" > 
+                <img (click)="openModal()" src="assets/images/reject.png" style="margin-left: 10px;"> 
+            </td>
+          </tr>
+          <tr class="whiteRow">
+            <td class="tableDataFont">
+              <input type="checkbox" class="form-check-input" style="margin-top: 15px; margin-left: -5px;"> 
+              <img (click)="openModalLeaveBalance()" src="assets/images/profifle-Img.png" class="imgRadious" style="margin-left:10px;"> Shihabul Islam Shajib
+            </td>
+            <td class="tableDataFont">08-09-2024</td>
+            <td class="tableDataFont">09.00 AM</td>
+            <td class="tableDataFont">06.00 PM</td>
+            <td class="tableDataFont">20-08-2024</td>
+            <td class="tableDataFont">Forgot to punch</td>
+            <td class="tableDataFont">
+                <img (click)="openModalLeaveBalance()" src="assets/images/approvalCheck.png" > 
+                <img (click)="openModal()" src="assets/images/reject.png" style="margin-left: 10px;"> 
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpen, 'fade': true}" [style.display]="isModalOpen ? 'block' : 'none'" (click)="closeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title">Rejection Reason</h6>
+                <button type="button" class="close" (click)="closeModal()">
+                <span>&times;</span>
+                </button>
+            </div>
+            <hr class="hrLine">
+            <div class="modal-body">
+                <div class="row modalBodyAreaa">
+                    <div class="col-sm-12">
+                        <textarea class="form-control" rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+            <hr class="hrLine2">
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="closeModal()">Cancel</button>
+                <button type="button" class="btn btn-danger">Reject</button>
+            </div>
+        </div>
+    </div>    
+</div>
+
+
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenLeaveBalance, 'fade': true}" [style.display]="isModalOpenLeaveBalance ? 'block' : 'none'" (click)="closeModalLeaveBalance()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-content">
+              <div class="modal-header">
+                  <h6 class="modal-title">Leave Balance</h6>
+                  <button type="button" class="close" (click)="closeModalLeaveBalance()">
+                  <span>&times;</span>
+                  </button>
+              </div>
+              <hr class="hrLine">
+              <div class="modal-body">
+                  <div class="row modalBodyAreaa">
+                      <div class="col-sm-12">
+                          <div class="row"> 
+                            <div class="col-sm-3">
+                                <div class="col-sm-12 leaveBalanceBox">
+                                    <b>Casual</b><br>
+                                    Balance: 4<br>
+                                    Spent: 1
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="col-sm-12 leaveBalanceBox">
+                                    <b>Casual</b><br>
+                                    Balance: 4<br>
+                                    Spent: 1
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="col-sm-12 leaveBalanceBox">
+                                    <b>Casual</b><br>
+                                    Balance: 4<br>
+                                    Spent: 1
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="col-sm-12 leaveBalanceBox">
+                                    <b>Casual</b><br>
+                                    Balance: 4<br>
+                                    Spent: 1
+                                </div>
+                            </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <hr class="hrLine2">
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-default" (click)="closeModalLeaveBalance()">Cancel</button>
+                  <button type="button" class="btn btn-danger">Reject</button>
+              </div>
+          </div>
+      </div>    
+  </div>
+    

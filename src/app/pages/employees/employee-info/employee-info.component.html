@@ -1,0 +1,41 @@
+<div class="row">
+    <div class="col-lg-12">
+        <nb-card size="large" fullWidth class="form-employee">
+            <nb-card-header class="info-header">Employee Information
+                <nb-icon icon="layers-outline"></nb-icon>
+            </nb-card-header>
+            <nb-tabset>
+                <nb-tab *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" tabTitle="Employee Personal Info">
+                    <ngx-create-employee [employeeId]="employeeId"
+                                         (employeeNameEvent)="setEmployeeName($event)"></ngx-create-employee>
+                </nb-tab>
+                <nb-tab *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" tabTitle="Job Description">
+                    <ngx-job-description [employeeId]="employeeId"></ngx-job-description>
+                </nb-tab>
+                <nb-tab *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" tabTitle="Address Info">
+                    <ngx-address-info [employeeId]="employeeId"></ngx-address-info>
+                </nb-tab>
+                <nb-tab *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" tabTitle="Education Info">
+                    <ngx-education-info [employeeId]="employeeId"></ngx-education-info>
+                </nb-tab>
+                <nb-tab *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" tabTitle="Experience Info">
+                    <ngx-experience-info [employeeId]="employeeId"></ngx-experience-info>
+                </nb-tab>
+                <nb-tab *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" tabTitle="Project Info">
+                    <!-- <ngx-hr-official [employeeId]="employeeId"></ngx-hr-official> -->
+                    <ngx-supervisor [employeeId]="employeeId"></ngx-supervisor>
+                </nb-tab>
+                <nb-tab *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" tabTitle="Extra Qualification">
+                    <ngx-qualification-info [employeeId]="employeeId"
+                                            [employeeName]="employeeName"></ngx-qualification-info>
+                </nb-tab>
+                <nb-tab *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" tabTitle="Family Info">
+                    <ngx-family-info [employeeId]="employeeId"></ngx-family-info>
+                </nb-tab>
+                <nb-tab *ngIf="userRole==='SUPER_ADMIN'" tabTitle="HR Official">
+                    <ngx-hr-official [employeeId]="employeeId"></ngx-hr-official>
+                </nb-tab>
+            </nb-tabset>
+        </nb-card>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+<div id="accordion">
+  <div class="card">
+    <div class="card-header" id="headingThree">
+      <h5 class="mb-0">
+        <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+          Filter
+        </button>
+      </h5>
+    </div>
+    <div aria-labelledby="headingThree" data-parent="#accordion">
+      <div class="card-body">
+        <div class="row report-filter">
+          <div class="col-md-6">
+            <div>
+              <nb-select class="report-select" [(ngModel)]="selectedValue" placeholder="Select Month">
+                <nb-option *ngFor="let option of options" [value]="option.value" [disabled]="option.value > getMonth">
+                  {{ option.viewValue }}
+                </nb-option>
+              </nb-select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <button class="btn apply-button" (click)="applySearchConfig()">Apply</button>
+            <button class="btn reset-button" type="button" (click)="onResetButtonClick()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nb-card>
+  <nb-card-header>
+    Call Center Attendance History
+  </nb-card-header>
+
+  <nb-card-body>
+    <div *ngIf="loading" class="d-flex justify-content-center">
+      <nb-spinner></nb-spinner>
+    </div>
+
+    <div *ngIf="!loading">
+      <ng2-smart-table [settings]="settings" [source]="attendanceData">
+      </ng2-smart-table>
+    </div>
+
+    <div *ngIf="!loading && attendanceData.length === 0" class="text-center">
+      No data found
+    </div>
+  </nb-card-body>
+</nb-card> 

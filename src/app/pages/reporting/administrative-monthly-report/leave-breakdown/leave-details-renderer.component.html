@@ -1,0 +1,64 @@
+<div class="leave-cell-container">
+  <span class="leave-count">{{ value }}</span>
+  <button 
+    *ngIf="value && value > 0 && rowData?.hasNameFilter"
+    nbButton 
+    size="small" 
+    ghost
+    class="menu-button"
+    (click)="openLeaveDetailsModal()"
+    nbTooltip="View leave details"
+    nbTooltipPlacement="top">
+    <nb-icon icon="menu-outline"></nb-icon>
+  </button>
+</div>
+
+<ng-template #leaveDetailsDialog let-data let-ref="dialogRef">
+  <nb-card class="modern-modal">
+    <nb-card-header>
+      <div class="modal-header-content">
+        <div class="header-left">
+          <div class="header-text">
+            <h5 class="modal-title">Leave Details</h5>
+            <span class="employee-name">{{ rowData?.employeeName }}</span>
+          </div>
+        </div>
+        <button nbButton size="small" status="basic" (click)="ref.close()" class="close-button">
+          <nb-icon icon="close-outline"></nb-icon>
+        </button>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <div *ngIf="loadingDetails" class="loading-container">
+        <nb-spinner size="large"></nb-spinner>
+        <p class="loading-text">Loading leave details...</p>
+      </div>
+
+      <div *ngIf="!loadingDetails && leaveDetails" class="leave-details-content">
+        <div class="leave-summary-card">
+          <div class="summary-header">
+            <span class="summary-label">Total Leave Days</span>
+            <span class="summary-value">{{ value }}</span>
+          </div>
+        </div>
+        
+        <div class="leave-breakdown">
+          <div class="leave-items">
+            <div class="leave-item" *ngFor="let leaveType of getLeaveTypes()">
+              <div class="leave-item-content">
+                <span class="leave-type-name">{{ leaveType }}</span>
+                <span class="leave-days-value">{{ getLeaveCount(leaveType) }} days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!loadingDetails && !leaveDetails" class="no-data">
+        <p class="no-data-text">No leave details available</p>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+

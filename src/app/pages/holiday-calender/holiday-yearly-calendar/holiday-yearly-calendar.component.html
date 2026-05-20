@@ -1,0 +1,37 @@
+<div class="calendar-container">
+  <div class="calendar-header">
+    <button (click)="changeMonth(-1)">&#8249;</button>
+    <h3>{{ months[currentMonth] }} {{ currentYear }}</h3>
+    <button (click)="changeMonth(1)">&#8250;</button>
+  </div>
+
+  <div class="calendar-body">
+    <div class="weekdays">
+      <div>Sun</div>
+      <div>Mon</div>
+      <div>Tue</div>
+      <div>Wed</div>
+      <div>Thu</div>
+      <div>Fri</div>
+      <div>Sat</div>
+    </div>
+    <div class="weeks">
+      <div class="week" *ngFor="let week of monthDays">
+        <div class="day" *ngFor="let day of week; let i = index"
+        [class.within-range]="isWithinRange(day) && !isToday(day) && !isHoliday(day)"
+          [class.holiday]="isHoliday(day)"
+          [class.weekend]="i === 5 || i === 6"
+          [class.weekday]="i !== 5 && i !== 6"
+          [class.today]="isToday(day)"
+          [class.special-day]="isHoliday(day) && isToday(day)"
+          >
+          <span class="date">{{ day > 0 ? day : '' }}</span>
+          <span class="description" *ngIf="isToday(day) && !isHoliday(day)">Present Day</span>
+          <span class="description" *ngIf="isHoliday(day)">
+            {{ isHoliday(day) }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

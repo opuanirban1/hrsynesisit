@@ -1,0 +1,111 @@
+.input-container {
+  margin-bottom: 5px!important;
+}
+.alert-message{
+  color: #f50606 !important;
+  margin-bottom: unset;
+  margin-top: 5px;
+}
+
+
+
+.red-solid-border {
+  background-color: white;
+  color: #9c1111;
+  border: 2px solid #9c1111;
+}
+.btn-add, .verify-continue, .save{
+  background-color: white;
+  color: #2d8ac7;
+  border: 2px solid #2d8ac7;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin: 5px 5px 5px 5px;
+  font-size: medium;
+  float: right;
+}
+
+.btn-add:hover, .verify-continue:hover, .save:hover {
+  color: white;
+  background-color: #2d8ac7;
+  border: 2px solid #2d8ac7;
+  transition-duration: 0.2s;
+}
+
+.btn-add:disabled, .verify-continue:disabled, .save:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+.p-style {
+  margin-top: 5px;
+  float: right;
+  font-size: medium;
+  color: green;
+  font-weight: bold;
+  margin-right: 2%;
+}
+
+/* Tablet view */
+@media (max-width: 992px) {
+  .row.input-container {
+    flex-direction: column !important;
+  }
+
+  .row.input-container .col-md-6,
+  .row.input-container .col-md-12 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  nb-card {
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  nb-card-body {
+    width: 100% !important;
+    padding: 15px !important;
+  }
+
+  .btn-add,
+  .verify-continue,
+  .save {
+    float: none !important;
+    display: block !important;
+    margin: 10px 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Mobile view */
+@media (max-width: 576px) {
+  nb-card-body {
+    padding: 10px !important;
+  }
+
+  label {
+    font-size: 14px !important;
+  }
+
+  .form-control {
+    font-size: 14px !important;
+    padding: 8px !important;
+  }
+
+  .btn-add,
+  .verify-continue,
+  .save {
+    font-size: 14px !important;
+    padding: 8px 12px !important;
+    width: 100% !important;
+  }
+
+  .p-style {
+    text-align: center !important;
+    float: none !important;
+    margin: 10px 0 !important;
+  }
+}

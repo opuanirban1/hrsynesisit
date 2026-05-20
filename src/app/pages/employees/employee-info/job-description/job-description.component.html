@@ -1,0 +1,36 @@
+<nb-card>
+    <nb-card-header class="card-header">
+        <div class="row">
+            <div class="col-6">
+                Job Description
+            </div>
+        </div>
+    </nb-card-header>
+    <nb-card-body class="card-body">
+        <form [formGroup]="noticeForm">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label class="label">Description</label>
+                        <textarea class="form-control custom-textarea" rows="6"
+                                  name="headline"
+                                  formControlName="description"
+                                  placeholder="Enter Job Description"></textarea>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-12" style="width: 100%; display: flex; justify-content: end; margin-left: 1rem;">
+                <button (click)="onRemove()" style="background: #e66666; color: white" type="submit" nbButton>
+                    <nb-icon icon="trash-2-outline"></nb-icon>
+                    Remove
+                </button>
+                <button (click)="onSubmit()" style="background: #2d8ac7; color: white" type="submit" nbButton>
+                    <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                    Submit
+                </button>
+
+            </div>
+        </form>
+    </nb-card-body>
+</nb-card>

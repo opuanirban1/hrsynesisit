@@ -1,0 +1,54 @@
+<nb-card>
+  <nb-card-header>Departments</nb-card-header>
+  <nb-card-body>
+    <table style="margin-top: 20px" class="table table-bordered table-hover">
+      <thead>
+      <tr>
+        <th class="col-md-1 text-center" scope="col">SL#</th>
+        <th class="col-md-3 text-center" scope="col">Department</th>
+        <th class="col-md-2 text-center" scope="col">Short Name</th>
+        <th class="col-md-2 text-center" scope="col">Current H.O.D</th>
+        <th class="col-md-4 text-center" scope="col">Update H.O.D</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="text-center" *ngFor="let item of deparmentList; let i = index">
+        <th scope="row">{{ i + 1 }}</th>
+        <td>
+          {{item.longName}}
+        </td>
+        <td>     {{item.shortName}}</td>
+        <td>   {{item.hod?.fullName}}</td>
+        <td style="width: 200px">
+          <div>
+            <div class="row" style="width: 100%">
+              <div class="col-md-9">
+                <input #autoInput class="input-design"
+                       nbInput type="text"
+                       (input)="onChange($event.target.value)" placeholder="Enter New H.O.D Name"
+                       [nbAutocomplete]="auto"
+                       required/>
+                <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+                  <nb-option *ngFor="let option of filteredOptions$ | async" [value]="option.name"
+                             (click)="storeNameAndID(option)">
+                    {{ option.name }}
+                  </nb-option>
+                </nb-autocomplete>
+              </div>
+              <div class="col-md-3">
+                <button style="margin-right: 4px; border-radius: 50%;" size="small"
+                        class="tb-button" nbButton
+                        status="success"
+                        (click)="updateHOD(item)">
+                  <nb-icon icon="checkmark-outline"></nb-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </td>
+      </tr>
+
+      </tbody>
+    </table>
+  </nb-card-body>
+</nb-card>

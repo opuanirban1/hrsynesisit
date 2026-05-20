@@ -1,0 +1,129 @@
+<div class="row">
+  <div class="col-lg-12">
+    <form [formGroup]="attendanceForm">
+      <nb-card class="card">
+        <nb-card-header class="card-title">
+          <div class="row">
+            <div class="col-md-6">Update Attendance</div>
+            <div class="col-md-6" style="display: flex; justify-content: center">Attendance
+              Date: {{formatDate(attendanceForm.value.attendanceDate)}}</div>
+          </div>
+        </nb-card-header>
+        <nb-card-body>
+
+          <div class="row" style="padding: 0px 13px">
+            <div class="col-md-6">
+              <!-- employee id --->
+              <div class="row" style="margin-bottom: 20px">
+                <div class="form-group">
+                  <label>Employee ID: </label>
+                  <input nbInput fullWidth placeholder="Employee Id"
+                         formControlName="employeeId" required disabled>
+                </div>
+              </div>
+
+              <!-- employee name --->
+              <div class="row" style="margin-bottom: 20px">
+                <div class="form-group">
+                  <label>Employee Name: </label>
+                  <input nbInput fullWidth placeholder="Employee Name"
+                         formControlName="employeeName" required disabled>
+                </div>
+              </div>
+
+              <!-- designation --->
+              <div class="row" style="margin-bottom: 22px">
+                <div class="form-group">
+                  <label>Designation: </label>
+                  <input nbInput fullWidth placeholder="Designation"
+                         formControlName="designation" required disabled>
+                </div>
+              </div>
+
+              <!-- On Leave --->
+              <div class="row" style="margin-bottom: 20px" *ngIf="userRole=='SUPER_ADMIN' || userRole=='ADMIN'">
+                <div fullWidth class="form-group on-leave">
+                  <label>On Leave? </label>
+                  <input class="check-box" type="checkbox" formControlName="onLeave" required>
+                </div>
+              </div>
+
+              <div class="row" style="margin-bottom: 20px">
+                <div class="form-group">
+                  <label>Remarks: </label>
+                  <input nbInput fullWidth placeholder="Remarks"
+                         formControlName="remarks" required>
+                </div>
+              </div>
+
+
+            </div>
+            <div class="col-md-6">
+              <!-- Home Office --->
+              <div class="row" style="margin-bottom: 20px">
+                <div fullWidth class="form-group on-leave">
+                  <label>Home Office? </label>
+                  <input (click)="onHomeOfficeClick($event.target.value)" class="check-box" type="checkbox"
+                         formControlName="homeOffice">
+                </div>
+              </div>
+
+              <!-- In Time --->
+              <div class="row" style="margin-bottom: 20px">
+                <div class="form-group">
+                  <label>In Time: </label>
+                  <input nbInput fullWidth placeholder="In Time"
+                         formControlName="inTime" required>
+                  <span class="label">format should be HH:mm:ss </span>
+                </div>
+              </div>
+
+              <!-- Out Time --->
+              <div class="row" style="margin-bottom: 20px">
+                <div class="form-group">
+                  <label>Out Time: </label>
+                  <input nbInput fullWidth placeholder="Out Time"
+                         formControlName="outTime" required>
+                  <span class="label">format should be HH:mm:ss </span>
+                </div>
+              </div>
+
+              <!-- Duration --->
+              <div class="row" style="margin-bottom: 20px">
+                <div class="form-group">
+                  <label>Duration: </label>
+                  <input nbInput fullWidth placeholder="Duration"
+                         formControlName="duration" required disabled>
+                </div>
+              </div>
+
+              <!-- Status --->
+              <div class="row" style="margin-bottom: 20px">
+                <div class="form-group">
+                  <label>Status: </label>
+                  <input nbInput fullWidth placeholder="Status"
+                         formControlName="status" required disabled>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          <div class="row" fullWidth style="padding: 0px 13px; display: flex; justify-content: end">
+            <button style="margin-right: 10px" class="col-sm-1" fullWidth nbButton status="info" appearance="outline"
+                    (click)="onReset()">Reset
+            </button>
+            <!--            <button class="col-sm-1" fullWidth nbButton status="info"-->
+            <!--                    appearance="outline">Back-->
+            <!--            </button>-->
+            <button style="margin-left: 10px" class="col-sm-1" fullWidth nbButton status="info" appearance="outline"
+                    (click)="onSubmit()">
+              Submit
+            </button>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </form>
+  </div>
+</div>

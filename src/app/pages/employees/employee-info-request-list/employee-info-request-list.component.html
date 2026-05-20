@@ -1,0 +1,45 @@
+<!-- <div class="row" class="form-employee">
+  <ngx-employee-info></ngx-employee-info>
+</div> -->
+<div class="row">
+  <div class="col-md-12">
+    <nb-card class="employee-card">
+
+      <nb-card-header class="card-title">
+        <div class="row" style="display: flex; justify-content: center" fullWidth>ALL EMPLOYEES INFO CHANGE LIST.
+          <!--          <nb-icon icon="people"></nb-icon>-->
+        </div>
+        <div class="row" style="display: flex; justify-content: center" fullWidth> Total
+          Information change request: {{countEmployeeChangeRequest}}</div>
+      </nb-card-header>
+      <nb-card-body>
+        <!-- <button nbButton (click)="createUser()" status="primary">Create User</button> -->
+        <div class="row table-top">
+          <div class="col-md-8">
+            <input nbInput #search placeholder="Search Employee . . ." class="search-input"
+                   (keydown)='onSearch(search.value)'>
+          </div>
+          <div class="col-md-4">
+            <div class="button-container">
+              <nb-select [(ngModel)]="selectedStatus" (selectedChange)="onStatusFilterChange()" 
+                         class="status-filter" placeholder="Filter by Status" size="small">
+                <nb-option *ngFor="let option of statusOptions" [value]="option.value">
+                  {{option.label}}
+                </nb-option>
+              </nb-select>
+              <button nbButton (click)="createUser()" status="primary" appearance="outline" shape="rectangle"
+                      size="medium"
+                      class="add-button">Add Employee
+                <nb-icon icon="person-add-outline"></nb-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="blank"></div> -->
+        <ng2-smart-table [settings]="settings" [source]="source">
+        </ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

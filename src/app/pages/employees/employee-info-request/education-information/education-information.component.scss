@@ -1,0 +1,431 @@
+.input-container {
+  margin-bottom: 25px!important;
+}
+.alert-message{
+  color: #f50606 !important;
+  margin-bottom: unset;
+  margin-top: 5px;
+}
+.custom-delete {
+  color: red; /* Change color to red */
+  font-size: 16px; /* Increase icon size */
+  cursor: pointer;
+}
+
+.custom-delete:hover {
+  color: darkred; /* Change color on hover */
+}
+
+.p-style {
+  margin-top: 5px;
+  float: right;
+  font-size: medium;
+  color: red;
+  font-weight: bold;
+  margin-right: 2%;
+}
+
+.btn-add,.btn-verify, .save{
+  background-color: white;
+  color: #2d8ac7;
+  border: 2px solid #2d8ac7;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin: 5px 5px 5px 5px;
+  font-size: medium;
+  float: right;
+}
+
+.btn-add:hover,.btn-verify:hover, .save:hover {
+  color: white;
+  background-color: #2d8ac7;
+  border: 2px solid #2d8ac7;
+  transition-duration: 0.2s;
+}
+
+.btn-add:disabled,.btn-verify:disabled, .save:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.red-solid-border {
+  background-color: white;
+  color: #9c1111;
+  border: 2px solid #9c1111;
+}
+
+/* ============================================
+   RESPONSIVE MEDIA QUERIES
+   ============================================ */
+
+/* Layer 1: Card and Form Container - Desktop/Tablet (992px and below) */
+@media (max-width: 992px) {
+  nb-card {
+    margin: 10px;
+    width: 100%;
+  }
+  
+  nb-card-body {
+    width: 100%;
+    padding: 20px;
+    overflow: visible;
+  }
+  
+  .input-container {
+    margin-bottom: 10px !important;
+    width: 100%;
+  }
+  
+  /* Force all columns to full width */
+  .col-md-6, .col-sm-6, .col-6, .col-lg-6 {
+    width: 100% !important;
+    padding: 0 10px;
+    margin-bottom: 25px;
+  }
+  
+  /* Enhanced form field sizing with full width */
+  .form-control, nb-select {
+    height: 58px;
+    padding: 15px 18px;
+    font-size: 16px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    margin-bottom: 0;
+  }
+  
+  label {
+    font-size: 16px;
+    margin-bottom: 10px;
+    display: block;
+    width: 100%;
+  }
+  
+  /* Ensure no clipping or overflow */
+  .form-control:focus, nb-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #2d8ac7;
+  }
+}
+
+/* Layer 1: Card and Form Container - Tablet (768px and below) */
+@media (max-width: 768px) {
+  nb-card {
+    margin: 8px;
+    width: 100%;
+  }
+  
+  nb-card-body {
+    width: 100%;
+    padding: 22px;
+    overflow: visible;
+  }
+  
+  .row.input-container {
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Force all columns to full width */
+  .col-md-6, .col-sm-6, .col-6, .col-lg-6, .col-xs-12 {
+    width: 100% !important;
+    padding: 0 10px;
+    margin-bottom: 28px;
+  }
+  
+  .btn-add,
+  .btn-verify,
+  .save {
+    width: 100%;
+    float: none;
+    margin: 10px 0;
+    height: 60px;
+    font-size: 16px;
+  }
+  
+  /* Enhanced form field sizing for tablet with full width */
+  .form-control, nb-select {
+    height: 60px;
+    padding: 16px 20px;
+    font-size: 16px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  label {
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: block;
+    width: 100%;
+  }
+  
+  /* Layer 4: Smart Table */
+  ng2-smart-table {
+    overflow-x: auto;
+    font-size: 13px;
+  }
+  ng2-smart-table table {
+    min-width: 600px;
+  }
+}
+
+/* Layer 2: Labels, Inputs, and Validation Text - Mobile (576px and below) */
+@media (max-width: 576px) {
+  /* Card and container fixes */
+  nb-card {
+    margin: 5px;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  nb-card-body {
+    padding: 25px;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  .row.input-container {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  /* Force all columns to full width */
+  .col-md-6, .col-sm-6, .col-xs-12, .col-6, .col-lg-6, .col-md-12 {
+    width: 100% !important;
+    padding: 0 10px;
+    margin-bottom: 30px;
+  }
+  
+  /* Enhanced form field sizing for mobile with full width */
+  .form-control, nb-select {
+    height: 62px;
+    padding: 18px 22px;
+    font-size: 16px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  label {
+    font-size: 16px;
+    margin-bottom: 14px;
+    display: block;
+    width: 100%;
+  }
+  
+  .alert-message {
+    font-size: 14px;
+    margin-top: 8px;
+    width: 100%;
+    word-wrap: break-word;
+  }
+  
+  /* Layer 5: Text Adjustments */
+  .p-style {
+    float: none;
+    text-align: center;
+    display: block;
+    margin: 10px 0;
+    width: 100%;
+  }
+  
+  /* Add horizontal scroll for long forms */
+  .form-container {
+    overflow-x: auto;
+    min-width: 100%;
+  }
+  
+  /* Ensure buttons don't overlap and are full width */
+  .btn-add,
+  .btn-verify,
+  .save {
+    width: 100%;
+    margin: 12px 0;
+    clear: both;
+    display: block;
+    height: 62px;
+    font-size: 16px;
+  }
+}
+
+/* Layer 3: Buttons - Small Mobile (480px and below) */
+@media (max-width: 480px) {
+  /* Enhanced card and container fixes for very small screens */
+  nb-card {
+    margin: 2px;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  nb-card-body {
+    padding: 25px;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  .row.input-container {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  /* Force all columns to full width */
+  .col-md-6, .col-sm-6, .col-xs-12, .col-6, .col-12, .col-lg-6, .col-md-12 {
+    width: 100% !important;
+    padding: 0 10px;
+    margin-bottom: 32px;
+  }
+  
+  .btn-add,
+  .btn-verify,
+  .save {
+    width: 100%;
+    margin: 15px 0;
+    height: 64px;
+    font-size: 17px;
+    padding: 16px 24px;
+    clear: both;
+    display: block;
+  }
+  
+  /* Enhanced form field sizing for small mobile with full width */
+  .form-control, nb-select {
+    height: 64px;
+    padding: 20px 24px;
+    font-size: 17px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  label {
+    font-size: 17px;
+    margin-bottom: 16px;
+    display: block;
+    width: 100%;
+  }
+  
+  .alert-message {
+    font-size: 15px;
+    margin-top: 10px;
+    width: 100%;
+    word-wrap: break-word;
+  }
+  
+  /* Enhanced horizontal scroll for very small screens */
+  .form-container {
+    overflow-x: auto;
+    min-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Ensure text elements don't overflow */
+  .p-style {
+    float: none;
+    text-align: center;
+    display: block;
+    margin: 12px 0;
+    width: 100%;
+    word-wrap: break-word;
+    font-size: 16px;
+  }
+}
+
+/* Layer 4: Extra Small Mobile (360px and below) */
+@media (max-width: 360px) {
+  /* Maximum compatibility for very small screens */
+  nb-card {
+    margin: 1px;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  nb-card-body {
+    padding: 25px;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  .row.input-container {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    width: 100%;
+  }
+  
+  /* Force all possible column classes to full width */
+  [class*="col-"] {
+    width: 100% !important;
+    padding: 0 10px;
+    margin-bottom: 35px;
+  }
+  
+  /* Ultra-compact form fields with maximum height */
+  .form-control, nb-select {
+    height: 66px;
+    padding: 22px 26px;
+    font-size: 18px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  label {
+    font-size: 18px;
+    margin-bottom: 18px;
+    display: block;
+    width: 100%;
+  }
+  
+  .alert-message {
+    font-size: 16px;
+    margin-top: 12px;
+    width: 100%;
+    word-wrap: break-word;
+  }
+  
+  /* Enhanced horizontal scroll with touch support */
+  .form-container {
+    overflow-x: auto;
+    min-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  
+  /* Ultra-compact buttons with maximum height */
+  .btn-add,
+  .btn-verify,
+  .save {
+    width: 100%;
+    margin: 18px 0;
+    height: 66px;
+    font-size: 18px;
+    padding: 18px 26px;
+    clear: both;
+    display: block;
+  }
+  
+  /* Ensure all text elements are fully visible */
+  .p-style {
+    float: none;
+    text-align: center;
+    display: block;
+    margin: 15px 0;
+    width: 100%;
+    word-wrap: break-word;
+    font-size: 17px;
+  }
+}

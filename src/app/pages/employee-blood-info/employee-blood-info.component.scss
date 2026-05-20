@@ -1,0 +1,27 @@
+.card-title {
+  border-bottom: 3px solid #edf1f7 !important;
+  text-align: center;
+  color: #8f9bb3;
+  text-transform: uppercase;
+}
+
+.employee-card {
+  border-radius: 1.25rem;
+}
+
+.search-input {
+  border-radius: 1.25rem !important;
+  width: 100%;
+  font-weight: 500;
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .add-button {
+    float: none;
+    margin-top: 5px;
+    width: 100%;
+  }
+  .nb-theme-default [nbInput].size-medium:not(.input-full-width) {
+    max-width: 0rem!important;
+  }
+}

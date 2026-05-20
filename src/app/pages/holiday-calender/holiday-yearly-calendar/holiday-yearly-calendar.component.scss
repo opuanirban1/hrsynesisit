@@ -1,0 +1,165 @@
+.calendar-container {
+  max-width: 727px;
+  margin: auto;
+  text-align: center;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  background: #3dbff0;
+}
+
+.calendar-header button {
+  background-color: #0fbefd;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-weight: bolder;
+  font-size: xx-large;
+}
+
+.calendar-header button:hover {
+  background-color: #1a9ac9;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  color: #fff !important;
+}
+
+.weekdays {
+  background-color: ghostwhite;
+  display: flex;
+}
+
+.weekdays div {
+  width: 15%;
+  text-align: center;
+  padding: 10px 0;
+  font-weight: bold;
+  font-size: large;
+  border: 1px solid;
+  border-radius: 15%;
+}
+
+.weeks {
+  display: flex;
+  flex-direction: column;
+}
+
+.week {
+  display: flex;
+}
+
+.day {
+  width: 15%;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #0f3b6c;
+  box-sizing: border-box;
+  font-size: medium;
+  position: relative;
+  background-color: #f0f9ff;
+  overflow: visible;
+  text-overflow: ellipsis;
+  border-radius: 10%;
+}
+
+.day .date {
+  font-size: large;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.day .description {
+  font-size: 0.942rem;
+  color: #000;
+  text-align: center;
+  word-wrap: break-word;
+  line-height: 1.2;
+  max-height: calc(100% - 30px);
+  font-weight: bolder;
+  // background-color: #db8b0021;
+}
+
+.day.holiday {
+  background-color: gold;
+}
+
+.weekend {
+  background: lightgrey;
+}
+.weekday {
+  background: lightskyblue;
+}
+.today {
+  background-color: #fff;
+}
+.today .description {
+  font-size: 0.942rem;
+  color: lightseagreen;
+  text-align: center;
+  word-wrap: break-word;
+  line-height: 1.2;
+  max-height: calc(100% - 30px);
+  font-weight: bolder;
+}
+
+
+.calendar-body{
+  margin: auto;
+  text-align: center;
+}
+
+.special-day {
+  background-color: #fff; /* White background for special day */
+  position: relative;
+}
+
+.special-day .description {
+  font-size: 0.942rem;
+  color: darkred; /* Adjust color if needed for holiday description */
+  text-align: center;
+  word-wrap: break-word;
+  line-height: 1.2;
+  max-height: calc(100% - 30px);
+  font-weight: bolder;
+}
+
+.special-day .date {
+  font-size: large;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+
+/* Override for special-day (today + holiday) */
+.day.today.holiday.special-day {
+  background-color: #fff !important; /* White background overrides gold */
+}
+
+
+.day.within-range {
+  background-color: lightgoldenrodyellow;
+  color: midnightblue;
+}
+
+
+@media screen and (min-width: 210px) and (max-width: 600px) {
+  .day {
+    height: 80px !important;
+    font-size: 0.6rem !important;
+  }
+
+  .day .description {
+    font-size: 0.52rem;
+  }
+
+}

@@ -1,0 +1,360 @@
+<nb-card>
+  <nb-card-header class="d-flex justify-content-between align-items-center">
+    <span>Requisitions</span>
+    <div class="d-flex align-items-center">
+      <nb-select *ngIf="isLoaded" placeholder="Filter by status" [ngModel]="filterStatus" (selectedChange)="setStatusFilter($event || null)" class="mr-2 status-filter-select">
+        <nb-option [value]="null">{{isHr ? 'Ongoing' : 'All'}}</nb-option>
+        <nb-option *ngIf="isHr" [value]="'ALL'">All</nb-option>
+        <nb-option *ngFor="let status of statusOptions" [value]="status">{{formatStatus(status)}}</nb-option>
+      </nb-select>
+      <button nbButton status="primary" (click)="navigateToNewRequisition()">
+        <nb-icon icon="plus-outline"></nb-icon>
+        New Requisition
+      </button>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <table class="table">
+      <thead>
+      <tr>
+        <th>Raised By</th>
+        <th>Designation</th>
+        <th>Employee ID</th>
+        <th>Department</th>
+        <th>Required Position</th>
+        <th>Required Employee</th>
+        <th>Date Submitted</th>
+        <th *ngIf="isHod">Action</th>
+        <th *ngIf="!isHod">Status</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngIf="requisitions.length === 0">
+        <td [attr.colspan]="isHod ? 8 : 8" class="text-center py-4">
+          <div *ngIf="isHod && filterStatus === RequisitionStatus.PENDING">
+            <nb-icon icon="info-outline" status="info" class="mb-2"></nb-icon>
+            <p class="mb-0">No pending requisitions</p>
+          </div>
+          <div *ngIf="!isHod || filterStatus !== RequisitionStatus.PENDING">
+            <nb-icon icon="info-outline" status="info" class="mb-2"></nb-icon>
+            <p class="mb-0">No requisitions found</p>
+          </div>
+        </td>
+      </tr>
+      <tr *ngFor="let req of requisitions">
+        <td class="clickable-cell" (click)="viewDetails(req)">{{req.createdByName || 'N/A'}}</td>
+        <td class="clickable-cell" (click)="viewDetails(req)">{{req.createdByDesignation || 'N/A'}}</td>
+        <td class="clickable-cell" (click)="viewDetails(req)">{{req.createdByEmployeeId || 'N/A'}}</td>
+        <td class="clickable-cell" (click)="viewDetails(req)">{{req.department}}</td>
+        <td class="clickable-cell" (click)="viewDetails(req)">{{req.designation}}</td>
+        <td class="clickable-cell" (click)="viewDetails(req)">{{req.requiredPosition}}</td>
+        <td class="clickable-cell" (click)="viewDetails(req)">{{req.createdAt | date:'short'}}</td>
+        <td *ngIf="isHod">
+          <button nbButton size="small" status="success" class="mr-1" *ngIf="req.status === 'PENDING'" (click)="openApprove(req.id, 'HOD', true)">Approve</button>
+          <button nbButton size="small" status="danger" *ngIf="req.status === 'PENDING'" (click)="openApprove(req.id, 'HOD', false)">Reject</button>
+          <span *ngIf="req.status !== 'PENDING'" class="badge" [ngClass]="getStatusClass(req.status)">{{formatStatus(req.status)}}</span>
+        </td>
+        <td *ngIf="!isHod">
+          <span class="badge" [ngClass]="getStatusClass(req.status)">{{formatStatus(req.status)}}</span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </nb-card-body>
+</nb-card>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" *ngIf="showConfirmModal" (click)="cancelConfirm()"></div>
+<div class="confirmation-modal" *ngIf="showConfirmModal" (click)="$event.stopPropagation()">
+  <nb-card>
+    <nb-card-header>
+      <div class="d-flex align-items-center">
+        <nb-icon icon="alert-triangle-outline" status="warning" class="mr-2"></nb-icon>
+        <span>Confirm Action</span>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <p *ngIf="approveTarget?.approve">
+        Are you sure you want to <strong class="text-success">approve</strong> this requisition?
+      </p>
+      <p *ngIf="!approveTarget?.approve">
+        Are you sure you want to <strong class="text-danger">reject</strong> this requisition?
+      </p>
+      <p class="text-muted mb-0">This action cannot be undone.</p>
+    </nb-card-body>
+    <nb-card-footer>
+      <button nbButton 
+              [status]="approveTarget?.approve ? 'success' : 'danger'" 
+              (click)="confirmAction()" 
+              class="mr-2">
+        Yes, {{ approveTarget?.approve ? 'Approve' : 'Reject' }}
+      </button>
+      <button nbButton status="basic" (click)="cancelConfirm()">Cancel</button>
+    </nb-card-footer>
+  </nb-card>
+</div>
+
+<!-- Reason Modal -->
+<div class="modal-backdrop" *ngIf="showReasonModal" (click)="cancelReason()"></div>
+<div class="confirmation-modal" *ngIf="showReasonModal" (click)="$event.stopPropagation()">
+  <nb-card>
+    <nb-card-header>Reason for Rejection</nb-card-header>
+    <nb-card-body>
+      <textarea class="form-control" [(ngModel)]="reason" placeholder="Please provide a reason for rejection" rows="4"></textarea>
+    </nb-card-body>
+    <nb-card-footer>
+      <button nbButton status="danger" (click)="handleApproval(reason)" [disabled]="!reason || reason.trim() === ''">Submit</button>
+      <button nbButton status="basic" (click)="cancelReason()">Cancel</button>
+    </nb-card-footer>
+  </nb-card>
+</div>
+
+<!-- Status Update Confirmation Modal -->
+<div class="modal-backdrop" *ngIf="showStatusConfirmModal" (click)="cancelStatusUpdate()"></div>
+<div class="confirmation-modal" *ngIf="showStatusConfirmModal" (click)="$event.stopPropagation()">
+  <nb-card>
+    <nb-card-header>
+      <div class="d-flex align-items-center">
+        <nb-icon icon="alert-triangle-outline" status="warning" class="mr-2"></nb-icon>
+        <span>Confirm Status Change</span>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <p>
+        Are you sure you want to change the status to <strong class="text-danger">Rejected</strong>?
+      </p>
+      <p class="text-muted mb-0">This action cannot be undone.</p>
+    </nb-card-body>
+    <nb-card-footer>
+      <button nbButton status="danger" (click)="confirmStatusUpdate()" class="mr-2">
+        Yes, Reject
+      </button>
+      <button nbButton status="basic" (click)="cancelStatusUpdate()">Cancel</button>
+    </nb-card-footer>
+  </nb-card>
+</div>
+
+<div class="modal-backdrop" *ngIf="showDetailsModal" (click)="closeDetailsModal()"></div>
+
+<div class="modal-container" *ngIf="showDetailsModal && selectedRequisition" (click)="$event.stopPropagation()">
+  <nb-card class="detail-modal-card">
+    <!-- Header -->
+    <nb-card-header class="modal-header-custom">
+      <div class="header-content">
+        <h4>Requisition Details - ID: {{selectedRequisition.id}}</h4>
+        <span class="status-badge" [ngClass]="'status-' + selectedRequisition.status">
+          {{formatStatus(selectedRequisition.status)}}
+        </span>
+      </div>
+      <div class="header-actions">
+        <button nbButton size="small" status="info" (click)="downloadPDF()" class="mr-2">
+          <nb-icon icon="download-outline"></nb-icon>
+          Download PDF
+        </button>
+        <button nbButton size="small" status="basic" (click)="closeDetailsModal()">
+          <nb-icon icon="close-outline"></nb-icon>
+        </button>
+      </div>
+    </nb-card-header>
+
+    <!-- Body -->
+    <nb-card-body class="modal-body-custom">
+      <div class="row">
+        <!-- Left Column - Details -->
+        <div class="col-md-8 left-column">
+          <!-- Requester Information -->
+          <div class="info-section">
+            <h5 class="section-title">
+              <nb-icon icon="person-outline"></nb-icon>
+              Requester Information
+            </h5>
+            <div class="section-content">
+              <div class="row">
+                <div class="col-md-6 mb-2">
+                  <strong>Name:</strong> {{selectedRequisition.createdByName || 'N/A'}}
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Employee ID:</strong> {{selectedRequisition.createdByEmployeeId || 'N/A'}}
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Designation:</strong> {{selectedRequisition.createdByDesignation || 'N/A'}}
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Submitted On:</strong> {{selectedRequisition.createdAt | date:'medium'}}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Position Details -->
+          <div class="info-section">
+            <h5 class="section-title">
+              <nb-icon icon="briefcase-outline"></nb-icon>
+              Position Details
+            </h5>
+            <div class="section-content">
+              <div class="row">
+                <div class="col-md-6 mb-2">
+                  <strong>Position:</strong> {{selectedRequisition.designation}}
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Department:</strong> {{selectedRequisition.department}}
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Employee Type:</strong> {{selectedRequisition.employeeType}}
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Project:</strong> {{selectedRequisition.project}}
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Required Positions:</strong> <span class="text-primary">{{selectedRequisition.requiredPosition}} {{selectedRequisition.requiredPosition === 1 ? 'person' : 'people'}}</span>
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Required Joining Date:</strong> {{selectedRequisition.requiredJoiningDate | date:'mediumDate'}}
+                </div>
+                <div class="col-md-6 mb-2">
+                  <strong>Replacement Name:</strong> {{selectedRequisition.replacementName || 'N/A'}}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Requirements -->
+          <div class="info-section">
+            <h5 class="section-title">
+              <nb-icon icon="list-outline"></nb-icon>
+              Requirements
+            </h5>
+            <div class="section-content">
+              <div class="mb-3">
+                <strong>Educational Qualifications:</strong>
+                <p>{{selectedRequisition.educationalQualifications}}</p>
+              </div>
+              <div class="mb-3">
+                <strong>Years of Experience:</strong>
+                <p>{{selectedRequisition.yearsOfExperience}} {{selectedRequisition.yearsOfExperience === 1 ? 'year' : 'years'}}</p>
+              </div>
+              <div class="mb-3">
+                <strong>Skills:</strong>
+                <div class="tags-container">
+                  <span *ngFor="let skill of selectedRequisition.skills?.split(',') || []" class="badge badge-info mr-1 mb-1">
+                    {{skill.trim()}}
+                  </span>
+                </div>
+              </div>
+              <div class="mb-3">
+                <strong>Certifications:</strong>
+                <div class="tags-container">
+                  <span *ngFor="let cert of selectedRequisition.certifications?.split(',') || []" class="badge badge-success mr-1 mb-1">
+                    {{cert.trim()}}
+                  </span>
+                </div>
+              </div>
+              <div class="mb-3">
+                <strong>Job Description:</strong>
+                <p class="job-description">{{selectedRequisition.jobDescription}}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rejection Reason (if rejected) -->
+          <div class="info-section alert-section" *ngIf="selectedRequisition.reasonForRejection">
+            <h5 class="section-title text-danger">
+              <nb-icon icon="alert-circle-outline"></nb-icon>
+              Rejection Reason
+            </h5>
+            <div class="section-content">
+              <p class="text-danger">{{selectedRequisition.reasonForRejection}}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Status & Notes -->
+        <div class="col-md-4 right-column">
+          <!-- Status Update (HR Only) -->
+          <div class="info-section" *ngIf="isHr && selectedRequisition.status !== 'PENDING' && selectedRequisition.status !== 'REJECTED'">
+            <h5 class="section-title">
+              <nb-icon icon="sync-outline"></nb-icon>
+              Update Status
+            </h5>
+            <div class="section-content">
+              <p class="mb-2"><strong>Current Status:</strong> <span class="badge" [ngClass]="getStatusClass(selectedRequisition.status)">{{formatStatus(selectedRequisition.status)}}</span></p>
+              <label class="mb-1">Change Status:</label>
+              <select 
+                class="form-control mb-2" 
+                [(ngModel)]="selectedStatus">
+                <option value="">-- Select New Status --</option>
+                <option *ngFor="let status of hrStatusOptions" [value]="status">
+                  {{formatStatus(status)}}
+                </option>
+              </select>
+              <button 
+                nbButton 
+                status="primary" 
+                size="small" 
+                [disabled]="!selectedStatus || selectedStatus === selectedRequisition.status"
+                (click)="updateStatus(selectedRequisition.id, selectedStatus)">
+                Update Status
+              </button>
+            </div>
+          </div>
+
+          <!-- Rejected Status Information (HR Only) -->
+          <div class="info-section" *ngIf="isHr && selectedRequisition.status === 'REJECTED'">
+            <h5 class="section-title text-danger">
+              <nb-icon icon="close-circle-outline"></nb-icon>
+              Requisition Rejected
+            </h5>
+            <div class="section-content">
+              <div class="alert alert-danger">
+                <p class="mb-0"><strong>Status:</strong> <span class="badge badge-danger">Rejected</span></p>
+                <p class="mb-0 mt-2"><small>This requisition has been rejected and cannot be modified.</small></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes (HR/HOD Only) -->
+          <div class="info-section" *ngIf="isHod || isHr">
+            <h5 class="section-title">
+              <nb-icon icon="file-text-outline"></nb-icon>
+              Notes
+            </h5>
+            <div class="section-content">
+              <textarea 
+                class="form-control mb-2" 
+                [(ngModel)]="tempNotes" 
+                placeholder="Add notes about this requisition..."
+                rows="8"></textarea>
+              <button nbButton status="success" size="small" (click)="saveNotes()">Save Notes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nb-card-body>
+
+    <!-- Footer -->
+    <nb-card-footer>
+      <!-- HOD Actions -->
+      <button nbButton status="success" class="mr-2" *ngIf="isHod && selectedRequisition.status === 'PENDING'" 
+              (click)="openApprove(selectedRequisition.id, 'HOD', true)">
+        Approve
+      </button>
+      <button nbButton status="danger" class="mr-2" *ngIf="isHod && selectedRequisition.status === 'PENDING'" 
+              (click)="openApprove(selectedRequisition.id, 'HOD', false)">
+        Reject
+      </button>
+
+      <!-- HR Actions -->
+      <button nbButton status="success" class="mr-2" *ngIf="isHr && selectedRequisition.status === 'HOD_APPROVED'" 
+              (click)="openApprove(selectedRequisition.id, 'HR', true)">
+        Approve
+      </button>
+      <button nbButton status="danger" class="mr-2" *ngIf="isHr && selectedRequisition.status === 'HOD_APPROVED'" 
+              (click)="openApprove(selectedRequisition.id, 'HR', false)">
+        Reject
+      </button>
+
+      <button nbButton status="primary" (click)="closeDetailsModal()" class="ml-auto">Close</button>
+    </nb-card-footer>
+  </nb-card>
+</div>

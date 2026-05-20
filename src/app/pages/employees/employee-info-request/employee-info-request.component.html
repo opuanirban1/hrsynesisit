@@ -1,0 +1,49 @@
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card size="large" fullWidth class="form-employee">
+      <nb-card-header class="info-header">Employee Information
+        <nb-icon icon="layers-outline"></nb-icon>
+      </nb-card-header>
+      <nb-layout-column>
+        <nb-tabset #tabset>
+          <nb-tab tabTitle="Employee Personal Info" [badgeText]="employeeChangesCount" badgeStatus="danger">
+            <ngx-employee-basic-info (tabSwitchEmitter)="switchToTab($event)"
+              (basicInformationEmitter)="handleObjectFromBasic($event)"></ngx-employee-basic-info>
+          </nb-tab>
+          <nb-tab tabTitle="Address Info" [badgeText]="addressChangesCount" badgeStatus="danger">
+            <ngx-address-information (tabSwitchEmitter)="switchToTab($event)"
+              (addressInformationEmitter)="handleObjectFromAddress($event)"></ngx-address-information>
+          </nb-tab>
+          <nb-tab tabTitle="Experience Info" [badgeText]="experienceChangesCount" badgeStatus="danger">
+            <ngx-experience-information (tabSwitchEmitter)="switchToTab($event)"
+              (experienceInformationEmitter)="handleObjectFromExperience($event)"></ngx-experience-information>
+          </nb-tab>
+          <nb-tab tabTitle="Education Info" [badgeText]="educationChangesCount" badgeStatus="danger">
+            <ngx-education-information (objectEmitter)="handleObjectFromChild($event)" (tabSwitchEmitter)="switchToTab($event)"></ngx-education-information>
+          </nb-tab>
+          <nb-tab tabTitle="Family And Nominee Information" [badgeText]="nomineeChangesCount" badgeStatus="danger">
+            <ngx-nominee-information (tabSwitchEmitter)="switchToTab($event)"
+              (nomineeInformationEmitter)="handleObjectFromNominee($event)"></ngx-nominee-information>
+          </nb-tab>
+          <nb-tab tabTitle="Bank Information" [badgeText]="bankChangesCount" badgeStatus="danger">
+            <ngx-bank-info (bankInformationEmitter)="handleObjectFromBank($event)" (tabSwitchEmitter)="switchToTab($event)"></ngx-bank-info>
+          </nb-tab>
+          <nb-tab tabTitle="Training And Certificate Info" [badgeText]="trainingChangesCount" badgeStatus="danger">
+            <ngx-training-and-certificate
+              (trainingInformationEmitter)="handleObjectFromTraining($event)"></ngx-training-and-certificate>
+          </nb-tab>
+        </nb-tabset>
+      </nb-layout-column>
+      <!--      <nb-card-footer *ngIf="isVerify">-->
+      <!--        <div class="col-md-12" style="display: flex; justify-content: end; margin-bottom: 10px" *ngIf="userRole === 'SUPER_ADMIN' || userRole === 'ADMIN'">-->
+      <!--          <button style="background: #2d8ac7; color: white;margin-right: 10px;float: right" type="submit" (click)="approve()"-->
+      <!--                  nbButton>-->
+      <!--            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>-->
+      <!--            Verify & Continue-->
+      <!--          </button>-->
+      <!--        </div>-->
+      <!--      </nb-card-footer>-->
+
+    </nb-card>
+  </div>
+</div>

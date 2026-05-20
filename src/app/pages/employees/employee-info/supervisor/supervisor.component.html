@@ -1,0 +1,128 @@
+<nb-card>
+  <nb-card-header>Current Status</nb-card-header>
+  <nb-card-body>
+    <div class="row">
+      <div class="col-6">
+        <div class="row" style="display: flex; align-items: center" fullWidth>
+          <div class="col-8">
+            Line Manager:&nbsp;<b>{{currentSupervisor ? currentSupervisor.fullName : 'Not Assigned'}}</b>
+          </div>
+          <div [hidden]="!currentSupervisor" class="col-4">
+            <button size="small" nbButton
+                    style="background:#d84848; color: white;"
+                    (click)="removeSupervisor(currentSupervisor.id)">
+              <!--              <nb-icon icon="minus-outline"></nb-icon>-->
+              remove
+            </button>
+          </div>
+        </div>
+        <div class="row" style="display: flex; align-items: center" fullWidth>
+          <div class="col-8">
+            Functional Manager:&nbsp;<b>{{currentFunctionalManager ? currentFunctionalManager.fullName : 'Not Assigned'}}</b>
+          </div>
+          <div [hidden]="!currentFunctionalManager" class="col-4">
+            <button size="small" nbButton
+                    style="background:#d84848; color: white;"
+                    (click)="removeSupervisor(currentFunctionalManager.id)">
+              <!--              <nb-icon icon="minus-outline"></nb-icon>-->
+              remove
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="display: flex; align-items: center" fullWidth>
+        <div class="col-10">
+          <div class="row" fullWidth>
+            <div>Projects:&nbsp;</div>
+            <div class="options-container">
+              <nb-option *ngFor="let option of currentProjects">
+                <b>{{ option.project.name }};&nbsp; </b>
+              </nb-option>
+            </div>
+          </div>
+        </div>
+        <div class="col-2" [hidden]="!currentProjects || currentProjects.length===0">
+          <button size="small" nbButton
+                  style="background:#d84848; color: white;"
+                  (click)="removeProjects()">
+            <!--              <nb-icon icon="minus-outline"></nb-icon>-->
+            remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+<form [formGroup]="supervisorForm" (ngSubmit)="onSubmit()" #addForm="ngForm">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header>Assign Supervisor and Projects</nb-card-header>
+      <nb-card-body>
+
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="label" style="font-size: 16px;">Line Manager:</label>
+              <input formControlName="supervisorId" #autoInput
+                     nbInput type="text"
+                     (input)="onChange($event.target.value)" placeholder="Enter Employee Name"
+                     [nbAutocomplete]="auto"
+                     fullWidth
+                     required/>
+              <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+                <nb-option *ngFor="let option of filteredOptions$ | async" [value]="option.name"
+                           (click)="storeNameAndID(option)">
+                  {{ option.name }}
+                </nb-option>
+              </nb-autocomplete>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="label" style="font-size: 16px;">Functional Manager:</label>
+              <input formControlName="functionalManagerId" #autoInputf
+                     nbInput type="text"
+                     (input)="onChange1($event.target.value)" placeholder="Enter Employee Name"
+                     [nbAutocomplete]="auto1"
+                     fullWidth
+                     required/>
+              <nb-autocomplete #auto1 (selectedChange)="onSelectionChange1($event)">
+                <nb-option *ngFor="let option of filteredOptions | async" [value]="option.name"
+                           (click)="storeNameID(option)">
+                  {{ option.name }}
+                </nb-option>
+              </nb-autocomplete>
+            </div>
+          </div>
+        </div>
+
+        <div class="row form-group" style="padding:0.9rem">
+          <label class="label" style="font-size: 16px;">Projects:</label>
+          <div class="col-sm-12">
+            <div class="row" style="padding: 10px; justify-content: flex-start; display: flex;">
+              <div class="col-3" *ngFor="let project of projectList; let index">
+                <div class="row">
+                  <div class="col-sm-4">
+                    <div class="row" fullWidth>
+                      <input style="margin-right: 2px" class="check-box"
+                             (change)="onProjectSelect($event.target.checked, project)"
+                             type="checkbox"
+                             required>
+                      {{ project.name }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="row" style="justify-content:end;margin-right: 0.1rem;">
+          <button type="submit" nbButton>Submit</button>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</form>
+

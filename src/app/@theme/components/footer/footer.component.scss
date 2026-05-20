@@ -1,0 +1,66 @@
+@import '../../styles/themes';
+@import '~@nebular/theme/styles/global/breakpoints';
+@import '~bootstrap/scss/mixins/breakpoints';
+
+@include nb-install-component() {
+  width: 100%;
+  display: block;
+  justify-content: normal;
+  align-items: normal;
+}
+.logo {
+  width: 10%;
+  height: 20% !important;
+}
+
+.footer-design{
+  float: right;
+  margin-top: 0px;
+  margin-right: 10px;
+
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .logo {
+    width: 15% !important;
+    height: 30% !important;
+  }
+  .footer-design{
+    margin-top: 0px;
+    margin-right: 10px;
+
+  }
+
+}
+
+//  .logo {
+//    width: 20%;
+//    height: 50%;
+//  }
+//  .socials {
+//    font-size: 2rem;
+//
+//    a {
+//      padding: 0.4rem;
+//      float: right;
+//      color: nb-theme(text-hint-color);
+//      transition: color ease-out 0.1s;
+//
+//      &:hover {
+//        color: nb-theme(text-basic-color);
+//      }
+//    }
+//  }
+//
+//  @include media-breakpoint-down(is) {
+//    .socials {
+//      font-size: 1.5rem;
+//    }
+//  }
+//
+//  nb-icon {
+//    font-size: 2rem;
+//  }
+//}
+
+

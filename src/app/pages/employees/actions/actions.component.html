@@ -1,0 +1,21 @@
+<div class="row" style="justify-content: center">
+  <button style="margin-right: 4px; border-radius: 50%;" size="small"
+          class="tb-button" nbButton
+          status="info"
+          (click)="edit()">
+    <nb-icon icon="edit-outline"></nb-icon>
+  </button>
+  <button size="small" class="tb-button button-preview" style="margin-right: 4px;" nbButton status="info" (click)="preview()">
+    <nb-icon icon="person-outline"></nb-icon>
+  </button>
+  <button size="small" *ngIf="userRole === 'ADMIN' || userRole === 'SUPER_ADMIN'"  nbButton status="info" (click)="saveUserRole()">
+    <nb-icon icon="lock-outline"></nb-icon>
+  </button>
+<!--  <button style="border-radius: 50%;" size="small" class="tb-button" nbButton status="danger"-->
+<!--          (click)="delete()">-->
+<!--    <nb-icon icon="trash-2-outline"></nb-icon>-->
+<!--  </button>-->
+</div>
+<div class="row container">
+
+</div>

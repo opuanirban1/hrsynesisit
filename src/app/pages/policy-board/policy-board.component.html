@@ -1,0 +1,187 @@
+<nb-card>
+  <nb-card-header class="card-header">
+    <div class="row">
+      <h6 class="col-md-6">Organizational Directives</h6>
+      <div *ngIf="userRole==='ADMIN' || userRole==='SUPER_ADMIN'" class="col-md-6">
+        <button class="header-remove-btn"
+                nbButton
+                (click)="redirectToUpdate()">
+          <nb-icon icon="trash-outline"></nb-icon>
+          remove
+        </button>
+        <button class="header-btn"
+                nbButton
+                (click)="redirectToCreate()">
+          <nb-icon icon="plus-circle-outline"></nb-icon>
+          Add
+        </button>
+
+
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+
+    <nb-card>
+      <nb-card-body>
+        <form [formGroup]="policyForm">
+          <div class="row" fullWidth>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Type <span class="text-danger">*</span></label>
+                <nb-select fullWidth formControlName="policyType" placeholder="Select Type">
+                  <nb-option (click)="find()" *ngFor="let type of policyTypes" [value]="type.value">{{ type.label }}
+                  </nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <button class="reset-btn"
+                        nbButton
+                        (click)="reset()">
+                  <nb-icon icon="flip-2-outline"></nb-icon>
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </nb-card-body>
+    </nb-card>
+
+    <nb-card [hidden]="policyList.length===0">
+      <nb-card-header>
+        <div class="row" fullWidth>
+          <div class="col-8">
+            {{ selectedValue }} List
+          </div>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="container-fluid table-class">
+          <div>
+            <div class="row" style="max-height: 25rem; overflow-y: auto;">
+              <table class="table table-bordered table-hover">
+                <thead>
+                <tr>
+                  <th class="text-center" style="width: 10%;" scope="col">SL#</th>
+                  <th scope="col">{{ selectedValue }}</th>
+                  <th scope="col">Applicable From</th>
+                  <th class="text-center" style="width: 15%;" scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let item of policyList; let i = index">
+                  <th class="text-center" scope="row">{{ i + 1 }}</th>
+                  <td class="w-60">{{ item.category }}</td>
+                  <td>{{ item.applicableFrom }}</td>
+                  <td class="text-center">
+                    <nb-icon *ngIf="(userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')"
+                             (click)="editPolicy(item, i)"
+                             icon="edit"
+                             nbTooltip="Edit Policy"
+                             class="ml-2 bigger-icon">
+                    </nb-icon>
+                    <nb-icon (click)="downloadDoc(item.employeeAttachment,i)" icon="cloud-download" nbTooltip="Download" class="bigger-icon" *ngIf="(userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')"></nb-icon>
+                    <nb-icon (click)="viewDoc(item.employeeAttachment,i)" icon="eye-outline" nbTooltip="View" *ngIf="userRole === 'EMPLOYEE'"
+                             class="bigger-icon"></nb-icon>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+              <br/>
+            </div>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+
+    <!--    <nb-card [hidden]="welfareList.length===0">-->
+    <!--      <nb-card-header>-->
+    <!--        <div class="row" fullWidth>-->
+    <!--          <div class="col-8">-->
+    <!--            Employee Welfare-->
+    <!--          </div>-->
+    <!--        </div>-->
+    <!--      </nb-card-header>-->
+    <!--      <nb-card-body>-->
+    <!--        <div class="container-fluid table-class">-->
+    <!--          <div>-->
+    <!--            <div class="row" style="max-height: 25rem; overflow-y: auto;">-->
+    <!--              <table class="table table-bordered table-hover">-->
+    <!--                <thead>-->
+    <!--                <tr>-->
+    <!--                  <th class="text-center" style="width: 10%;" scope="col">SL#</th>-->
+    <!--                  <th scope="col">Policy</th>-->
+    <!--                  <th scope="col">Applicable From</th>-->
+    <!--                  <th class="text-center" style="width: 15%;" scope="col">Actions</th>-->
+    <!--                </tr>-->
+    <!--                </thead>-->
+    <!--                <tbody>-->
+    <!--                <tr *ngFor="let item of welfareList; let i = index">-->
+    <!--                  <th class="text-center" scope="row">{{i + 1}}</th>-->
+    <!--                  <td class="w-60">{{item.category}}</td>-->
+    <!--                  <td>{{item.applicableFrom}}</td>-->
+    <!--                  <td class="text-center">-->
+    <!--                    <nb-icon *ngIf="(userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')"-->
+    <!--                    (click)="editPolicy(item, i)"-->
+    <!--                    icon="edit"-->
+    <!--                    nbTooltip="Edit Policy"-->
+    <!--                    class="ml-2 bigger-icon">-->
+    <!--                    </nb-icon>-->
+    <!--                    <nb-icon (click)="viewDoc(item.employeeAttachment, i, true)" icon="eye-outline" nbTooltip="View"-->
+    <!--                             class="bigger-icon"></nb-icon>-->
+    <!--                  </td>-->
+    <!--                </tr>-->
+    <!--                </tbody>-->
+    <!--              </table>-->
+    <!--              <br/>-->
+    <!--            </div>-->
+    <!--          </div>-->
+    <!--        </div>-->
+    <!--      </nb-card-body>-->
+    <!--    </nb-card>-->
+
+  </nb-card-body>
+</nb-card>
+
+<!-- Document Viewer Modal -->
+<nb-card *ngIf="showDocument" class="document-viewer-modal">
+  <nb-card-header>
+    <div class="row">
+      <div class="col-md-10">
+        <h6>Document Viewer</h6>
+      </div>
+      <div class="col-md-2 text-right">
+        <button nbButton ghost (click)="closeDocumentViewer()">
+          <nb-icon icon="close-outline"></nb-icon>
+        </button>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="document-container">
+      <div *ngIf="isLoading" class="loading-container">
+        <nb-spinner status="primary"></nb-spinner>
+        <p>Loading document...</p>
+      </div>
+      <div class="iframe-container">
+          <iframe *ngIf="documentUrl && !isLoading"
+                  [src]="documentUrl+'#toolbar=0' | safe"
+                  width="100%"
+                  height="600px"
+
+                  frameborder="0"
+                  allowfullscreen>
+          </iframe>
+
+          <div style="position: absolute; top: 0; left: 0; width: 99%; height: 100%; background-color: transparent;"
+               (contextmenu)="onRightClickOverlay($event)">
+          </div>
+
+      </div>
+    </div>
+
+  </nb-card-body>
+</nb-card>

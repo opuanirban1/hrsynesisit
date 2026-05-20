@@ -1,0 +1,73 @@
+<nb-card>
+  <nb-card-header>
+    <h5 class="mb-0">Earned Leave Encashment Report</h5>
+  </nb-card-header>
+  <nb-card-body>
+
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <div class="d-flex align-items-end gap-2">
+        <div>
+          <label class="label d-block">Select Year</label>
+          <nb-select [(ngModel)]="selectedYear" placeholder="Select Year">
+            <nb-option *ngFor="let y of yearOptions" [value]="y">{{ y }}</nb-option>
+          </nb-select>
+        </div>
+        <button nbButton status="primary" [disabled]="isLoading" (click)="generateReport()">
+          <nb-icon icon="search-outline"></nb-icon>
+          {{ isLoading ? 'Loading...' : 'Generate Report' }}
+        </button>
+        <button nbButton status="basic" [disabled]="isLoading" (click)="reset()">
+          Reset
+        </button>
+      </div>
+      <div class="d-flex gap-2">
+        <button nbButton status="primary" [disabled]="!encashmentVisible || !selectedEncashmentRows.length || isProcessing" (click)="processEncashment()">
+          <nb-icon icon="checkmark-square-2-outline"></nb-icon>
+          {{ isProcessing ? 'Processing...' : 'Process Encashment' }}
+        </button>
+        <button nbButton status="success" [disabled]="isDownloading || !hasReport" (click)="downloadExcel()">
+          <nb-icon icon="download-outline"></nb-icon>
+          {{ isDownloading ? 'Downloading...' : 'Download Excel' }}
+        </button>
+      </div>
+    </div>
+
+
+    <ng2-smart-table
+      *ngIf="isVisible"
+      [settings]="settings"
+      [source]="source">
+    </ng2-smart-table>
+
+    <div *ngIf="encashmentVisible">
+      <h6 class="mb-2">Encashment Summary — {{ selectedYear }}</h6>
+      <ng2-smart-table
+        [settings]="encashmentSettings"
+        [source]="encashmentSource"
+        (userRowSelect)="onEncashmentRowSelect($event)">
+      </ng2-smart-table>
+    </div>
+
+
+    <div *ngIf="!isVisible && !encashmentVisible && !isLoading && !isCalculating" class="text-center text-muted py-4">
+      Select a year and click "Generate Report" to view the earned leave encashment data.
+    </div>
+
+    <div *ngIf="isCalculating" class="calc-loader">
+      <div class="calc-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <p class="calc-loader-text">Calculating encashment...</p>
+    </div>
+
+    <div *ngIf="hasReport && !encashmentVisible" class="d-flex justify-content-end mt-3">
+      <button nbButton status="warning" [disabled]="isCalculating" (click)="calculateEncashment()">
+        <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+        {{ isCalculating ? 'Calculating...' : 'Calculate Encashment' }}
+      </button>
+    </div>
+
+  </nb-card-body>
+</nb-card>

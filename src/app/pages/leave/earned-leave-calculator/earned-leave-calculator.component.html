@@ -1,0 +1,132 @@
+<div class="card">
+  <nb-card-header>
+    <div class="header-container">
+      <span class="header-title">Earned Leave Calculator</span>
+      <span class="header-subtitle">Calculate earned leave for final settlement</span>
+    </div>
+  </nb-card-header>
+
+  <div class="card-body">
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <div class="row">
+        <div class="col-md-4">
+          <label class="filter-label">Select Employee</label>
+          <div class="form-group" [formGroup]="leaveForm">
+            <input
+              formControlName="employeeName"
+              nbInput
+              type="text"
+              (input)="onChange()"
+              placeholder="Search employee name..."
+              [nbAutocomplete]="auto"
+              fullWidth
+            />
+            <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+              <nb-option
+                *ngFor="let option of filteredOptions | async"
+                [value]="option?.name"
+                (click)="storeNameAndID(option)"
+              >
+                {{ option?.name }} ({{ option?.id }})
+              </nb-option>
+            </nb-autocomplete>
+          </div>
+        </div>
+
+        <div class="col-md-2 button-container">
+          <button
+            class="btn calculate-button"
+            [disabled]="isCalculateDisabled()"
+            (click)="calculateReport()"
+          >
+            <span *ngIf="!isLoading">Calculate</span>
+            <span *ngIf="isLoading">Loading...</span>
+          </button>
+          <button class="btn reset-button" (click)="onResetButtonClick()">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employee Summary -->
+    <div class="summary-section" *ngIf="isVisible && reportData">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="summary-card">
+            <div class="row">
+              <div class="col-md-4">
+                <strong>Employee:</strong> {{ reportData.employeeName }}
+              </div>
+              <div class="col-md-4">
+                <strong>ID:</strong> {{ reportData.employeeId }}
+              </div>
+              <div class="col-md-4">
+                <strong>Joining Date:</strong> {{ formatDate(reportData.joiningDate) }}
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                <strong>Department:</strong> {{ reportData.department }}
+              </div>
+              <div class="col-md-4">
+                <strong>Designation:</strong> {{ reportData.designation }}
+              </div>
+              <div class="col-md-4">
+                <strong>Total Earned Leave Balance:</strong> {{ reportData.currentBalance }}
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                <strong>Total Earned Leave Taken:</strong> {{ reportData.totalEarnedLeaveTaken }}
+              </div>
+              <div class="col-md-4">
+                <strong>Total Earned Leave last year:</strong> {{ reportData.totalEarnedLeave }}
+              </div>
+              <!--<div class="col-md-4">
+                <strong>Total Eligible Encashable Earned
+                  Leave:</strong> {{ reportData.totalEligibleEncashableEarnedLeave }}
+              </div>-->
+              <div class="col-md-4 success-text">
+                <strong>Amount cashable in {{ toDate.getFullYear() }}:
+                  {{ reportData.currentYearEligibleEncashableEarnedLeave }}</strong>
+              </div>
+            </div>
+            <!--<div class="row">
+
+              <div class="col-md-12 success-text">
+                <strong>Amount cashable in {{ toDate.getFullYear() }}:
+                  {{ reportData.currentYearEligibleEncashableEarnedLeave }}</strong>
+              </div>
+            </div>-->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Year-wise Breakdown Table -->
+    <div class="table-section" *ngIf="isVisible">
+      <div class="table-header">
+        <h5 class="table-title">Year-wise Breakdown</h5>
+        <div class="export-buttons">
+          <button class="btn export-button" (click)="exportToExcel()">
+            <nb-icon icon="download-outline"></nb-icon>
+            Export CSV
+          </button>
+        </div>
+      </div>
+      <div class="table-note">
+        <small class="text-muted">* Earned Leave Accrued = Working Days ÷ 18 (floor division)</small>
+      </div>
+      <ng2-smart-table [settings]="settings" [source]="yearWiseSource"></ng2-smart-table>
+    </div>
+
+    <!-- No Data Message -->
+    <div class="no-data" *ngIf="!isVisible && !isLoading">
+      <nb-icon icon="search-outline" class="no-data-icon"></nb-icon>
+      <p>Select an employee and click "Calculate" to view the earned leave report.</p>
+    </div>
+  </div>
+</div>
+

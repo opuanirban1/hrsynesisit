@@ -1,0 +1,78 @@
+<form [formGroup]="salaryConfigForm">
+  <div class="row">
+
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label for="salary_head">Salary Head<span style="color: red;">*</span></label>
+        <nb-select
+          formControlName="salary_head" fullWidth placeholder="Salary head" id="salary_head">
+          <nb-option value="{{i}}"
+                     *ngFor="let item of salaryHeadList ; let i = index">{{item.salary_head}}</nb-option>
+        </nb-select>
+      </div>
+    </div>
+
+    <div class="col-sm-4" style="margin-left: 7%;">
+      <div class="form-group">
+        <label for="salary_head">Percentage<span style="color: red;">*</span></label>
+        <input type="text" nbInput formControlName="percentage" fullWidth id="percentage" placeholder="Percentage">
+      </div>
+    </div>
+
+    <div class="col-sm-3 row add-save-button-class">
+      <div class="form-group">
+
+        <span class="file-btn" style="margin-right: 10px; ">
+          <button (click)="onAddClick()"
+                  appearance="outline"
+                  class="add-button" nbButton
+                  shape="rectangle" size="small" status="success"> <nb-icon
+            icon="plus-outline"></nb-icon>Add </button>
+
+        </span>
+      </div>
+
+      <div class="col-sm-3" style="margin-top: -0.2%">
+        <div class="form-group">
+
+        <span class="file-btn" style="margin-right: 10px; ">
+          <button (click)="save()"
+                  appearance="outline"
+                  class="add-button" nbButton
+                  shape="rectangle" size="small" status="primary"> <nb-icon
+            icon="plus-outline"></nb-icon>Save </button>
+
+        </span>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</form>
+
+<table style="margin-top: 20px" class="table table-bordered table-hover">
+  <thead>
+  <th scope="col">Head Name</th>
+  <th scope="col">Percentage (%)</th>
+  <th scope="col">Remove</th>
+  </thead>
+  <tbody>
+  <tr *ngFor="let item of configList; let i = index">
+    <td>{{ item.salary_head_name }}</td>
+    <td>{{ item.percentage }}</td>
+    <td>
+      <button [hidden]="item.hideRemove" (click)="onRemoveClick(item.salary_head_id, item.percentage)"
+              appearance="outline"
+              class="add-button" nbButton
+              shape="round" size="tiny" status="danger">
+        <nb-icon
+          icon="minus-outline"></nb-icon>
+      </button>
+    </td>
+  </tr>
+  </tbody>
+
+</table>
+
+<div><b>Total: </b>{{totalParcentage}}%</div>

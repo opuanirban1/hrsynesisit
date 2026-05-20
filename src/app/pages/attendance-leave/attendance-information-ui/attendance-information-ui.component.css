@@ -1,0 +1,355 @@
+.body-Heading {
+  font-family: Poppins;
+  color: #424242;
+  font-size: 2rem;
+}
+
+.input-group-prepend {
+  background-color: #FFF;
+}
+
+.input-group-text {
+  background-color: #FFF;
+  border-right: none;
+}
+
+.searchInput {
+  border-left: none;
+}
+
+.downloadBtn {
+  padding: 4px 12px;
+  gap: 10px;
+  border-radius: 4px;
+  border: 1px;
+  background-color: #FFF;
+  color: #86929E;
+}
+
+.calendarBtn {
+  padding: 4px 12px;
+  gap: 10px;
+  border-radius: 4px;
+  border: 1px;
+  background-color: #e9dddd;
+  color: #86929E;
+}
+
+.borderBottom {
+  border-bottom: solid 1px #e9dddd;
+}
+
+.downloadBtnList {
+  padding: 4px 12px;
+  gap: 10px;
+  border-radius: 4px;
+  border: 1px;
+  background-color: #FFF;
+  color: #86929E;
+  border: solid 1px #86929E;
+}
+
+.inputCustomWidth1 {
+  width: 30%;
+}
+
+.cardCustom {
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  padding-top: 10px;
+}
+
+.tableTitleFont {
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  color: #9E9E9E;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.whiteRow {
+  background-color: #FFF;
+  border-radius: 8px;
+  border: solid 6px #edf1f7;
+}
+
+.ligthFontColor {
+  color: #9E9E9E;
+}
+
+.rejectedFontColor {
+  color: #8B2708;
+}
+
+.approvedFontColor {
+  color: #088B5C;
+}
+
+.darkFontColor {
+  color: #424242;
+}
+
+.plr-0 {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.tableDataFont {
+  color: #424242;
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.lateColor {
+  color: #D1C12B;
+}
+
+.earlyColor {
+  color: #9E9E9E;
+}
+
+.imgRadious {
+  border-radius: 4px;
+}
+
+.ditailsTitle {
+  font-family: Poppins;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 29.05px;
+  text-align: left;
+  text-underline-position: from-font;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
+}
+
+.ditailsTitle span {
+  color: #424242;
+  font-weight: bold;
+}
+
+.profileBox {
+  background-color: #6FB1E1;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.profileImg {
+  background-color: #6FB1E1;
+  border: none;
+}
+
+.profileBoxHeight {
+  min-height: 149px;
+}
+
+.whiteBox {
+  background-color: #FFF;
+  border-radius: 8px;
+}
+
+.whiteBox h2 {
+  font-family: Poppins;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-underline-position: from-font;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
+}
+
+.form-group span {
+  color: red;
+}
+
+.P-2 {
+  padding: 10px;
+}
+
+.mb-30 {
+  margin-bottom: 30px;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}
+
+.pb-2 {
+  padding: 30px 30px 30px 30px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.rowsidePadding {
+  padding: 0 15px;
+}
+
+.txt-centter {
+  text-align: center;
+}
+
+.txt-left {
+  text-align: left;
+}
+
+.txt-right {
+  text-align: right;
+}
+
+.tesxtStyle {
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.tesxtStyleInfoTable {
+  font-family: Poppins;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.tesxtStyleInfoTable span {
+  font-size: 1.6rem;
+}
+
+.txtLigthtColor {
+  color: #969696;
+}
+
+.ligthBGcColor {
+  background-color: #efefef;
+}
+
+.txtEnd {
+  text-align: end;
+}
+
+.hrLine {
+  background-color: #DEE0E3;
+}
+
+.hrLine2 {
+  background-color: #DEE0E3;
+  margin: -10px 14px -10px 14px;
+}
+
+.hrLine3 {
+  background-color: #DEE0E3;
+  margin: 2px 14px -10px 14px;
+}
+
+.innerTitle {
+  font-family: Poppins;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #424242;
+}
+
+.modal-footer {
+  border: none;
+}
+
+.modal-title {
+  font-family: Poppins;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: left;
+  text-underline-position: from-font;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
+}
+
+.txtDarkColor {
+  color: #3D3D3D;
+}
+
+.proName {
+  font-family: Poppins;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #3D3D3D;
+}
+
+.infoTable {
+  padding: 6px;
+}
+
+.tabBtnCustom {
+  font-family: Poppins;
+  color: #49454F;
+  font-size: 1.1rem;
+  font-weight: 400;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background-color: #FFF;
+  border: none;
+  margin-right: 10px;
+}
+
+.tabBtnCustom:hover {
+  background-color: #08558B;
+  color: #FFF;
+  transition: 0.3s;
+}
+
+.remarksBg {
+  background-color: #E5E5E5;
+  border-radius: 8px;
+  border: solid 6px #edf1f7;
+}
+
+.paiChartDivHeight {
+  min-height: 400px;
+}
+
+.paiChartDivHeight hr {
+  background-color: #E5E5E5;
+  margin-top: 10px;
+}
+
+.availableTxt {
+  color: #54505A;
+}
+
+.availableTxt h2 {
+  font-weight: 900;
+  font-size: 4rem;
+  margin-top: 20px;
+}
+
+.availableTxt b {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.boxDiv {
+  padding: 10px;
+  border: solid 1px #E5E5E5;
+  font-size: 1rem;
+}
+
+@media (min-width: 1400px) {
+  .profileBoxHeight2 {
+    min-height: 154px;
+  }
+}
+/*# sourceMappingURL=attendance-information-ui.component.css.map */

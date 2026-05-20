@@ -1,0 +1,14 @@
+.loan-request {
+  display: flex;
+  margin-left: 8%;
+  float: right;
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .loan-request {
+    margin-top: 10px;
+    margin-left: 0%;
+    float: left;
+    width: 100%;
+  }
+}

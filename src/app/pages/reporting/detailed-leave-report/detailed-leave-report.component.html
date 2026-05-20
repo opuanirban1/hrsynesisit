@@ -1,0 +1,86 @@
+<nb-card>
+  <nb-card-header>
+    <h5 class="mb-0">Detailed Leave Report</h5>
+  </nb-card-header>
+
+  <nb-card-body>
+    <div class="d-flex align-items-end gap-2 mb-3">
+      <div>
+        <label class="label d-block">Select Year</label>
+        <nb-select [(ngModel)]="selectedYear" placeholder="Select Year">
+          <nb-option *ngFor="let y of yearOptions" [value]="y">{{ y }}</nb-option>
+        </nb-select>
+      </div>
+      <button nbButton status="primary" [disabled]="isLoading" (click)="generateReport()">
+        <nb-icon icon="search-outline"></nb-icon>
+        {{ isLoading ? 'Loading...' : 'Generate Report' }}
+      </button>
+      <button nbButton status="basic" [disabled]="isLoading" (click)="reset()">
+        Reset
+      </button>
+      <button nbButton status="success" *ngIf="rows.length > 0" (click)="exportExcel()">
+        <nb-icon icon="download-outline"></nb-icon>
+        Export Excel
+      </button>
+    </div>
+
+    <div *ngIf="isLoading" class="text-center py-4">
+      <nb-spinner status="primary"></nb-spinner>
+      <p class="mt-2">Loading report...</p>
+    </div>
+
+    <div *ngIf="!isVisible && !isLoading" class="text-center text-muted py-4">
+      Select a year and click "Generate Report" to view detailed leave data.
+    </div>
+
+    <div *ngIf="isVisible" class="table-wrapper">
+      <table class="leave-table">
+        <thead>
+          <tr>
+            <th rowspan="2" class="sl-col">SL.</th>
+            <th colspan="4" class="group-header">Employee Info</th>
+            <th colspan="3" class="group-header">Earned Leave (EL)</th>
+            <th colspan="3" class="group-header">Casual Leave (CL)</th>
+            <th colspan="3" class="group-header">Sick Leave (SL)</th>
+          </tr>
+          <tr>
+            <th>Emp. ID</th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Department</th>
+            <th>Entitled</th>
+            <th>Availed</th>
+            <th>Balance</th>
+            <th>Entitled</th>
+            <th>Availed</th>
+            <th>Balance</th>
+            <th>Entitled</th>
+            <th>Availed</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of rows; let i = index">
+            <td class="text-center">{{ i + 1 }}</td>
+            <td class="text-center">{{ row.employeeId }}</td>
+            <td>{{ row.employeeName }}</td>
+            <td>{{ row.designation }}</td>
+            <td>{{ row.department }}</td>
+            <td class="text-center">{{ row.elEntitled ?? 0 }}</td>
+            <td class="text-center">{{ row.elAvailed ?? 0 }}</td>
+            <td class="text-center">{{ row.elBalance ?? 0 }}</td>
+            <td class="text-center">{{ row.clEntitled ?? 0 }}</td>
+            <td class="text-center">{{ row.clAvailed ?? 0 }}</td>
+            <td class="text-center">{{ row.clBalance ?? 0 }}</td>
+            <td class="text-center">{{ row.slEntitled ?? 0 }}</td>
+            <td class="text-center">{{ row.slAvailed ?? 0 }}</td>
+            <td class="text-center">{{ row.slBalance ?? 0 }}</td>
+          </tr>
+          <tr *ngIf="rows.length === 0">
+            <td colspan="14" class="text-center text-muted py-3">No data found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </nb-card-body>
+</nb-card>

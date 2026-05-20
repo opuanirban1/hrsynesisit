@@ -1,0 +1,4 @@
+<div *ngIf="rowData.approveStatus === 'APPROVE'" style="color: green" ><b>{{renderValue}}</b></div>
+<div *ngIf="rowData.approveStatus === 'REJECT'" style="color: red" ><b>{{renderValue}}</b></div>
+<div *ngIf="rowData.approveStatus === 'PENDING'" style="color: orange" ><b>{{renderValue}}</b></div>
+<div *ngIf="rowData.approveStatus === 'VERIFY'" style="color: orange" ><b>{{renderValue}}</b></div>

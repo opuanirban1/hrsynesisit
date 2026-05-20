@@ -1,0 +1,98 @@
+.file-btn{
+  float: right;
+}
+
+.apply-button {
+  background-color: white;
+  color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+  // padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  // margin-left: 150px;
+  font-size: medium
+}
+
+.apply-button:hover {
+  color: white;
+  background-color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+}
+
+.apply-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+.reset-button {
+  background-color: white;
+  color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+  // padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  font-size: medium
+}
+
+.reset-button:hover {
+  color: white;
+  background-color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+}
+
+.reset-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+//.leave-balance-search-button {
+//  background-color: white;
+//  color: #7dcea0;
+//  border: 2px solid #7dcea0;
+//  transition-duration: 0.2s;
+//  // padding: 10px 30px 10px 30px;
+//  margin-right: 5px;
+//  font-size: medium
+//}
+//
+//.leave-balance-search-button:hover {
+//  color: white;
+//  background-color: #7dcea0;
+//  border: 2px solid #7dcea0;
+//  transition-duration: 0.2s;
+//}
+//
+//.leave-balance-search-button:disabled {
+//  background-color: white;
+//  color: #9d9d9d;
+//  border: 2px solid #9d9d9d;
+//  transition-duration: 0.2s;
+//}
+.search-button {
+  background-color: white;
+  color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+  padding: 7px 15px 7px 15px;
+  margin-right: 5px;
+  font-size: small;
+  margin-top: 0;
+}
+
+.search-button:hover {
+  color: white;
+  background-color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+}
+
+.search-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}

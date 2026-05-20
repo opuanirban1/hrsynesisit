@@ -1,0 +1,15 @@
+<div>
+  <nb-card size="tiny" class="salary-card">
+    <!-- <nb-card-header class="header">
+      Salary Statistics
+
+      <nb-select [(selected)]="type">
+        <nb-option *ngFor="let t of types" [value]="t">{{ t }}</nb-option>
+      </nb-select> 
+     </nb-card-header> -->
+
+    <nb-card-header class="header">Salary Statistics</nb-card-header>
+
+    <ngx-traffic-chart [points]="trafficChartPoints"></ngx-traffic-chart>
+</nb-card>
+</div>

@@ -1,0 +1,45 @@
+<nb-card>
+  <nb-card-header>Referral Form</nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="form">
+      <div class="row">
+        <div class="col-md-6 mt-2">
+          <label>Candidate Name <span style="color: red;">*</span></label>
+          <input type="text" class="form-control" formControlName="candidateName" placeholder="Enter candidate name">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Candidate Email <span style="color: red;">*</span></label>
+          <input type="email" class="form-control" formControlName="candidateEmail" placeholder="Enter candidate email">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Candidate Phone</label>
+          <input type="text" class="form-control" formControlName="candidatePhone" placeholder="Enter candidate phone">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Job Opening (Optional)</label>
+          <input type="text" class="form-control" formControlName="jobOpening" placeholder="Enter job opening title">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Position Applied For</label>
+          <input type="text" class="form-control" formControlName="positionAppliedFor" placeholder="Enter position">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Relationship with Candidate</label>
+          <input type="text" class="form-control" formControlName="relationship" placeholder="Enter relationship">
+        </div>
+        <div class="col-md-6 mt-2">
+          <label>Resume URI <span style="color: red;">*</span></label>
+          <input type="text" class="form-control" formControlName="resumeUri" placeholder="Enter resume URI" required>
+        </div>
+        <div class="col-md-12 mt-2">
+          <label>Remarks</label>
+          <textarea rows="3" class="form-control" formControlName="remarks" placeholder="Enter any additional remarks"></textarea>
+        </div>
+      </div>
+    </form>
+  </nb-card-body>
+  <nb-card-footer>
+    <button nbButton status="primary" (click)="save()" [disabled]="!form.valid">Submit Referral</button>
+  </nb-card-footer>
+</nb-card>
+

@@ -1,0 +1,256 @@
+<!--<form [formGroup]="profileInfoForm">-->
+<!--  [formGroup]="leaveApplicationForm"-->
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-body>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group row">
+              <div class="col-md-4">
+                <label class=" col-form-label">Employee Id </label>
+              </div>
+              <div class="col-md-8">
+                <label class=" col-form-label">: {{userInfo.id}}</label>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <div class="col-md-4">
+                <label class=" col-form-label">Employee Name </label>
+              </div>
+              <div class="col-md-8">
+                <label class=" col-form-label">: {{userInfo.fullName}}</label>
+              </div>
+            </div>
+          </div>
+          <!--          *ngIf="employeeProfilePicture"-->
+          <div class="col-md-6">
+            <div class="form-group row">
+              <div class="col-md-12">
+
+                <!--                                <img [src]="employeeProfilePicture" class="img-design">-->
+
+                <label class="img-design">
+                  <img [src]="employeeProfilePicture" class="img-design">
+
+                </label>
+
+                <input id="fileInput" type='file' accept="image/*" (change)="fileChangeEvent($event)"
+                       hidden>
+                <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+              </div>
+
+            </div>
+            <div class="custom-modal" *ngIf="isModalOpen">
+              <div class="custom-modal-content">
+                <span class="close-modal" (click)="closeModalAndConfirm()"><nb-icon icon="checkmark-outline"></nb-icon></span>
+                <span class="close-modal" (click)="closeModal()"><nb-icon icon="close-outline"></nb-icon></span>
+                <image-cropper
+                  [imageChangedEvent]="imageChangedEvent"
+                  [maintainAspectRatio]="true"
+                  [containWithinAspectRatio]="containWithinAspectRatio"
+                  [aspectRatio]="aspectRatio"
+                  [onlyScaleDown]="true"
+                  [roundCropper]="false"
+                  [alignImage]="'center'"
+                  [style.display]="showCropper ? null : 'none'"
+                  imageAltText="Alternative image text"
+                  format="png"
+                  (imageCropped)="imageCropped($event)"
+                  (imageLoaded)="imageLoaded()"
+                  (cropperReady)="cropperReady($event)"
+                  (loadImageFailed)="loadImageFailed()"
+                ></image-cropper>
+              </div>
+            </div>
+            <button for="fileInput" class="btn btn-light btn-xs" *ngIf="!pictureUpload">
+              <label for="fileInput" style="margin-bottom: 3px">Change Photo
+                <nb-icon icon="cloud-upload-outline"></nb-icon>
+              </label>
+
+            </button>
+            <button class="btn btn-light btn-xs" *ngIf="pictureUpload">
+              <label for="fileInput" style="margin-bottom: 3px">Upload Photo
+                <nb-icon icon="cloud-upload-outline"></nb-icon>
+              </label>
+            </button>
+
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-6">
+    <nb-card>
+      <nb-card-body>
+        <div>
+
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Phone Number </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.phoneNumber}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Gender </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.gender}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Official Email </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{user.username || 'N/A'}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Religion </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.religion}}</label>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Birth Date</label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.birthDate}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Birth Place</label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.birthPlace}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Blood Group </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.bloodGroup}}</label>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Emergency Contact </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.emergencyContact || 'N/A'}}</label>
+            </div>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </div>
+  <div class="col-lg-6">
+    <nb-card>
+      <nb-card-body>
+        <div>
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Joining Date </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.joiningDate}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Employment Type </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.employmentType}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Department Name </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.department.longName}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Designation </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.designation.longName}}</label>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Line Manager </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{currentSupervisor ? currentSupervisor : 'Not Assigned'}}</label>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Projects </label>
+            </div>
+            <div class="col-md-8 options-container" *ngIf="currentProjects!==null">:&nbsp;
+              <nb-option *ngFor="let option of currentProjects">
+                <b>{{ option }};&nbsp; </b>
+              </nb-option>
+              <!--              <label class=" col-form-label">: {{currentSupervisor ? currentSupervisor.fullName : 'Not Assigned'}}</label>-->
+            </div>
+            <div class="col-md-8 options-container" *ngIf="currentProjects===null">:&nbsp;{{'Not Assigned'}}</div>
+            <!--            <div class="row" fullWidth>-->
+            <!--              <div>Projects:&nbsp;</div>-->
+            <!--              <div class="options-container">-->
+
+            <!--              </div>-->
+            <!--            </div>-->
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">nationality </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.nationality}}</label>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-md-4">
+              <label class=" col-form-label">Marital Status </label>
+            </div>
+            <div class="col-md-8">
+              <label class=" col-form-label">: {{userInfo.maritalStatus}}</label>
+            </div>
+          </div>
+
+
+        </div>
+
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+<!--</form>-->

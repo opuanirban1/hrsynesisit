@@ -1,0 +1,101 @@
+
+.dashboard-mini-cards{
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  //gap: 10px;
+
+}
+
+.mini-card{
+  flex: 1 0 21%; /* explanation below */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 8%;
+
+  border-radius: 15px;
+  box-shadow: 0 0 2px 2px rgb(218, 226, 233);
+}
+
+.hover-effect:hover{
+  cursor: pointer;
+}
+
+.mini-card-header{
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  row-gap: 25%;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.mini-card-body{
+  //padding-right: 8%;
+  font-size: 12px;
+}
+
+.lostFound-bg{
+  background-color: #ffa600;
+
+}
+
+.msisdn-bg{
+  background-color: #ab82e0;
+}
+
+.block-bg{
+  /* background-color: #56C785; */
+  background-color: #ffffff;
+
+}
+
+.unblock-bg{
+  background-color: #008fd1;
+}
+
+.lostStolen-bg{
+  background-color: #f95d6a;
+}
+
+.citizen-bg{
+  background-color: #d45087;
+
+}
+
+.naid-bg{
+  background-color: #ff7c43;
+}
+
+.triplet-bg{
+
+  background-color: #688ce1;
+
+}
+.font-size-48{
+  font-size: 36px;
+}
+
+.font-size-16{
+  font-size: 16px;
+}
+
+.icon{
+  float: right;
+  font-size: 2rem!important;
+}
+
+
+/* When the browser is at least 300px and max 430px */
+@media screen and (min-width: 299px) and (max-width: 430px) {
+
+  .dashboard-mini-cards {
+    padding-bottom: 10px !important;
+  }
+
+}

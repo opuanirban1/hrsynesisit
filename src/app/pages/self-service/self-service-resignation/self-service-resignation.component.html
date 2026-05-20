@@ -1,0 +1,351 @@
+<!-- Main Container -->
+
+<div class="container plr-0">
+  <div class="d-flex bd-highlight">
+    <div class="p-2 flex-grow-1 col-md-9">
+      <h2 class="body-Heading">
+        Resignation Applications
+
+
+      </h2>
+    </div>
+    <div class="col-md-3" *ngIf="selectedStatus === 'APPROVE' && (isAdmin || isHR)">
+      <button nbButton
+              status="primary"
+              type="submit"
+              appearance="filled"
+              class="search-btn"
+              (click)="getResignationInfoReport()">
+        Download
+      </button>
+    </div>
+  </div>
+
+  <nb-card class="card">
+    <nb-card-body>
+      <form [formGroup]="searchForm" (ngSubmit)="searchApplications()">
+        <div class="row align-items-end">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="form-label">Employee Name</label>
+              <input formControlName="employeeName"
+                     #autoInput
+                     [(ngModel)]="employeeName"
+                     [nbAutocomplete]="auto"
+                     nbInput
+                     fullWidth
+                     type="text"
+                     class="form-control"
+                     (input)="onChange()"
+                     (focus)="loadEmployees()"
+                     placeholder="Enter Employee Name"/>
+
+              <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+                <nb-option *ngFor="let employee of filteredOptions | async"
+                           [value]="employee.name">
+                  {{ employee.name }}
+                </nb-option>
+              </nb-autocomplete>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-control"
+                      [(ngModel)]="selectedStatus"
+                      [ngModelOptions]="{standalone: true}">
+                <option *ngFor="let status of statusOptions" [value]="status">
+                  {{ status }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <button nbButton
+                    status="primary"
+                    type="submit"
+                    appearance="filled"
+                    class="search-btn">
+              Search
+            </button>
+          </div>
+        </div>
+      </form>
+    </nb-card-body>
+  </nb-card>
+
+  <div class="table-responsive">
+    <table class="table">
+      <tr class="whiteRow headerHeight">
+        <td class="tableTitleFont">Employee Name</td>
+        <td class="tableTitleFont">Department</td>
+        <td class="tableTitleFont">Designation</td>
+        <td class="tableTitleFont">Application Date</td>
+        <td class="tableTitleFont">Resignation Date</td>
+        <td class="tableTitleFont">Last Working Date</td>
+        <td class="tableTitleFont">Details</td>
+        <td class="tableTitleFont">Current Approver</td>
+        <td class="tableTitleFont">Status</td>
+        <td class="tableTitleFont">Action</td>
+      </tr>
+      <tbody class="row-spacing">
+      <tr class="whiteRow bodyHeight" *ngFor="let app of applications">
+        <td class="tableDataFont">{{ app.employeeName }}</td>
+        <td class="tableDataFont">{{ app.department }}</td>
+        <td class="tableDataFont">{{ app.designation }}</td>
+        <td class="tableDataFont">{{ app.applicationDate | date:'dd-MM-yyyy' }}</td>
+        <td class="tableDataFont">{{ app.resignationDate | date:'dd-MM-yyyy' }}</td>
+        <td class="tableDataFont">{{ app.lastWorkingDate | date:'dd-MM-yyyy' }}</td>
+        <td class="tableDataFont remarks-column text-center">
+          <i class="fas fa-info-circle"
+             (click)="showDetails(app)"
+             style="cursor: pointer; font-size: 18px;"></i>
+        </td>
+        <td class="tableDataFont">{{ app.resignationApprovedStatus }}</td>
+        <td class="tableDataFont">
+                <span [ngClass]="{
+                  'approvedFontColor': app.approvalStatus === 'APPROVE',
+                  'rejectedFontColor': app.approvalStatus === 'REJECT',
+                  'ligthFontColor': app.approvalStatus === 'PENDING'
+                }">
+                  {{ app.approvalStatus }}
+                </span>
+        </td>
+        <td class="tableDataFont action-buttons">
+          <div class="button-container">
+            <button nbButton
+                    size="tiny"
+                    status="primary"
+                    class="action-btn edit-btn"
+                    title="Edit"
+                    (click)="edit(app)"
+                    *ngIf="userId === app.employeeId && app.approvalStatus === 'PENDING'">
+              <nb-icon icon="edit-outline"></nb-icon>
+            </button>
+            <button nbButton
+                    size="tiny"
+                    status="success"
+                    class="action-btn"
+                    title="Approve"
+                    (click)="openApproveModal(app.id)"
+                    *ngIf="app.approvalStatus === 'PENDING' && userId !== app.employeeId &&
+                                (
+                                  (isLineManager && !isHOD && !isHR && !app.approvedByLineManager) ||
+                                  (isHOD && isLineManager && !isHR && app.approvedByLineManager && !app.approvedByHod) ||
+                                  (isHR && !isLineManager && !isHOD && app.approvedByLineManager && app.approvedByHod && !app.approvedByHr)||
+                                  (isHOD && isLineManager && isHR && app.approvedByLineManager && app.approvedByHod && !app.approvedByHr)
+                                )">
+              <nb-icon icon="checkmark-outline"></nb-icon>
+            </button>
+            <button nbButton
+                    size="tiny"
+                    status="danger"
+                    class="action-btn"
+                    title="Reject"
+                    (click)="openRejectModal(app.id)"
+                    *ngIf="app.approvalStatus === 'PENDING' && userId !== app.employeeId &&
+                                (
+                                  (isLineManager && !isHOD && !isHR && !app.approvedByLineManager) ||
+                                  (isHOD && isLineManager && !isHR && app.approvedByLineManager && !app.approvedByHod) ||
+                                  (isHR && isLineManager && isHOD && app.approvedByLineManager && app.approvedByHod && !app.approvedByHr)
+                                )">
+              <nb-icon icon="close-outline"></nb-icon>
+            </button>
+            <div class="dropdown" *ngIf="app.approvalStatus === 'APPROVE' && (isAdmin || isHR)">
+              <button nbButton
+                      size="tiny"
+                      status="info"
+                      class="action-btn"
+                      (click)="openDownloadOptionsModal(app)">
+                <nb-icon icon="download-outline"></nb-icon>
+              </button>
+            </div>
+          </div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Approval Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': showApproveModal, 'fade': true}"
+     [style.display]="showApproveModal ? 'block' : 'none'" (click)="closeApproveModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Approve Resignation</h6>
+        <button type="button" class="close-btn" (click)="closeApproveModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Remarks</label>
+          <textarea class="form-control" [(ngModel)]="approvalRemarks" placeholder="Enter remarks" rows="3"></textarea>
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button nbButton status="success" (click)="confirmApprove()">Approve</button>
+        <button nbButton status="basic" (click)="closeApproveModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reject Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': showRejectModal, 'fade': true}"
+     [style.display]="showRejectModal ? 'block' : 'none'" (click)="closeRejectModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Reject Resignation</h6>
+        <button type="button" class="close-btn" (click)="closeRejectModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Remarks</label>
+          <textarea class="form-control" [(ngModel)]="rejectRemarks" placeholder="Enter rejection remarks"
+                    rows="3"></textarea>
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button nbButton status="danger" (click)="confirmReject()">Reject</button>
+        <button nbButton status="basic" (click)="closeRejectModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Details Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': showDetailsModal, 'fade': true}"
+     [style.display]="showDetailsModal ? 'block' : 'none'">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Resignation Details</h6>
+        <button type="button" class="close" (click)="closeDetailsModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="row modalBodyAreaa" *ngIf="selectedApplication">
+          <div class="col-sm-12">
+            <label class="form-label">Reason for Resignation:</label>
+            <p><b>{{ selectedApplication.reasonForResignation }}</b></p>
+
+            <label class="form-label">Notice Period Status:</label>
+            <p><b>{{ selectedApplication.noticePeriodStatus }}</b></p>
+
+            <label class="form-label">Notice Period Details:</label>
+            <p>
+              <b>Required: {{ selectedApplication.requiredNoticePeriodDays }} days</b><br>
+              <b>Actual: {{ selectedApplication.actualNoticePeriodDays }} days</b>
+            </p>
+
+            <label class="form-label">Notice Period Remarks:</label>
+            <p><b>{{ selectedApplication.noticePeriodRemarks }}</b></p>
+
+            <label class="form-label">Type of Separation:</label>
+            <p><b>{{ selectedApplication.typeOfSeparation }}</b></p>
+
+            <label class="form-label">Project Name:</label>
+            <p><b>{{ selectedApplication.projectName }}</b></p>
+
+            <div *ngIf="selectedApplication.lineManagerRemark">
+              <label class="form-label">Line Manager Remarks:</label>
+              <p><b>{{ selectedApplication.lineManagerRemark }}</b></p>
+            </div>
+
+            <div *ngIf="selectedApplication.hrRemark">
+              <label class="form-label">HR Remarks:</label>
+              <p><b>{{ selectedApplication.hrRemark }}</b></p>
+            </div>
+
+            <div *ngIf="selectedApplication.hodRemark">
+              <label class="form-label">HOD Remarks:</label>
+              <p><b>{{ selectedApplication.hodRemark }}</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Download Options Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': showDownloadModal, 'fade': true}"
+     [style.display]="showDownloadModal ? 'block' : 'none'" (click)="closeDownloadModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Download Documents</h6>
+        <button type="button" class="close-btn" (click)="closeDownloadModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="download-buttons">
+          <button nbButton
+                  fullWidth
+                  status="info"
+                  class="mb-3"
+                  (click)="downloadDocument(currentDownloadApp.id, 'Resignation_Letter', '')">
+            Resignation Letter
+          </button>
+          <button *ngIf="(currentDownloadApp?.lastWorkingDate | date:'yyyy-MM-dd') <= (toDate | date:'yyyy-MM-dd')"
+                  nbButton
+                  fullWidth
+                  status="info"
+                  class="mb-3"
+                  (click)="selectedDocType = 'Experience_Certificate'">
+            Experience Certificate
+          </button>
+          <button *ngIf="(currentDownloadApp?.lastWorkingDate | date:'yyyy-MM-dd') <= (toDate | date:'yyyy-MM-dd')"
+                  nbButton
+                  fullWidth
+                  status="info"
+                  class="mb-3"
+                  (click)="selectedDocType = 'Release_Letter'">
+            Release Letter
+          </button>
+        </div>
+
+        <!-- Registration Number Input -->
+        <div *ngIf="selectedDocType === 'Experience_Certificate' || selectedDocType === 'Release_Letter'" class="mt-4">
+          <div class="form-group">
+            <label class="form-label">Registration Number</label>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="registrationNumber"
+                   placeholder="Enter registration number">
+          </div>
+          <div class="text-right mt-3">
+            <button nbButton
+                    status="primary"
+                    [disabled]="!registrationNumber.trim()"
+                    (click)="downloadWithRegistration()">
+              Download
+            </button>
+          </div>
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button nbButton status="basic" (click)="closeDownloadModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

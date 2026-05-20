@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card size="large" fullWidth class="form-dashboard">
+      <nb-card-header style="font-size: 24px;font-weight:unset">
+        <div class="row">
+          <div class="col-md-12 paget-Titel">
+            Attendance & Leave Application Management
+          </div>
+        </div>
+      </nb-card-header>
+      <div class="custom-tab-container">
+        <ul class="custom-tabs">
+          <li [class.active]="isActive('/pages/attendance-leave/information')">
+            <a href="javascript:void(0)" (click)="navigateToTab('/pages/attendance-leave/information')">Attendance Info</a>
+          </li>
+          <li [class.active]="isActive('/pages/attendance-leave/requests')">
+            <a href="javascript:void(0)" (click)="navigateToTab('/pages/attendance-leave/requests')" class="tab-with-badge">
+              Attendance Requests
+              <span class="badge" *ngIf="attendanceRequestCount && attendanceRequestCount !== 0">{{attendanceRequestCount}}</span>
+            </a>
+          </li>
+          <li [class.active]="isActive('/pages/attendance-leave/leave-requests-new-ui')">
+            <a href="javascript:void(0)" (click)="navigateToTab('/pages/attendance-leave/leave-requests-new-ui')" class="tab-with-badge">
+              Leave Requests
+              <span class="badge" *ngIf="leaveRequestCount && leaveRequestCount !== 0">{{leaveRequestCount}}</span>
+            </a>
+          </li>
+          <li [class.active]="isActive('/pages/attendance-leave/personal-application-new-ui')">
+            <a href="javascript:void(0)" (click)="navigateToTab('/pages/attendance-leave/personal-application-new-ui')">Leave History</a>
+          </li>
+        </ul>
+      </div>
+      <router-outlet></router-outlet>
+    </nb-card>
+  </div>
+</div>

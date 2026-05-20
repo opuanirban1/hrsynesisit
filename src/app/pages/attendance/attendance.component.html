@@ -1,0 +1,213 @@
+<div class="row">
+  <div class="col-md-12">
+    <form [formGroup]="attendanceForm">
+      <nb-card class="card">
+        <nb-card-header class="card-title">Attendance History</nb-card-header>
+        <nb-card-body>
+          <div class="row">
+            <!--                        <div class="col-md-3">-->
+            <!--                            <div *ngIf="hideMonthlyReport && hideMonthlyAllAttendanceReports && hideBackup"-->
+            <!--                                 class="form-group">-->
+            <!--                                &lt;!&ndash;<label for="inputWebsite" class="label">Date From</label>&ndash;&gt;-->
+            <!--                                <input nbInput-->
+            <!--                                       fullWidth placeholder="Date From" [nbDatepicker]="fromDatepicker"-->
+            <!--                                       formControlName="dateFrom" required>-->
+            <!--                                <nb-datepicker #fromDatepicker></nb-datepicker>-->
+            <!--                            </div>-->
+
+            <!--                        </div>-->
+            <!--                        <div class="col-md-3">-->
+            <!--                            <div *ngIf="hideMonthlyReport && hideMonthlyAllAttendanceReports && hideBackup"-->
+            <!--                                 class="form-group">-->
+            <!--                                &lt;!&ndash;<label for="inputWebsite" class="label">Date To</label>&ndash;&gt;-->
+            <!--                                <input nbInput fullWidth placeholder="Date To" [nbDatepicker]="toDatepicker"-->
+            <!--                                       formControlName="dateTo"-->
+            <!--                                       required>-->
+            <!--                                <nb-datepicker [min]="attendanceForm.value.dateFrom" #toDatepicker></nb-datepicker>-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!-- Only show search section when options length > 1 -->
+            <ng-container *ngIf="!options || options.length > 1">
+              <div class="col-md-8">
+                <div class="form-group">
+                  <input formControlName="employeeName" 
+                         #autoInput
+                         [(ngModel)]="employeeName" 
+                         nbInput 
+                         type="text" 
+                         (input)="onChange()" 
+                         placeholder="Enter Employee Name"
+                         [nbAutocomplete]="auto" 
+                         fullWidth 
+                         required />
+
+                  <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+                    <nb-option *ngFor="let option of filteredOptions | async" 
+                             [value]="option?.name"
+                             (click)="storeNameAndID(option)">
+                      {{ option?.name }}
+                    </nb-option>
+                  </nb-autocomplete>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="button-container">
+                  <button (click)="onClickJobCard()" 
+                          [disabled]="disableMonthlyReportButton" 
+                          nbButton 
+                          status="primary"
+                          appearance="outline" 
+                          class="search-btn" 
+                          style="float: right;">
+                    Search
+                  </button>
+                  <button status="primary" 
+                          appearance="outline" 
+                          class="reset-btn" 
+                          nbButton
+                          (click)="onReset()">
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </form>
+  </div>
+</div>
+
+<!-- download job card -->
+<div class="row" [hidden]="hideMonthlyReport">
+  <div class="col-md-12">
+    <nb-card class="card">
+      <nb-card-header class="info-header">
+        Monthly Job Card
+        <nb-icon class="close-btn" icon="close-circle-outline" (click)="onClickJobCard()"></nb-icon>
+      </nb-card-header>
+      <nb-card-body>
+
+        <ngx-attendance-monthly-report [employeeID]="employeeID" [employeeName]="employeeName"
+          [department]="department"></ngx-attendance-monthly-report>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+
+<!-- download montly report -->
+<div class="row" [hidden]="hideMonthlyAllAttendanceReports">
+  <div class="col-md-12">
+    <nb-card class="card">
+      <nb-card-header class="info-header">
+        Download Monthly Report
+        <nb-icon class="close-btn" icon="close-circle-outline" (click)="onClickMonthlyReport()"></nb-icon>
+      </nb-card-header>
+      <nb-card-body>
+
+        <ngx-monthly-attendance-of-all-employee></ngx-monthly-attendance-of-all-employee>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+
+<!-- Backup data -->
+<div class="row" [hidden]="hideBackup">
+  <div class="col-lg-12">
+    <nb-card class="card">
+      <nb-card-header class="info-header">
+        Load Attendance Data
+        <nb-icon class="close-btn" icon="close-circle-outline" (click)="onClickBackup(true)"></nb-icon>
+      </nb-card-header>
+      <nb-card-body>
+        <ngx-attendence-backup></ngx-attendence-backup>
+        <!--        <ngx-monthly-attendance-of-all-employee></ngx-monthly-attendance-of-all-employee>-->
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+
+
+<div class="row">
+  <div class="col-md-12">
+    <nb-card class="card">
+      <nb-card-header class="info-header">
+        <div class="row">
+          <div class="col-md-3" style="padding-left: 2%">
+            <div class="row" fullWidth> Attendance Information</div>
+            <div class="row" fullWidth *ngIf="userRole=='SUPER_ADMIN' || userRole=='ADMIN'" style="margin-top: 1px;">
+              Total
+              Present: {{totalPresent}}
+            </div>
+
+          </div>
+          <div class="col-md-9 report-btns">
+            <span *ngIf="userRole!=='EMPLOYEE'" class="file-btn"><button (click)="onClickBackup(false)" nbButton
+                status="primary" appearance="outline" shape="rectangle" size="small" class="download-button ">Load Missing
+                Data <nb-icon icon="loader-outline"></nb-icon></button>
+            </span>
+
+            <span [hidden]="disableUserName" class="file-btn" *ngIf="userRole=='SUPER_ADMIN' || userRole=='ADMIN'">
+              <button (click)="downloadMonthlyAttendanceReport()" nbButton status="primary" appearance="outline"
+                shape="rectangle" size="small" class="download-button ">Monthly report<nb-icon
+                  icon="download-outline"></nb-icon></button>
+            </span>
+            <span [hidden]="disableUserName" class="file-btn" *ngIf="userRole=='EMPLOYEE'">
+              <button (click)="downloadMonthlyAttendanceEmployeeWiseReport()" nbButton status="primary"
+                appearance="outline" shape="rectangle" size="small" class="download-button ">Monthly report<nb-icon
+                  icon="download-outline"></nb-icon></button>
+            </span>
+
+            <span class="file-btn" *ngIf="userRole=='SUPER_ADMIN' || userRole=='ADMIN'">
+              <button (click)="downloadWeeklyAttendanceReport()" nbButton status="primary" appearance="outline"
+                shape="rectangle" size="small" class="download-button ">Weekly Report <nb-icon
+                  icon="download-outline"></nb-icon></button>
+            </span>
+            <span class="file-btn" *ngIf="userRole == 'EMPLOYEE'">
+              <button (click)="downloadWeeklyAttendanceReportTeamLead()" nbButton status="primary" appearance="outline"
+                shape="rectangle" size="small" class="download-button ">Weekly Report <nb-icon
+                  icon="download-outline"></nb-icon></button>
+            </span>
+
+            <!--                    <span class="file-btn"><button (click)="onClickJobCard()"-->
+            <!--                           [disabled]="disableMonthlyReportButton"-->
+            <!--                           nbButton-->
+            <!--                           status="primary" appearance="outline"-->
+            <!--                           shape="rectangle" size="small"-->
+            <!--                           class="add-button ">Job Card <nb-icon-->
+            <!--                            icon="list-outline"></nb-icon></button>-->
+            <!--                    </span>-->
+
+            <!--                    <span [hidden]="disableUserName" class="file-btn"><button-->
+            <!--                            (click)="downloadDailyReport()" nbButton-->
+            <!--                            status="primary" appearance="outline"-->
+            <!--                            shape="rectangle" size="small" class="add-button">Daily Report <nb-icon-->
+            <!--                            icon="download-outline"></nb-icon></button>-->
+            <!--                    </span>-->
+
+            <span class="file-btn" *ngIf="userRole=='SUPER_ADMIN' || userRole=='ADMIN'">
+              <button (click)="downloadDailyPrevAttendanceReport()" nbButton status="primary" appearance="outline"
+                shape="rectangle" size="small" class="download-button ">Daily Report <nb-icon
+                  icon="download-outline"></nb-icon></button>
+            </span>
+            <span class="file-btn" *ngIf="userRole == 'EMPLOYEE'">
+              <button (click)="downloadDailyAttendanceLeadReport()" nbButton status="primary" appearance="outline"
+                shape="rectangle" size="small" class="download-button ">Daily Report <nb-icon
+                  icon="download-outline"></nb-icon></button>
+            </span>
+            <span class="file-btn" *ngIf="(userRole=='SUPER_ADMIN' || userRole=='ADMIN') && (hourNow > 12)">
+              <button (click)="downloadPercentageReport()" nbButton status="primary" appearance="outline"
+                shape="rectangle" size="small" class="download-button">Daily Percentage (%) <nb-icon
+                  icon="download-outline"></nb-icon></button>
+            </span>
+
+          </div>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <ng2-smart-table class="smart-table attendance-table" [settings]="settings" [source]="source">
+        </ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

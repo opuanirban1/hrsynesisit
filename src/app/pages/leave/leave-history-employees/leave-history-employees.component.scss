@@ -1,0 +1,125 @@
+.search-button {
+  background-color: white;
+  color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+  padding: 7px 15px 7px 15px;
+  margin-right: 5px;
+  font-size: small;
+  margin-top: 0;
+}
+
+.search-button:hover {
+  color: white;
+  background-color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+}
+
+.search-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+.reset-button {
+  background-color: white;
+  color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+  padding: 7px 15px 7px 15px;
+  margin-right: 5px;
+  font-size: small;
+  margin-top: 0;
+}
+
+.reset-button:hover {
+  color: white;
+  background-color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+}
+
+.reset-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.file-btn {
+  float: right;
+}
+
+.ddlBox {
+  border-radius: 0.25rem;
+  width: 100%;
+  background-color: #f2f4f7 !important;
+  border-color: #e4e9f2;
+  color: #adb8c3;
+  font-size: 0.9375rem;
+  font-weight: 200;
+  line-height: 1.5rem;
+  padding: 0.4375rem 1rem;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.report-filter {
+  margin: 0;
+}
+
+.button-container {
+  display: flex;
+  gap: 10px;
+}
+
+@media screen and (min-width: 1200px) { // xl screens
+  .button-container {
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+}
+
+@media screen and (max-width: 1199px) { // lg screens and below
+  .button-container {
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+}
+
+@media screen and (min-width: 599px) and (max-width: 1851px) {
+  .max-w-43{
+    max-width: 43% !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .button-group {
+    margin-top: 1rem;
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .button-group {
+    margin-top: 0;
+  }
+}
+
+.col-md-2-4 {
+  flex: 0 0 20%;
+  max-width: 20%;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+@media (max-width: 768px) {
+  .col-md-2-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+

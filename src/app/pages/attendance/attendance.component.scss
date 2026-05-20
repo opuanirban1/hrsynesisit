@@ -1,0 +1,185 @@
+.form-employee {
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/*:host deep/ ng2-smart-table table tr {
+  //background: white!important;
+  border: none;
+  border-bottom: 1px solid #edf1f7;
+}
+
+:host deep/ ng2-smart-table table tr td {
+  border: none;
+  text-align: center;
+  //font-size: 12px;
+  padding: 0.8rem 0.8rem;
+}
+
+:host deep/ ng2-smart-table thead > tr {
+  text-align: center;
+
+}
+
+:host deep/ ng2-smart-table thead > tr > td {
+  background-color: #fff;
+}
+
+:host deep/ ng2-smart-table thead > tr > th {
+  font-weight: bold !important;
+  background-color: #f7f9fc;
+  //font-size: 13px;
+}*/
+
+.info-header {
+  //text-align: center;
+  color: #8f9bb3;
+  text-transform: uppercase;
+}
+
+.file-upload {
+  align-items: center;
+  left: 25%;
+}
+
+.file-btn {
+  float: right;
+  border-radius: 1.25rem !important;
+}
+
+.close-btn {
+  float: right;
+  cursor: pointer;
+}
+
+.card {
+  border-radius: 1.25rem;
+  width: 100%;
+}
+
+.add-btn {
+  border-radius: 1.25rem !important;
+}
+
+.card-title {
+  border-bottom: 3px solid #edf1f7 !important;
+  text-align: center;
+  color: #8f9bb3;
+  text-transform: uppercase;
+}
+
+.report-btns .file-btn {
+  margin-right: 5px !important;
+}
+
+.report-btns .file-btn button {
+  font-size: 9px !important;
+  padding: 0.4rem 0.7rem;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px; /* Adds space between the buttons */
+}
+
+.reset-btn {
+  margin-left: 15px;
+  margin-right: 5px;
+  padding: 10px 50px 10px 50px!important;
+  float: right;
+  width: 125px;
+}
+.search-btn {
+  margin-left: 15px;
+  margin-right: 5px;
+  padding: 10px 50px 10px 50px!important;
+  float: right;
+  width: 125px;
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+
+  .button-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .reset-btn, .search-btn {
+    padding: 10px 50px;
+    width: 105px;
+    margin-top: 10px;
+  }
+
+
+  .report-btns {
+    display: flex;
+    justify-content: flex-start;
+    gap: 5px;
+    flex-wrap: wrap;
+    max-width: 100%;
+    font-size: 7px !important;
+    padding: 0.1rem 0.2rem;
+    font-size: 8px !important;
+
+  }
+
+
+  .file-btn {
+    width: auto;
+    margin-top: 5px;
+  }
+
+
+  .file-btn button.download-button {
+    font-size: 3px !important;
+    padding: 0.3rem 0.5rem;
+    width: auto;
+    text-align: center;
+  }
+
+
+  .file-btn button nb-icon {
+    font-size: 7px !important;
+    margin-left: 5px;
+  }
+
+  .report-btns .file-btn {
+    margin-right: 0px !important;
+  }
+  .report-btns .file-btn button {
+    font-size: 7px !important;
+    padding: 0.3rem 0.3em 0.2rem 0.4rem;
+    font-weight: bold;
+  }
+
+}
+@media screen and (min-width: 577px) and (max-width: 1040px) {
+  .button-container {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .reset-btn, .search-btn {
+    margin-bottom: 10px !important;
+    width: 100%;
+  }
+  .report-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    flex-wrap: wrap;
+    max-width: 100%;
+    font-size: 8px !important;
+
+  }
+  .report-btns .file-btn {
+    margin-right: 0px !important;
+  }
+  //   .report-btns .file-btn button {
+  //   font-size: 9px !important;
+  //   padding: 0.5rem 0.4rem 0.5rem 0.4rem;
+  // }
+
+}

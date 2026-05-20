@@ -1,0 +1,92 @@
+<nb-card class="card">
+  <nb-card-header>
+    <div class="row" style="align-items: center; width: 100%;">
+      <div class="col-md-6" style="font-size: 14px;">Salary Configuration</div>
+      <div class="col-md-6" style=" display: flex; justify-content: end;">
+
+          <button (click)="showList()"
+                  appearance="outline"
+                  class="add-button" nbButton
+                  shape="rectangle" size="medium" status="primary"> <nb-icon
+            [icon]='iconClass'></nb-icon>
+            {{buttonTitle}}</button>
+
+
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div [hidden]="hideConfig">
+      <!-- Config Head-->
+      <form [formGroup]="salaryConfigForm">
+        <nb-card class="card">
+          <nb-card-header>Configuration Head</nb-card-header>
+          <nb-card-body>
+            <div class="row">
+              <div class="col-sm-4">
+                <div class="form-group">
+                  <label for="config_name">Salary Configuration Name<span style="color: red;">*</span></label>
+                  <input type="text" nbInput formControlName="config_name" fullWidth id="config_name"
+                         placeholder="Salary Configuration Name">
+
+                </div>
+              </div>
+
+
+              <div class="col-sm-4" style="margin-left: 10%;">
+                <div class="form-group">
+                  <label for="sbu">Strategic Business Unit<span style="color: red;">*</span></label>
+                  <nb-select
+                    formControlName="sbu" fullWidth placeholder="Strategic Business Unit" id="sbu">
+                    <nb-option value="{{item.id}}"
+                               *ngFor="let item of sbuList">{{item.unitName}}</nb-option>
+                  </nb-select>
+
+                </div>
+              </div>
+            </div>
+
+
+          </nb-card-body>
+        </nb-card>
+      </form>
+      <!-- Basic-->
+      <nb-card class="card">
+        <nb-card-header>On Basic</nb-card-header>
+
+        <nb-card-body>
+          <ngx-salary-config-category [sbu]="salaryConfigForm.value.sbu" (saveList)="receiveValueFromChild($event)"
+                                      dependencyType="1"></ngx-salary-config-category>
+        </nb-card-body>
+      </nb-card>
+
+      <!-- Fixed-->
+      <nb-card class="card">
+        <nb-card-header>Fixed</nb-card-header>
+
+        <nb-card-body>
+          <ngx-salary-config-fixed [sbu]="salaryConfigForm.value.sbu" (saveList)="receiveValueFromChild($event)"
+                                   dependencyType="2"></ngx-salary-config-fixed>
+        </nb-card-body>
+      </nb-card>
+
+      <div style="width: 100%; justify-content: end" class="row">
+      <span class="file-btn"
+            style="margin-right: 10px; ">
+          <button (click)="onSubmit()"
+                  appearance="outline"
+                  class="add-button" nbButton
+                  shape="rectangle" size="medium" status="success"> <nb-icon
+            icon="plus-outline"></nb-icon>Add Configuration </button>
+
+        </span></div>
+    </div>
+    <div [hidden]="hideList">
+      <ngx-salary-config-list [configList]="response"></ngx-salary-config-list>
+    </div>
+  </nb-card-body>
+
+</nb-card>
+
+
+

@@ -1,0 +1,66 @@
+.form-employee {
+    overflow-y:auto;
+    overflow-x: auto;
+}
+
+/*:host deep/ ng2-smart-table table tr {
+  //background: white!important;
+  border: none;
+  border-bottom: 1px solid #edf1f7;
+}
+
+:host deep/ ng2-smart-table table tr td {
+  border: none;
+  text-align: center;
+}
+
+
+:host deep/ ng2-smart-table thead > tr {
+  text-align: center;
+  
+}
+
+:host deep/ ng2-smart-table thead > tr > td {
+  background-color: #fff;
+}
+
+:host deep/ ng2-smart-table thead > tr > th {
+  font-weight: bold!important;
+  background-color: #f7f9fc;  
+}*/
+
+.info-header {
+  //text-align: center;
+  color: #8f9bb3;
+  text-transform: uppercase;
+}
+
+.file-upload {
+  align-items: center;
+  left: 25%;
+}
+
+.file-btn {
+  float: right;
+  border-radius: 1.25rem!important;
+}
+
+.close-btn {
+  float: right;
+  cursor: pointer;
+}
+
+.card {
+  border-radius: 1.25rem;
+}
+
+.add-btn{
+  border-radius: 1.25rem!important;
+}
+
+.card-title {
+  border-bottom: 3px solid #edf1f7!important;
+  text-align: center;
+  color: #8f9bb3;
+  text-transform: uppercase;
+}

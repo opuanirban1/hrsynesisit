@@ -1,0 +1,107 @@
+<nb-card>
+  <nb-card-header class="card-header">
+    <div class="row">
+      <h6 class="col-6">Update Policy</h6>
+      <div class="col-6">
+        <button style="background: #15c0c5; color: white; float: right"
+                nbButton
+                (click)="redirectToList()">
+          <nb-icon icon="arrow-back-outline"></nb-icon>
+          Go Back
+        </button>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="policyForm">
+      <div class="row" fullWidth>
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label class="label">Category <span class="text-danger">*</span></label>
+            <nb-select fullWidth formControlName="category" placeholder="Select Category">
+              <nb-option (click)="find()" *ngFor="let option of categories" [value]="option">{{option}}</nb-option>
+            </nb-select>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label class="label">Policy Type <span class="text-danger">*</span></label>
+            <nb-select fullWidth formControlName="policyType" placeholder="Select Policy Type">
+              <nb-option value="POLICY">POLICY</nb-option>
+              <nb-option value="EMPLOYEE_WELFARE">EMPLOYEE WELFARE</nb-option>
+            </nb-select>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group">
+            <button style="background: #15c0c5; color: white; margin-top: 1.5rem;"
+                    nbButton
+                    (click)="reset()">
+              <nb-icon icon="flip-2-outline"></nb-icon>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div [hidden]="policyForm.invalid" class="col-12"
+           style="width: 100%; display: flex; justify-content: end">
+        <button style="background:#d85050; color: white; margin-top: 1.5rem;" type="submit" nbButton
+                (click)="cancel()">
+          <nb-icon icon="close-circle-outline"></nb-icon>
+          cancel
+        </button>
+
+        <button style="background:#00d68f; color: white; margin-top: 1.5rem;" type="submit" nbButton
+                (click)="save()">
+          <nb-icon icon="plus-circle-outline"></nb-icon>
+          save
+        </button>
+      </div>
+    </form>
+  </nb-card-body>
+</nb-card>
+
+<nb-card [hidden]="policyList.length===0">
+  <nb-card-header>
+    <div class="row" fullWidth>
+      <div class="col-8">
+        Policy List
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="container-fluid table-class">
+      <div class="text-center">
+        <div class="row" style="max-height: 25rem; overflow-y: auto;">
+          <table class="table table-bordered table-hover">
+            <thead>
+            <tr>
+              <th style="width: 10%;" scope="col">ID</th>
+              <th scope="col">Policy</th>
+              <th style="width: 10%;" scope="col">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of policyList; let i = index">
+              <th scope="row">{{item.id }}</th>
+              <td>{{item.category}}</td>
+              <td>
+                <button style="border-radius: 50%;" size="small" class="tb-button" nbButton status="danger"
+                        (click)="delete(i)">
+                  <nb-icon icon="trash-2-outline"></nb-icon>
+                </button>
+
+              </td>
+            </tr>
+            </tbody>
+          </table>
+          <br/>
+        </div>
+      </div>
+    </div>
+
+  </nb-card-body>
+</nb-card>
+
+

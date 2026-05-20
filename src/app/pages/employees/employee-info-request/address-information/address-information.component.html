@@ -1,0 +1,150 @@
+<form [formGroup]="addressInformationFrom">
+  <nb-card>
+    <nb-card-body>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Address Type</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="type" placeholder="Select Your Address Type" required
+                     [ngClass]="[isThisChange('type')?'red-solid-border':''] ">
+            <nb-option value="Permanent">Permanent</nb-option>
+            <nb-option value="Present">Present</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="addressInformationFrom.controls['type']?.invalid && addressInformationFrom.controls['type']?.touched">
+            <p class="alert-message" [hidden]="!addressInformationFrom.controls['type'].errors['required']">
+              Address Type is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>District</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="district"
+                 placeholder="Enter District" required [ngClass]="[isThisChange('district')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="addressInformationFrom.controls['district']?.invalid && addressInformationFrom.controls['district']?.touched">
+            <p class="alert-message"
+               [hidden]="!addressInformationFrom.controls['district'].errors['required']">District is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Thana</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" placeholder="Thana"
+                 formControlName="thana" required [ngClass]="[isThisChange('thana')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="addressInformationFrom.controls['thana']?.invalid && addressInformationFrom.controls['thana']?.touched">
+            <p class="alert-message"
+               [hidden]="!addressInformationFrom.controls['thana'].errors['required']">
+              Name of thana is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Post Code</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" placeholder="Post Code"
+                 formControlName="postCode" required [ngClass]="[isThisChange('postCode')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="addressInformationFrom.controls['postCode']?.invalid && addressInformationFrom.controls['postCode']?.touched">
+            <p class="alert-message"
+               [hidden]="!addressInformationFrom.controls['postCode'].errors['required']">
+              Post Code is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>City/Village</label>
+          <span class="text-danger">*</span>
+          <textarea class="form-control" formControlName="address"
+                    placeholder="Enter City/Village" required
+                    [ngClass]="[isThisChange('address')?'red-solid-border':'']"></textarea>
+          <div class="alert-message"
+               *ngIf="addressInformationFrom.controls['address']?.invalid && addressInformationFrom.controls['address']?.touched">
+            <p class="alert-message"
+               [hidden]="!addressInformationFrom.controls['address'].errors['required']">
+              City/Village is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Road/Block/House</label>
+          <textarea class="form-control" formControlName="roadBlockHouse"
+                    placeholder="Enter Road/Block/House"
+                    [ngClass]="[isThisChange('roadBlockHouse')?'red-solid-border':'']"></textarea>
+        </div>
+
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6" ><p *ngIf="addressList.length!==2" class="p-style">Permanent and Present addresses are required.</p></div>
+        <div class="col-md-6" style="margin-top: 10px; justify-content: end;">
+          <button class="btn btn-add" [disabled]="!addressInformationFrom.valid"
+                  type="submit"
+                  (click)="add()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            ADD
+          </button>
+        </div>
+      </div>
+
+    </nb-card-body>
+  </nb-card>
+</form>
+<div class="row input-container">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header class="info-header">
+        Address Information
+      </nb-card-header>
+      <ng2-smart-table
+        class="smart-table"
+        [settings]="settings"
+        [source]="source"
+
+        (deleteConfirm)="onDeleteConfirm($event)">
+        >
+        <!--        (userRowSelect)="onRowSelect($event)"-->
+      </ng2-smart-table>
+      <div class="row input-container" *ngIf="addressList.length!==0">
+        <div class="col-md-12" *ngIf="userRole === 'EMPLOYEE'|| isAdmin">
+          <button class="btn-save" type="submit" [disabled]="changeLength<2"
+                  (click)="onSubmit()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Save & Continue
+          </button>
+        </div>
+        <div class="col-md-12"
+             *ngIf="status !== STATUS.APPROVED && (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')&& !isAdmin">
+          <button class="btn btn-verify" *ngIf="status === STATUS.PENDING && approvalPermission.includes('VERIFY')"
+                  type="submit"
+                  (click)="approveAddressInformation()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Verify
+          </button>
+          <p *ngIf="(status===STATUS.VERIFY || status===STATUS.APPROVED)&& (approvalPermission.includes('VERIFY') || approvalPermission.includes('APPROVE'))"
+             class="p-style"> Address information is already {{getStatusPastTense()}}</p>
+          <button class="btn btn-verify" *ngIf="status === STATUS.VERIFY && approvalPermission.includes('APPROVE')"
+                  type="submit"
+                  (click)="approveAddressInformation()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Approve
+          </button>
+        </div>
+      </div>
+    </nb-card>
+  </div>
+</div>

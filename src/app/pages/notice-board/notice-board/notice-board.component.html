@@ -1,0 +1,71 @@
+<div [hidden]="hideCreate" style="margin-bottom: 0.6rem;" class="card">
+  <nb-card>
+    <nb-card-header class="card-header">
+      <div class="row">
+        <div class="col-md-6">
+          Add Notice
+        </div>
+        <div class="col-md-6">
+          <nb-icon class="close-btn" icon="close-circle-outline" (click)="closeCreate()"></nb-icon>
+        </div>
+      </div>
+    </nb-card-header>
+    <nb-card-body class="card-body">
+      <form [formGroup]="noticeForm">
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="label">Headline <span class="required-field">*</span></label>
+              <textarea (input)="disableEnableSubmit()" class="form-control custom-textarea" rows="6" name="headline"
+                        formControlName="headline"
+                        placeholder="Enter the headline here"></textarea>
+              <div class="alert-message"
+                   *ngIf="noticeForm.controls['headline']?.invalid && noticeForm.controls['headline']?.touched">
+                <p [hidden]="!noticeForm.controls['headline'].errors['required']">Headline is
+                  required
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="label">Attachment: </label>
+              <input #fileInput class="file-button" nbInput type="file"
+                     (change)="handleAttachment($event.target.files)">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12" style="width: 100%; display: flex; justify-content: end">
+          <button (click)="onSubmit()" style="background: #2d8ac7; color: white" type="submit" nbButton
+                  [class.pale-button]="disableSubmit" [disabled]="disableSubmit">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Submit
+          </button>
+        </div>
+      </form>
+    </nb-card-body>
+  </nb-card>
+</div>
+
+<div class="card">
+  <nb-card>
+    <nb-card-header>
+      <div class="row">
+        <h6 class="col-md-6">Announcements</h6>
+        <div *ngIf="user!=='EMPLOYEE'" class="col-md-6">
+          <button class="header-btn"
+                  nbButton
+                  (click)="addNotice()">
+            <nb-icon icon="plus-circle-outline"></nb-icon>
+            Add Notice
+          </button>
+        </div>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <ng2-smart-table class="smart-table" [settings]="settings" [source]="noticeList">
+      </ng2-smart-table>
+    </nb-card-body>
+  </nb-card>
+
+</div>

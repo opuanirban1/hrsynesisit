@@ -1,0 +1,354 @@
+<div class="supervisor-dashboard">
+  <nb-card>
+    <nb-card-header>
+      <div class="header-row">
+        <h3>
+          {{ isHod && isSupervisorAlso ? 'My Evaluation Dashboard' : (isHod ? 'HOD Dashboard' : 'Supervisor Dashboard') }}
+        </h3>
+        <ng-container *ngIf="hodDashboardData || supervisorDashboardData || dashboardData as cd">
+          <div class="cycle-name-badge">
+            <nb-icon icon="calendar-outline"></nb-icon>
+            <span>{{ cd.cycleName }} &bull; {{ cd.year }}</span>
+            <span class="phase-chip">{{ cd.phase }}</span>
+          </div>
+        </ng-container>
+      </div>
+    </nb-card-header>
+
+    <nb-card-body>
+
+      <!-- Loading -->
+      <div *ngIf="loading" class="loading-container">
+        <nb-spinner size="large"></nb-spinner>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="!loading && errorMessage" class="error-state">
+        <nb-icon icon="alert-triangle-outline"></nb-icon>
+        <p>{{ errorMessage }}</p>
+        <button nbButton status="primary" size="small" (click)="loadDashboard()">Retry</button>
+      </div>
+
+      <!-- ══════════ DUAL ROLE: tabs ══════════ -->
+      <ng-container *ngIf="!loading && !errorMessage && isHod && isSupervisorAlso">
+        <nb-tabset class="role-tabset">
+
+          <!-- ── Supervisor Tab ── -->
+          <nb-tab tabTitle="Supervisor Dashboard" tabIcon="person-outline">
+            <div class="tab-content-wrap">
+
+              <div class="summary-cards" *ngIf="supervisorEmployees.length > 0">
+                <div class="summary-card total">
+                  <div class="summary-number">{{ getSummary(supervisorEmployees).total }}</div>
+                  <div class="summary-label">Total</div>
+                </div>
+                <div class="summary-card submitted">
+                  <div class="summary-number">{{ getSummary(supervisorEmployees).completed }}</div>
+                  <div class="summary-label">Submitted</div>
+                </div>
+                <div class="summary-card draft">
+                  <div class="summary-number">{{ getSummary(supervisorEmployees).draft }}</div>
+                  <div class="summary-label">In Progress</div>
+                </div>
+                <div class="summary-card not-started">
+                  <div class="summary-number">{{ getSummary(supervisorEmployees).notStarted }}</div>
+                  <div class="summary-label">Not Started</div>
+                </div>
+              </div>
+
+              <div class="progress-section" *ngIf="supervisorEmployees.length > 0">
+                <div class="progress-header">
+                  <span>Scoring Progress</span>
+                  <span class="pct-label">{{ getCompletionPct(supervisorEmployees) }}%</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" [style.width.%]="getCompletionPct(supervisorEmployees)"></div>
+                </div>
+              </div>
+
+              <div class="table-section" *ngIf="supervisorEmployees.length > 0">
+                <div class="employee-list-header">
+                  <h4>Direct Reports</h4>
+                  <div class="employee-list-search-wrap">
+                    <input nbInput type="text"
+                           [(ngModel)]="supervisorSearchQuery"
+                           placeholder="Search by name, designation, department..."
+                           class="employee-list-search"
+                           fullWidth>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="employee-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Employee Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Submission Date</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let emp of getFilteredSupervisorList(); let i = index"
+                          [class.not-eligible]="emp.isEligibleForCycle === false">
+                        <td>{{ i + 1 }}</td>
+                        <td class="emp-name">{{ emp.employeeName || '-' }}</td>
+                        <td>{{ emp.designation || '-' }}</td>
+                        <td>{{ emp.department || '-' }}</td>
+                        <td>
+                          <div class="badge-group">
+                            <span class="status-badge" [ngClass]="getStatusClass(emp.evaluationStatus)">
+                              {{ getStatusLabel(emp.evaluationStatus) }}
+                            </span>
+                            <span *ngIf="emp.hodReverted" class="status-badge status-reverted"
+                                  nbTooltip="HOD has requested re-scoring">Reverted by HOD</span>
+                            <span *ngIf="emp.hrReverted" class="status-badge status-hr-reverted"
+                                  nbTooltip="HR has requested HOD re-review">Reverted by HR</span>
+                            <span *ngIf="emp.isEligibleForCycle === false"
+                                  class="eligibility-badge not-eligible-badge"
+                                  [nbTooltip]="emp.eligibilityMessage">Not eligible</span>
+                          </div>
+                        </td>
+                        <td>{{ formatDate(emp.evaluationDate) }}</td>
+                        <td>
+                          <button nbButton status="primary" size="small"
+                                  (click)="viewEvaluation(emp, false)"
+                                  [disabled]="emp.isEligibleForCycle === false"
+                                  [nbTooltip]="emp.isEligibleForCycle === false ? (emp.eligibilityMessage || 'Not eligible') : 'Open evaluation form to score'">
+                            <nb-icon icon="edit-2-outline"></nb-icon>
+                            Score
+                          </button>
+                        </td>
+                      </tr>
+                      <tr *ngIf="getFilteredSupervisorList().length === 0">
+                        <td colspan="7" class="no-results">No results match your search.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div *ngIf="supervisorEmployees.length === 0" class="empty-state">
+                <nb-icon icon="people-outline"></nb-icon>
+                <p>No direct reports assigned to you.</p>
+              </div>
+
+            </div>
+          </nb-tab>
+
+          <!-- ── HOD Tab ── -->
+          <nb-tab tabTitle="HOD Dashboard" tabIcon="briefcase-outline">
+            <div class="tab-content-wrap">
+
+              <div class="summary-cards" *ngIf="hodEmployees.length > 0">
+                <div class="summary-card total">
+                  <div class="summary-number">{{ getSummary(hodEmployees).total }}</div>
+                  <div class="summary-label">Total</div>
+                </div>
+                <div class="summary-card submitted">
+                  <div class="summary-number">{{ getSummary(hodEmployees).completed }}</div>
+                  <div class="summary-label">Submitted</div>
+                </div>
+                <div class="summary-card draft">
+                  <div class="summary-number">{{ getSummary(hodEmployees).draft }}</div>
+                  <div class="summary-label">In Progress</div>
+                </div>
+                <div class="summary-card not-started">
+                  <div class="summary-number">{{ getSummary(hodEmployees).notStarted }}</div>
+                  <div class="summary-label">Not Started</div>
+                </div>
+              </div>
+
+              <div class="progress-section" *ngIf="hodEmployees.length > 0">
+                <div class="progress-header">
+                  <span>Approval Progress</span>
+                  <span class="pct-label">{{ getCompletionPct(hodEmployees) }}%</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill" [style.width.%]="getCompletionPct(hodEmployees)"></div>
+                </div>
+              </div>
+
+              <div class="table-section" *ngIf="hodEmployees.length > 0">
+                <div class="employee-list-header">
+                  <h4>Department Employees</h4>
+                  <div class="employee-list-search-wrap">
+                    <input nbInput type="text"
+                           [(ngModel)]="hodSearchQuery"
+                           placeholder="Search by name, designation, department..."
+                           class="employee-list-search"
+                           fullWidth>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="employee-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Employee Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Submission Date</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let emp of getFilteredHodList(); let i = index"
+                          [class.not-eligible]="emp.isEligibleForCycle === false">
+                        <td>{{ i + 1 }}</td>
+                        <td class="emp-name">{{ emp.employeeName || '-' }}</td>
+                        <td>{{ emp.designation || '-' }}</td>
+                        <td>{{ emp.department || '-' }}</td>
+                        <td>
+                          <div class="badge-group">
+                            <span class="status-badge" [ngClass]="getStatusClass(emp.evaluationStatus)">
+                              {{ getStatusLabel(emp.evaluationStatus) }}
+                            </span>
+                            <span *ngIf="emp.hodReverted" class="status-badge status-reverted"
+                                  nbTooltip="HOD has requested re-scoring">Reverted by HOD</span>
+                            <span *ngIf="emp.hrReverted" class="status-badge status-hr-reverted"
+                                  nbTooltip="HR has requested HOD re-review">Reverted by HR</span>
+                            <span *ngIf="emp.isEligibleForCycle === false"
+                                  class="eligibility-badge not-eligible-badge"
+                                  [nbTooltip]="emp.eligibilityMessage">Not eligible</span>
+                          </div>
+                        </td>
+                        <td>{{ formatDate(emp.evaluationDate) }}</td>
+                        <td>
+                          <button nbButton status="info" size="small"
+                                  (click)="viewEvaluation(emp, true)"
+                                  [disabled]="emp.isEligibleForCycle === false"
+                                  [nbTooltip]="emp.isEligibleForCycle === false ? (emp.eligibilityMessage || 'Not eligible') : 'Review & approve evaluation'">
+                            <nb-icon icon="eye-outline"></nb-icon>
+                            Review
+                          </button>
+                        </td>
+                      </tr>
+                      <tr *ngIf="getFilteredHodList().length === 0">
+                        <td colspan="7" class="no-results">No results match your search.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div *ngIf="hodEmployees.length === 0" class="empty-state">
+                <nb-icon icon="people-outline"></nb-icon>
+                <p>No employees found in your department.</p>
+              </div>
+
+            </div>
+          </nb-tab>
+
+        </nb-tabset>
+      </ng-container>
+
+      <!-- ══════════ SINGLE ROLE ══════════ -->
+      <ng-container *ngIf="!loading && !errorMessage && !(isHod && isSupervisorAlso)">
+
+        <div *ngIf="employees.length > 0" class="summary-cards">
+          <div class="summary-card total">
+            <div class="summary-number">{{ totalEmployees }}</div>
+            <div class="summary-label">Total</div>
+          </div>
+          <div class="summary-card submitted">
+            <div class="summary-number">{{ completedCount }}</div>
+            <div class="summary-label">Submitted</div>
+          </div>
+          <div class="summary-card draft">
+            <div class="summary-number">{{ draftCount }}</div>
+            <div class="summary-label">In Progress</div>
+          </div>
+          <div class="summary-card not-started">
+            <div class="summary-number">{{ notStartedCount }}</div>
+            <div class="summary-label">Not Started</div>
+          </div>
+        </div>
+
+        <div *ngIf="employees.length > 0" class="progress-section">
+          <div class="progress-header">
+            <span>Overall Completion</span>
+            <span class="pct-label">{{ getCompletionPercentage() }}%</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" [style.width.%]="getCompletionPercentage()"></div>
+          </div>
+        </div>
+
+        <div *ngIf="employees.length === 0 && dashboardData" class="empty-state">
+          <nb-icon icon="people-outline"></nb-icon>
+          <p>No employees found under your supervision.</p>
+        </div>
+
+        <div *ngIf="employees.length > 0" class="table-section">
+          <div class="employee-list-header">
+            <h4>Employee List</h4>
+            <div class="employee-list-search-wrap">
+              <input nbInput type="text"
+                     [(ngModel)]="employeeListSearchQuery"
+                     placeholder="Search by name, designation, department, status..."
+                     class="employee-list-search"
+                     fullWidth>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="employee-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Employee Name</th>
+                  <th>Designation</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Submission Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let emp of getFilteredEmployeeList(); let i = index"
+                    [class.not-eligible]="emp.isEligibleForCycle === false">
+                  <td>{{ i + 1 }}</td>
+                  <td class="emp-name">{{ emp.employeeName || '-' }}</td>
+                  <td>{{ emp.designation || '-' }}</td>
+                  <td>{{ emp.department || '-' }}</td>
+                  <td>
+                    <div class="badge-group">
+                      <span class="status-badge" [ngClass]="getStatusClass(emp.evaluationStatus)">
+                        {{ getStatusLabel(emp.evaluationStatus) }}
+                      </span>
+                      <span *ngIf="emp.hodReverted" class="status-badge status-reverted"
+                            nbTooltip="HOD has requested re-scoring">Reverted by HOD</span>
+                      <span *ngIf="emp.hrReverted" class="status-badge status-hr-reverted"
+                            nbTooltip="HR has requested HOD re-review">Reverted by HR</span>
+                      <span *ngIf="emp.isEligibleForCycle === false"
+                            class="eligibility-badge not-eligible-badge"
+                            [nbTooltip]="emp.eligibilityMessage">Not eligible</span>
+                    </div>
+                  </td>
+                  <td>{{ formatDate(emp.evaluationDate) }}</td>
+                  <td>
+                    <button nbButton status="info" size="small"
+                            (click)="viewEvaluation(emp, isHod)"
+                            [disabled]="emp.isEligibleForCycle === false"
+                            [nbTooltip]="emp.isEligibleForCycle === false ? (emp.eligibilityMessage || 'Not eligible for this cycle') : 'View evaluation'">
+                      <nb-icon icon="eye-outline"></nb-icon>
+                      View
+                    </button>
+                  </td>
+                </tr>
+                <tr *ngIf="getFilteredEmployeeList().length === 0">
+                  <td colspan="7" class="no-results">No results match your search.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </ng-container>
+
+    </nb-card-body>
+  </nb-card>
+</div>

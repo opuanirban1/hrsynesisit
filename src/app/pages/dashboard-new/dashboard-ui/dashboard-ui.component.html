@@ -1,0 +1,812 @@
+<ngx-dashboard-new xmlns="http://www.w3.org/1999/html"></ngx-dashboard-new>
+<div class="container" style="margin-top: 24px!important">
+
+  <div class="row top-bradcum"
+       *ngIf="(isAbsent||isLate) &&!attendanceInfo?.isClientMeeting && !attendanceInfo?.homeOffice && !attendanceInfo?.isOutstation">
+    <div class="col-sm-10">
+      <div class="col-sm-10">
+        <div class="status-container">
+          <div class="status-info col-md-7">
+            <div class="status-icon">
+
+              <img class="loc-pin-bg" src="assets/images/absent1.png" alt="Location Pin"/>
+            </div>
+            <div class="status-details">
+              <div class="status-time" *ngIf="!attendanceInfo?.isWeekend&&!attendanceInfo?.isHoliday">
+                In time: <span class="bold-text">{{ attendanceInfo?.inTime }}</span>
+              </div>
+              <div class="status-desc" *ngIf="!attendanceInfo?.isWeekend&&!attendanceInfo?.isHoliday && isLate">
+                {{ attendanceInfo?.status }}. Working from office.
+              </div>
+              <div class="status-desc" *ngIf="!attendanceInfo?.isWeekend&&!attendanceInfo?.isHoliday && !isLate">
+                {{ attendanceInfo?.status }}. Today you are absent. Please update your status.
+              </div>
+              <div class="status-desc" *ngIf="attendanceInfo?.isWeekend&&!attendanceInfo?.isHoliday">
+                Today is weekend.
+              </div>
+              <div class="status-desc" *ngIf="!attendanceInfo?.isWeekend&&attendanceInfo?.isHoliday">
+                Today is holiday.
+              </div>
+            </div>
+          </div>
+          <div class="status-timer m-l-7">
+            {{ workingTime }} <span class="bold-text since-login-txt">since login</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-2">
+      <div class="dropdown">
+        <button class="dropdown-two dropdown-toggle" type="button" (click)="toggleDropdown()">Update Status |</button>
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu show dropdown-two-div" *ngIf="isDropdownOpen">
+          <a class="dropdown-item" (click)="openModal('Option')">Request for Leave</a>
+          <a class="dropdown-item" (click)="openModalWorkFromHome('Option')">Request for Work from Home</a>
+          <a class="dropdown-item" (click)="openModalClientMeeting('Option')">Client Meeeting</a>
+          <a class="dropdown-item" (click)="openModalForgotPunch('Option')">Forgot to Punch</a>
+          <!-- <a class="dropdown-item" (click)="navigateToOutstationRequest()">Outstation Request</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row top-loc-pin"
+       *ngIf="!isLate&&!attendanceInfo?.isClientMeeting && !attendanceInfo?.homeOffice && !isAbsent && !attendanceInfo?.isOutstation">
+    <div class="col-sm-10">
+      <div class="status-container">
+        <div class="status-info col-md-6">
+          <div class="status-icon">
+            <img class="loc-pin-bg" src="assets/images/location-pin.png" alt="Location Pin"/>
+          </div>
+          <div class="status-details">
+            <div class="status-time">
+              In time: <span class="bold-text">{{ attendanceInfo?.inTime }}</span>
+            </div>
+            <div class="status-desc">
+              {{ attendanceInfo?.status }}. Working from office.
+            </div>
+          </div>
+        </div>
+        <div class="status-timer ">
+          {{ workingTime }} <span class="bold-text">since login</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-2" style="margin-top: -5px;">
+      <div class="dropdown">
+        <button class="dropdown-two dropdown-toggle" type="button" (click)="toggleDropdown()">Update Status |</button>
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu show dropdown-two-div" *ngIf="isDropdownOpen">
+          <a class="dropdown-item" (click)="openModal('Option')">Request for Leave</a>
+          <a class="dropdown-item" (click)="openModalWorkFromHome('Option')">Request for Work from Home</a>
+          <a class="dropdown-item" (click)="openModalClientMeeting('Option')">Client Meeeting</a>
+          <a class="dropdown-item" (click)="openModalForgotPunch('Option')">Forgot to Punch</a>
+          <!-- <a class="dropdown-item" (click)="navigateToOutstationRequest()">Outstation Request</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row top-loc-pin"
+       *ngIf="!isLate &&attendanceInfo?.isOutstation">
+    <div class="col-sm-10">
+      <div class="status-container">
+        <div class="status-info col-md-6">
+          <div class="status-icon">
+            <img class="loc-pin-bg" src="assets/images/location-pin.png" alt="Location Pin"/>
+          </div>
+          <div class="status-details">
+            <div class="status-time">
+              In time: <span class="bold-text">{{ attendanceInfo?.inTime }}</span>
+            </div>
+            <div class="status-desc">
+              {{ attendanceInfo?.status }}. Working from Outstation <span *ngIf="attendanceInfo?.remarks">({{attendanceInfo?.remarks}})</span>
+            </div>
+          </div>
+        </div>
+        <div class="status-timer ">
+          {{ workingTime }} <span class="bold-text">since login</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-2" style="margin-top: -5px;">
+      <div class="dropdown">
+        <button class="dropdown-two dropdown-toggle" type="button" (click)="toggleDropdown()">Update Status |</button>
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu show dropdown-two-div" *ngIf="isDropdownOpen">
+          <a class="dropdown-item" (click)="openModal('Option')">Request for Leave</a>
+          <a class="dropdown-item" (click)="openModalWorkFromHome('Option')">Request for Work from Home</a>
+          <a class="dropdown-item" (click)="openModalClientMeeting('Option')">Client Meeeting</a>
+          <a class="dropdown-item" (click)="openModalForgotPunch('Option')">Forgot to Punch</a>
+          <!-- <a class="dropdown-item" (click)="navigateToOutstationRequest()">Outstation Request</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row top-bradcum"
+       *ngIf=" isLate && attendanceInfo?.isOutstation">
+    <div class="col-sm-10">
+      <div class="col-sm-10">
+        <div class="status-container">
+          <div class="status-info col-md-7">
+            <div class="status-icon">
+
+              <img class="loc-pin-bg" src="assets/images/absent1.png" alt="Location Pin"/>
+            </div>
+            <div class="status-details">
+              <div class="status-time">
+                In time: <span class="bold-text">{{ attendanceInfo?.inTime }}</span>
+              </div>
+              <div class="status-desc">
+                {{ attendanceInfo?.status }}. Working from outstation ({{attendanceInfo?.remarks}}).
+              </div>
+            </div>
+          </div>
+          <div class="status-timer m-l-7">
+            {{ workingTime }} <span class="bold-text since-login-txt">since login</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-2">
+      <div class="dropdown">
+        <button class="dropdown-two dropdown-toggle" type="button" (click)="toggleDropdown()">Update Status |</button>
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu show dropdown-two-div" *ngIf="isDropdownOpen">
+          <a class="dropdown-item" (click)="openModal('Option')">Request for Leave</a>
+          <a class="dropdown-item" (click)="openModalWorkFromHome('Option')">Request for Work from Home</a>
+          <a class="dropdown-item" (click)="openModalClientMeeting('Option')">Client Meeeting</a>
+          <a class="dropdown-item" (click)="openModalForgotPunch('Option')">Forgot to Punch</a>
+          <!-- <a class="dropdown-item" (click)="navigateToOutstationRequest()">Outstation Request</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row top-home" *ngIf="attendanceInfo?.homeOffice">
+    <div class="col-sm-10">
+      <div class="status-container">
+        <div class="status-info col-md-6">
+          <div class="status-icon">
+            <img class="loc-pin-bg" src="assets/images/home.png" alt="home"/>
+          </div>
+          <div class="status-details">
+            <div class="status-time">
+              In time: <span class="bold-text">{{ attendanceInfo?.inTime }}</span>
+            </div>
+            <div class="status-desc">
+              On Time. Working From Home
+            </div>
+          </div>
+        </div>
+        <div class="status-timer ">
+          {{ workingTime }} <span class="bold-text">since login</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-2" style="margin-top: -5px;">
+      <div class="dropdown">
+        <button class="dropdown-two dropdown-toggle" type="button" (click)="toggleDropdown()">Update Status |</button>
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu show dropdown-two-div" *ngIf="isDropdownOpen">
+          <a class="dropdown-item" (click)="openModal('Option')">Request for Leave</a>
+          <a class="dropdown-item" (click)="openModalWorkFromHome('Option')">Request for Work from Home</a>
+          <a class="dropdown-item" (click)="openModalClientMeeting('Option')">Client Meeeting</a>
+          <a class="dropdown-item" (click)="openModalForgotPunch('Option')">Forgot to Punch</a>
+          <!-- <a class="dropdown-item" (click)="navigateToOutstationRequest()">Outstation Request</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row top-negotiation" *ngIf="attendanceInfo?.isClientMeeting">
+    <div class="col-sm-10">
+      <div class="status-container">
+        <div class="status-info col-md-6">
+          <div class="status-icon">
+            <img class="loc-pin-bg" src="assets/images/negotiation.png" alt="negotiation"/>
+          </div>
+          <div class="status-details">
+            <div class="status-time">
+              In time: <span class="bold-text">{{ attendanceInfo?.inTime }}</span>
+            </div>
+            <div class="status-desc">
+              Client Meeting. {{ attendanceInfo?.clientName }}
+            </div>
+          </div>
+        </div>
+        <div class="status-timer">
+          {{ workingTime }} <span class="bold-text">since login</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-2" style="margin-top: -5px;">
+      <div class="dropdown">
+        <button class="dropdown-two dropdown-toggle" type="button" (click)="toggleDropdown()">Update Status |</button>
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu show dropdown-two-div" *ngIf="isDropdownOpen">
+          <a class="dropdown-item" (click)="openModal('Option')">Request for Leave</a>
+          <a class="dropdown-item" (click)="openModalWorkFromHome('Option')">Request for Work from Home</a>
+          <a class="dropdown-item" (click)="openModalClientMeeting('Option')">Client Meeeting</a>
+          <a class="dropdown-item" (click)="openModalForgotPunch('Option')">Forgot to Punch</a>
+          <!-- <a class="dropdown-item" (click)="navigateToOutstationRequest()">Outstation Request</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-2 employee-card">
+      <nb-card class="tabMainDiv leftDivInfo tabMainDivheight">
+        <img [src]="employeeProfilePicture" class="pp-image">
+        <div class="info-content">
+          <b>{{ userInfo.fullName }}</b>
+          <b>#{{ userInfo.id }}</b>
+          <br>
+          <b>{{ userInfo.designation.longName }}</b>
+          <br>
+          <p>{{ userInfo.department.longName }}</p>
+          <p>{{ userInfo.officialEmail }}</p>
+          <br>
+          <p *ngIf="userInfo.personalEmail">{{ userInfo.personalEmail }}</p>
+          <p *ngIf="!userInfo.personalEmail">--</p>
+          <p>{{ userInfo.phoneNumber }}</p>
+        </div>
+      </nb-card>
+    </div>
+    <!-- <div class="col-sm-7">
+      <div class="col-sm-12 tabMainDiv tabMainDivheight">
+        <nb-card-body>
+          <nb-tabset>
+            <nb-tab tabTitle="Working hours">
+              <div class="row">
+                <div class="col-md-6"></div>
+                <div class="col-md-6"></div>
+              </div>
+              <ngx-half-donut-chart></ngx-half-donut-chart>
+            </nb-tab>
+            <nb-tab tabTitle="Work Location">
+              <div>
+                <ngx-bar-cgart-for-work-location></ngx-bar-cgart-for-work-location>
+              </div>
+
+            </nb-tab>
+            <nb-tab tabTitle="Leave Type">
+              <ngx-doughnut-chart-for-leave-count></ngx-doughnut-chart-for-leave-count>
+            </nb-tab>
+            <nb-tab tabTitle="Check-in-times">
+              <ngx-doughnut-chart-for-check-in-time></ngx-doughnut-chart-for-check-in-time>
+            </nb-tab>
+          </nb-tabset>
+        </nb-card-body>
+      </div>
+    </div> -->
+
+    <div class="col-md-7 chart-card-div">
+      <div class="working-hours-container">
+        <nb-card-body>
+          <nb-tabset>
+            <nb-tab tabTitle="Working hours">
+              <div class="working-header">
+                <h4>Working hours</h4>
+                <div class="working-hours-date">
+                  <div class="col-md-6">
+                    <div>
+                      <nb-select class="d-select" placeholder="Search by month" [(ngModel)]="month"
+                                 style="font-size: 11px; appearance: none; width: 180px;">
+                        <nb-option *ngFor="let option of options" [value]="option.value"
+                                   [disabled]="option.value > getMonth" style="font-size: 11px;">
+                          {{ option.viewValue }} <span>{{ liveDate | date : ", yyyy" }}</span>
+                        </nb-option>
+                      </nb-select>
+                    </div>
+                  </div>
+                  <!--<span>{{ liveDate | date : "MMMM ,yyyy" }}</span>-->
+                  <nb-icon icon="calendar-outline"></nb-icon>
+                </div>
+              </div>
+              <!--<div class="working-hours-chart">-->
+              <!--<div class="legend">
+                <span class="legend-item">
+                  <span class="square blue"></span>
+                  Total Required working Hour <b>168hr</b>
+                </span>
+                <span class="legend-item">
+                  <span class="square gray"></span>
+                  Total Present Hour <b>189hr</b>
+                </span>
+              </div>-->
+              <div class="work-hour-chart">
+                <ngx-half-donut-chart [value]="month"></ngx-half-donut-chart>
+              </div>
+              <!--</div>-->
+            </nb-tab>
+            <nb-tab tabTitle="Work Location">
+              <div class="working-header">
+                <h4>Work Location</h4>
+                <div class="working-hours-date">
+                  <span>{{ liveDate | date : "yyyy" }}</span>
+                  <nb-icon icon="calendar-outline"></nb-icon>
+                </div>
+              </div>
+              <div class="work-location-chart">
+                <ngx-bar-cgart-for-work-location></ngx-bar-cgart-for-work-location>
+              </div>
+            </nb-tab>
+            <nb-tab tabTitle="Leave Type">
+              <div class="working-header">
+                <h4>Leave Type</h4>
+                <div class="working-hours-date">
+                  <span>{{ liveDate | date : "yyyy" }}</span>
+                  <nb-icon icon="calendar-outline"></nb-icon>
+                </div>
+              </div>
+              <div class="leave-type-chart">
+                <ngx-doughnut-chart-for-leave-count></ngx-doughnut-chart-for-leave-count>
+              </div>
+            </nb-tab>
+            <nb-tab tabTitle="Check-in-times">
+              <div class="working-header">
+                <h4>Check-in-times </h4>
+                <div class="working-hours-date">
+                  <div class="col-md-6">
+                    <div>
+                      <nb-select class="d-select" placeholder="Select by month" [(ngModel)]="inTimeMonth"
+                                 style="font-size: 11px; appearance: none; width: 180px;">
+                        <nb-option *ngFor="let option of options" [value]="option.value"
+                                   [disabled]="option.value > getMonth" style="font-size: 11px;">
+                          {{ option.viewValue }} <span>{{ liveDate | date : " , yyyy" }}</span>
+                        </nb-option>
+                      </nb-select>
+                    </div>
+                  </div>
+                  <!--<span>{{ liveDate | date : "MMMM ,yyyy" }}</span>-->
+                  <nb-icon icon="calendar-outline"></nb-icon>
+                </div>
+              </div>
+              <div class="checkin-time-chart">
+                <ngx-doughnut-chart-for-check-in-time [value]="inTimeMonth"></ngx-doughnut-chart-for-check-in-time>
+              </div>
+            </nb-tab>
+          </nb-tabset>
+        </nb-card-body>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <!-- <div class="tabTopRightDiv"> -->
+      <nb-card class="tabDiv rightDivInfo tabMainDivheight">
+        <p>{{ personalLeave }} personal leave(s) left</p>
+        <a [routerLink]="['/pages/leave/requests']">Full Details</a>
+        <button class="btn btn-primary btn-primary-two" (click)="openModal('Option')">Request for Leave</button>
+      </nb-card>
+      <nb-card class="tabDiv rightDivInfo" (click)="holidayCalenderRedirect()">
+        <span class="upcoming-holiday-title">Upcoming Holidays</span>
+        <hr>
+        <div class="container scrolDivHoliday">
+
+          <div class="row" *ngFor=" let option of holidayInformation">
+            <div class="col-sm-3 ">
+              <div class="holidayListBox">
+                <b>{{ option.day }}</b><br><span>{{ option.month }}</span>
+              </div>
+            </div>
+            <div class="col-sm-9 leaveDay"><p>{{ option.occasion }}</p></div>
+          </div>
+
+          <!--          <div class="row">-->
+          <!--            <div class="col-sm-3 ">-->
+          <!--              <div class="holidayListBox">-->
+          <!--                <b>16</b><br><span>Sep</span>-->
+          <!--              </div>-->
+          <!--            </div>-->
+          <!--            <div class="col-sm-9 leaveDay"><p>Jonmastomi</p></div>-->
+          <!--          </div>-->
+
+          <!--          <div class="row">-->
+          <!--            <div class="col-sm-3 ">-->
+          <!--              <div class="holidayListBox">-->
+          <!--                <b>16</b><br><span>Sep</span>-->
+          <!--              </div>-->
+          <!--            </div>-->
+          <!--            <div class="col-sm-9 leaveDay"><p>Jonmastomi</p></div>-->
+          <!--          </div>-->
+
+          <!--          <div class="row">-->
+          <!--            <div class="col-sm-3 ">-->
+          <!--              <div class="holidayListBox">-->
+          <!--                <b>16</b><br><span>Sep</span>-->
+          <!--              </div>-->
+          <!--            </div>-->
+          <!--            <div class="col-sm-9 leaveDay"><p>Jonmastomi</p></div>-->
+          <!--          </div>-->
+
+        </div>
+      </nb-card>
+      <!-- </div> -->
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Dropdown -->
+
+
+<!-- Modal with Animation -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenForLeave, 'fade': true}"
+     [style.display]="isModalOpenForLeave ? 'block' : 'none'" (click)="closeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h6 class="modal-title">Request for Leave</h6>
+        <button type="button" class="close" (click)="closeModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+
+        <div class="row modalBodyAreaa">
+          <div class="col-sm-12 mb-2">Select Leave Type</div>
+          <div class="col-sm-3" style="padding-right: 3px!important;padding-left: 3px!important;margin-bottom: 10px;"
+               *ngFor="let option of filteredLeaveTypesAndBalance | slice:0:4">
+            <div class="col-sm-12 modalBodyAreaaInnerBox" (click)="selectLeaveType(option)">
+              <b>{{ option.leaveType }}</b>
+              <p>{{ getLeaveMetricDisplay(option, 'balance') }}</p>
+              <span><img *ngIf="option.leaveType===selectedLeaveType" src="assets/images/check-circle.png"></span>
+            </div>
+          </div>
+
+          <div class="col-sm-12">
+            <div class="otherLeavesMainDiv">
+              <button class="col-sm-12 otherLeavesDiv" (click)="onclick()">
+                {{ othetLeveHiddenDiv ? " Other Leaves" : "Other Leaves" }}
+                <img class="rotatatArror" style="float: right;" *ngIf="visibleCheck1"
+                     src="assets/images/select-arrow.png">
+              </button>
+
+              <div class="row modalBodyAreaa" style="margin-top: -1px; border: hidden!important;" *ngIf="visible">
+                <div class="col-sm-3" style="padding-right: 3px!important;padding-left: 3px!important;margin-bottom: 10px;" *ngFor="let option of filteredLeaveTypesAndBalance | slice:4:8">
+                  <div class="col-sm-12 modalBodyAreaaInnerBox" (click)="selectLeaveType(option)">
+                    <b>{{ option.leaveType }}</b>
+                    <p>{{ getLeaveMetricDisplay(option, 'balance') }}</p>
+                    <span><img *ngIf="option.leaveType===selectedLeaveType"
+                               src="assets/images/check-circle.png"></span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <form [formGroup]="saveLeaveRequestFrom">
+          <div class="row modalBodyAreaa" *ngIf="visibleLeveDurationDiv">
+            <div class="col-sm-12">Select Leave Duration</div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label>Applicable From</label>
+                <input type="date"
+                       formControlName="applicableFrom"
+                       class="form-control"
+                       (change)="updateDays($event)"
+                       [max]="saveLeaveRequestFrom.get('applicableTo').value"
+                       [class.is-invalid]="saveLeaveRequestFrom.get('applicableFrom').touched && saveLeaveRequestFrom.get('applicableFrom').invalid"
+                >
+                <div class="invalid-feedback"
+                     *ngIf="saveLeaveRequestFrom.get('applicableFrom').touched && saveLeaveRequestFrom.get('applicableFrom').invalid">
+                  Start date is required
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label>Applicable From To <span class="required">*</span></label>
+                <input (change)="updateDays($event)"
+                       type="date"
+                       formControlName="applicableTo"
+                       class="form-control"
+                       [min]="saveLeaveRequestFrom.get('applicableFrom').value"
+                       [class.is-invalid]="saveLeaveRequestFrom.get('applicableTo').touched && saveLeaveRequestFrom.get('applicableTo').invalid"
+                >
+                <div class="invalid-feedback"
+                     *ngIf="saveLeaveRequestFrom.get('applicableTo').touched && saveLeaveRequestFrom.get('applicableTo').invalid">
+                  End date is required
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12" *ngIf="showAttachment()">
+              <div class="form-group">
+                <label>Attachment
+                  <span class="required"
+                        *ngIf="saveLeaveRequestFrom.get('leaveType').value === 2 && saveLeaveRequestFrom.get('noOfDays').value >= 4">*</span>
+                </label>
+                <input
+                  type="file"
+                  class="form-control"
+                  formControlName="file"
+                  (change)="onFileSelected($event)"
+                  [class.is-invalid]="saveLeaveRequestFrom.get('file').touched && saveLeaveRequestFrom.get('file').invalid"
+                >
+                <div class="invalid-feedback"
+                     *ngIf="saveLeaveRequestFrom.get('file').touched && saveLeaveRequestFrom.get('file').invalid">
+                  <p *ngIf="saveLeaveRequestFrom.get('file').errors?.['required']">Attachment is required for sick
+                    leave</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label>Write Remarks <span class="required">*</span></label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  formControlName="remarks"
+                  [class.is-invalid]="saveLeaveRequestFrom.get('remarks').touched && saveLeaveRequestFrom.get('remarks').invalid"
+                ></textarea>
+                <div class="invalid-feedback"
+                     *ngIf="saveLeaveRequestFrom.get('remarks').touched && saveLeaveRequestFrom.get('remarks').invalid">
+                  Remarks are required
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="col-sm-12 amountBox">
+                Chosen amount of leave day
+                <h6>{{ noOfDay }} day</h6>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeModal()">Cancel</button>
+        <button type="button" class="btn btn-secondary btn-primary-two"
+                [disabled]="!saveLeaveRequestFrom.valid && !isDisabled" (click)="onSubmit()">Send Request
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenForAttendanceRequest, 'fade': true}"
+     [style.display]="isModalOpenForAttendanceRequest ? 'block' : 'none'" (click)="closeModalAttendanceRequest()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content" style="border-radius: 16px!important;">
+      <div class="modal-header">
+        <h6 class="modal-title" *ngIf="isModalOpenWorkFromHome">Request for Work From Home</h6>
+        <h6 class="modal-title" *ngIf="isModalOpenClientMeeting">Request for Client Meeting Update</h6>
+        <h5 class="modal-title" *ngIf="isModalOpenForgotPunch">Request for Update Office Entry Time</h5>
+        <button type="button" class="close" (click)="closeModalAttendanceRequest()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <form [formGroup]="attendanceForm">
+        <div class="modal-body">
+          <div class="row modalBodyAreaa" *ngIf="!isModalOpenForgotPunch">
+            <div class="col-sm-12" *ngIf="isModalOpenWorkFromHome">Select Work From Home Date</div>
+            <div class="col-sm-12" *ngIf="isModalOpenClientMeeting">Select Client Meeting Date</div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="font-color">Applicable From</label>
+                <input type="date" class="form-control" formControlName="attendanceDateFrom"
+                       max="{{date | date:'yyyy-MM-dd'}}">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="font-color">Applicable From To</label>
+                <input type="date" class="form-control" formControlName="attendanceDateTo"
+                       max="{{date | date:'yyyy-MM-dd'}}">
+              </div>
+            </div>
+
+          </div>
+          <div class="row modalBodyAreaa">
+            <div class="col-sm-12">Select Work Duration</div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="font-color">Start Time</label>
+                <input type="text" (click)="onclickworkfromHom()" formControlName="inTime" placeholder="09:00:00"
+                       class="form-control">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="font-color">End Time</label>
+                <input type="text" class="form-control" formControlName="outTime" placeholder="18:00:00"
+                       (change)="updateTime()">
+                <nb-icon class=""></nb-icon>
+              </div>
+            </div>
+            <div class="col-sm-12" *ngIf="isModalOpenWorkFromHome">
+              <div class="form-group">
+                <label>Task List</label> <span class="text-danger">*</span>
+                <textarea formControlName="taskList" class="form-control" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="col-sm-12" *ngIf="isModalOpenClientMeeting">
+              <div class="form-group">
+                <label>Client Name</label> <span class="text-danger">*</span>
+                <input type="text" class="form-control" formControlName="clientName">
+              </div>
+            </div>
+            <div class="row" style="margin-left: 2px; margin-right: 2px;">
+              <div class="col-sm-12">
+                <div class="form-group">
+                  <label class="font-color">Remarks</label> <span *ngIf="isModalOpenForgotPunch"
+                                                                  class="text-danger">*</span>
+                  <br>
+                  <label *ngIf="!isModalOpenForgotPunch">{{ attendanceForm.value.remarks }}</label>
+                  <textarea class="form-control" rows="3" fullWidth formControlName="remarks"
+                            *ngIf="isModalOpenForgotPunch"></textarea>
+
+                </div>
+              </div>
+              <div class="col-sm-12">
+                <div class="col-sm-12 amountBox">
+                  Chosen amount of hours in a day
+                  <h6>{{ duration }} Hours</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <hr class="hrLine2">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalAttendanceRequest()">Cancel</button>
+          <button type="button" class="btn btn-secondary btn-primary-two" [disabled]="!attendanceForm.valid"
+                  (click)="onSubmitAttendanceRequest()">Send
+            Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!--<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenClientMeeting, 'fade': true}"-->
+<!--     [style.display]="isModalOpenClientMeeting ? 'block' : 'none'" (click)="closeModalClientMeeting()">-->
+<!--  <div class="modal-dialog" (click)="$event.stopPropagation()">-->
+<!--    <div class="modal-content">-->
+<!--      <div class="modal-header">-->
+<!--        <h6 class="modal-title">Request for Client Meeting Update</h6>-->
+<!--        <button type="button" class="close" (click)="closeModalClientMeeting()">-->
+<!--          <span>&times;</span>-->
+<!--        </button>-->
+<!--      </div>-->
+<!--      <hr class="hrLine">-->
+<!--      <div class="modal-body">-->
+<!--        <div class="row modalBodyAreaa">-->
+<!--          <div class="col-sm-12">Select Client Meeting Date</div>-->
+<!--          <div class="col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Applicable From</label>-->
+<!--              <input type="date" class="form-control">-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Applicable From To</label>-->
+<!--              <input type="date" class="form-control">-->
+<!--            </div>-->
+<!--          </div>-->
+
+<!--        </div>-->
+<!--        <div class="row modalBodyAreaa">-->
+<!--          <div class="col-sm-12">Select Leave Duration</div>-->
+<!--          <div class="col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Applicable From</label>-->
+<!--              <input type="date" class="form-control">-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Applicable From To</label>-->
+<!--              <input type="date" class="form-control">-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-sm-12">-->
+<!--            <div class="form-group">-->
+<!--              <label>Client Name</label>-->
+<!--              <textarea class="form-control" rows="2"></textarea>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-sm-12">-->
+<!--            <div class="form-group">-->
+<!--              <label>Write Remarks</label>-->
+<!--              <textarea class="form-control" rows="3"></textarea>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-sm-12">-->
+<!--            <div class="col-sm-12 amountBox">-->
+<!--              Chosen amount of hours in a day-->
+<!--              <h6>7 Hours</h6>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--      <hr class="hrLine2">-->
+<!--      <div class="modal-footer">-->
+<!--        <button type="button" class="btn btn-default" (click)="closeModalClientMeeting()">Cancel</button>-->
+<!--        <button type="button" class="btn btn-secondary btn-primary-two">Send Request</button>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+
+<!--<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenForgotPunch, 'fade': true}"-->
+<!--     [style.display]="isModalOpenForgotPunch ? 'block' : 'none'" (click)="closeModalForgotPunch()">-->
+<!--  <div class="modal-dialog" (click)="$event.stopPropagation()">-->
+<!--    <div class="modal-content">-->
+<!--      <div class="modal-header">-->
+<!--        <h5 class="modal-title">Request for Update Office Entry Time</h5>-->
+<!--        <button type="button" class="close" (click)="closeModalForgotPunch()">-->
+<!--          <span>&times;</span>-->
+<!--        </button>-->
+<!--      </div>-->
+<!--      <hr class="hrLine">-->
+<!--      <div class="modal-body">-->
+<!--        <div class="row modalBodyAreaa">-->
+<!--          <div class="col-sm-12">Select Work Duration</div>-->
+<!--          <div class="col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Applicable From</label>-->
+<!--              <input type="date" class="form-control">-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Applicable From To</label>-->
+<!--              <input type="date" class="form-control">-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-sm-12">-->
+<!--            <div class="form-group">-->
+<!--              <label>Write Remarks</label>-->
+<!--              <textarea class="form-control" rows="3"></textarea>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="col-sm-12">-->
+<!--            <div class="col-sm-12 amountBox">-->
+<!--              Chosen amount of leave day-->
+<!--              <h6>7 Hours</h6>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--      </div>-->
+<!--      <hr class="hrLine2">-->
+<!--      <div class="modal-footer">-->
+<!--        <button type="button" class="btn btn-default" (click)="closeModalForgotPunch()">Cancel</button>-->
+<!--        <button type="button" class="btn btn-secondary btn-primary-two">Send Request</button>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

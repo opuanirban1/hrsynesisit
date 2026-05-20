@@ -1,0 +1,491 @@
+// Component specific styles for Call Center Attendance Land
+.card-title {
+  font-weight: 600;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+// Bootstrap Modal Styling to match Work From Home modal
+.modal {
+  background: rgba(0,0,0,0.8);
+}
+
+.modal-header {
+  border: none;
+  margin-top: 13px;
+  margin-bottom: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  .modal-title {
+    font-family: Poppins;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 30px;
+    text-align: left;
+    color: #000000;
+    margin: 0;
+  }
+  
+  .close {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    opacity: .5;
+    cursor: pointer;
+    padding: 0.25rem;
+    
+    &:hover {
+      opacity: .75;
+    }
+    
+    &:focus {
+      outline: none;
+    }
+    
+    span {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.modal-footer {
+  border: none;
+  padding: 1rem;
+}
+
+.modal-content {
+  border-radius: 16px !important;
+}
+
+.modalBodyAreaa {
+  border: solid 1px #DEE0E3;
+  margin-left: 1px;
+  margin-right: 1px;
+  margin-top: 24px;
+  border-radius: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-weight: 400;
+}
+
+.hrLine {
+  background-color: #DEE0E3;
+  margin: -10px 14px -10px 14px;
+}
+
+.hrLine2 {
+  background-color: #DEE0E3;
+  margin: 2px 14px -10px 14px;
+}
+
+.modal-body {
+  overflow-y: auto;
+  max-height: calc(90vh - 120px);
+  padding: 1rem;
+  
+  table {
+    width: 100%;
+    margin-bottom: 1rem;
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: center;
+      border-bottom: 1px solid #dee2e6;
+      font-family: Poppins;
+    }
+    
+    th {
+      font-weight: 600;
+      background-color: #f8f9fa;
+      color: #9E9E9E;
+      font-size: 1rem;
+    }
+    
+    tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+    
+    td {
+      vertical-align: middle;
+      color: #424242;
+      font-size: 1rem;
+    }
+  }
+}
+
+.btn {
+  font-family: Poppins;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  margin-right: 0.5rem;
+  
+  &.btn-default {
+    background-color: #fff;
+    border: 1px solid #DEE0E3;
+    color: #666;
+    
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+  
+  &.btn-primary-two {
+    background-color: #085587;
+    border: none;
+    color: #fff;
+    
+    &:hover {
+      background-color: #064670;
+    }
+  }
+}
+
+@media (min-width: 576px) {
+  .modal-dialog {
+    max-width: 90vw;
+    width: 90vw;
+    padding-top: 30px;
+    margin: 1.75rem auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .modal-dialog {
+    max-width: 85vw;
+    width: 85vw;
+  }
+}
+
+@media (min-width: 992px) {
+  .modal-dialog {
+    max-width: 80vw;
+    width: 80vw;
+  }
+}
+
+@media (min-width: 1200px) {
+  .modal-dialog {
+    max-width: 75vw;
+    width: 75vw;
+  }
+}
+
+@media (min-width: 1400px) {
+  .modal-dialog {
+    max-width: 1200px;
+    width: 1200px;
+  }
+}
+
+// Time input styling for editable fields
+.time-input {
+  width: 100px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  
+  &:focus {
+    border-color: #3366ff;
+    box-shadow: 0 0 0 0.2rem rgba(51, 102, 255, 0.1);
+    outline: none;
+  }
+}
+
+// Button styling for actions
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-radius: 0.2rem;
+  
+  &.btn-primary {
+    background-color: #3366ff;
+    border-color: #3366ff;
+    color: white;
+    
+    &:hover {
+      background-color: #1a4bff;
+      border-color: #1a4bff;
+    }
+  }
+  
+  &.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+    
+    &:hover {
+      background-color: #218838;
+      border-color: #1e7e34;
+    }
+    
+    &:disabled {
+      background-color: #6c757d;
+      border-color: #6c757d;
+      cursor: not-allowed;
+    }
+  }
+  
+  &.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+    
+    &:hover {
+      background-color: #5a6268;
+      border-color: #545b62;
+    }
+  }
+}
+
+// Column widths for wider modal
+.modal-body table {
+  th:first-child,
+  td:first-child {
+    width: 200px; // User Name column
+    text-align: left;
+  }
+  
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 120px; // Date column
+    text-align: center;
+  }
+  
+  th:nth-child(3),
+  td:nth-child(3) {
+    width: 120px; // In Time column
+    text-align: center;
+  }
+  
+  th:nth-child(4),
+  td:nth-child(4) {
+    width: 120px; // Out Time column
+    text-align: center;
+  }
+  
+  // Duration column styling
+  th:nth-last-child(2),
+  td:nth-last-child(2) {
+    width: 150px;
+    text-align: center;
+  }
+  
+  th:last-child,
+  td:last-child {
+    width: 180px; // Action column
+    text-align: center;
+  }
+}
+
+// Duration cell styling
+.duration-cell {
+  font-weight: 500;
+  color: #3366ff;
+  white-space: nowrap;
+}
+
+// Button spacing
+.me-1 {
+  margin-right: 0.25rem;
+}
+
+.apply-button {
+  background-color: white;
+  color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  margin-left: 150px;
+  font-size: medium
+}
+
+.apply-button:hover {
+  color: white;
+  background-color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+}
+
+.apply-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.report-filter {
+  box-sizing: border-box !important;
+}
+
+.reset-button {
+  background-color: white;
+  color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  font-size: medium
+}
+
+.reset-button:hover {
+  color: white;
+  background-color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+}
+
+.reset-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.report-select {
+  max-width: 100% !important;
+  width: 100%;
+}
+
+@media screen and (min-width: 299px) and (max-width: 767px) {
+  .apply-button {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+    margin-left: 0px;
+  }
+
+  .reset-button {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 932px) {
+  .apply-button {
+    margin-left: 50px;
+  }
+}
+
+.card {
+  margin-bottom: 20px;
+}
+
+.btn-link {
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+}
+
+.btn-link:hover,
+.btn-link:focus {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  padding: 0.75rem 1.25rem;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.table td, .table th {
+  padding: 0.75rem;
+  vertical-align: middle;
+}
+
+.file-btn {
+  margin-left: 10px;
+}
+
+.add-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+nb-icon {
+  font-size: 1.2rem;
+}
+
+
+
+@media (max-width: 576px) {
+  /* Stack header vertically and center button */
+  nb-card-header {
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center;
+
+    .card-title {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      border-bottom: none !important;
+    }
+
+    button[nbButton] {
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto;
+      display: block;
+    }
+  }
+
+  /* Stack inputs and buttons vertically */
+  .row.mb-4 {
+    flex-direction: column;
+    align-items: stretch;
+
+    .col-md-2 {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    button[nbButton] {
+      width: 100%;
+      margin-top: 5px;
+    }
+  }
+
+  /* Improve modal readability */
+  .modal-body table {
+    th, td {
+      font-size: 0.85rem;
+      padding: 0.5rem;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      width: auto;
+      text-align: left;
+    }
+  }
+}

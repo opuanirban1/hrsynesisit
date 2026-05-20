@@ -1,0 +1,284 @@
+<nb-card class="hod-evaluation-modal">
+  <nb-card-header>
+    <div class="modal-header-content">
+      <h3>Evaluation Summary - HOD View</h3>
+      <button nbButton ghost size="small" (click)="close()" class="close-button">
+        <nb-icon icon="close-outline"></nb-icon>
+      </button>
+    </div>
+  </nb-card-header>
+  <nb-card-body class="hod-modal-body">
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-container">
+      <nb-spinner size="large"></nb-spinner>
+    </div>
+
+    <div *ngIf="!loading" class="hod-summary-content">
+      <!-- Employee Info (read-only) -->
+      <section class="hod-section">
+        <h4 class="section-title">Employee Information</h4>
+        <div class="info-grid">
+          <div class="info-item"><label>Name:</label><span>{{ employeeName }}</span></div>
+          <div class="info-item"><label>Designation:</label><span>{{ designation || '-' }}</span></div>
+          <div class="info-item"><label>Department:</label><span>{{ department || '-' }}</span></div>
+          <div class="info-item"><label>Line Manager:</label><span>{{ lineManager || '-' }}</span></div>
+        </div>
+      </section>
+
+      <!-- KRA/KPI (scores read-only, HOD can add remarks in Comment column) -->
+      <section class="hod-section">
+        <h4 class="section-title">Functional Performance (KRA – KPI)</h4>
+        <p class="hod-hint"><nb-icon icon="info-outline"></nb-icon> You may add remarks in the Comment column only. Scores cannot be changed.</p>
+        <div class="table-responsive">
+          <table class="hod-table kra-table">
+            <thead>
+              <tr>
+                <th>Sl.</th>
+                <th>KRA</th>
+                <th>KPI / Target</th>
+                <th>Weightage</th>
+                <th>Self KA</th>
+                <th>Self Score</th>
+                <th>Supervisor KA</th>
+                <th>Supervisor Score</th>
+                <th>Supervisor Remarks</th>
+                <th>HOD Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let kra of kraItems">
+                <tr *ngFor="let kpi of kra.kpis; let first = first" [class.kra-first-row]="first">
+                  <td *ngIf="first" [attr.rowspan]="kra.kpis.length">{{ kra.slNo }}</td>
+                  <td *ngIf="first" [attr.rowspan]="kra.kpis.length">{{ kra.kra }}</td>
+                  <td>
+                    <div class="kpi-desc">{{ kpi.kpiSettings }}</div>
+                    <div class="kpi-target" *ngIf="kpi.target">Target: {{ kpi.target }}</div>
+                  </td>
+                  <td>{{ kpi.weightage }}%</td>
+                  <td>{{ kpi.selfKA }}</td>
+                  <td>{{ kpi.selfScore | number:'1.2-2' }}</td>
+                  <td>{{ kpi.supervisorKA }}</td>
+                  <td>{{ kpi.supervisorScore | number:'1.2-2' }}</td>
+                  <td class="remarks-readonly-cell">
+                    <span *ngIf="kpi.supervisorComment; else noSupervisorRemark">{{ kpi.supervisorComment }}</span>
+                    <ng-template #noSupervisorRemark><span class="no-remark">—</span></ng-template>
+                  </td>
+                  <td>
+                    <textarea nbInput fullWidth [(ngModel)]="kpi.hodRemarks" rows="2"
+                      placeholder="Add HOD remarks (optional)"></textarea>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+        <div class="score-summary">Functional Score (Self): {{ totalScoreBySelf | number:'1.2-2' }}</div>
+      </section>
+
+      <!-- DEPICT (scores read-only, remarks editable) -->
+      <section class="hod-section" *ngIf="depictValues.length > 0">
+        <h4 class="section-title">DEPICT Behavioral Assessment</h4>
+        <p class="hod-hint"><nb-icon icon="info-outline"></nb-icon> You may add remarks only. Ratings and scores cannot be changed.</p>
+        <div class="table-responsive">
+          <table class="hod-table">
+            <thead>
+              <tr>
+                <th>Sl.</th>
+                <th>Category</th>
+                <th>Behavioral Trait</th>
+                <th>Rating</th>
+                <th>Trait Score</th>
+                <th>Category Score</th>
+                <th>Supervisor Remarks</th>
+                <th>HOD Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let item of depictValues">
+                <tr *ngFor="let trait of item.traitRatings; let ti = index">
+                  <td *ngIf="ti === 0" [attr.rowspan]="item.traitRatings.length">{{ item.slNo }}</td>
+                  <td *ngIf="ti === 0" [attr.rowspan]="item.traitRatings.length">{{ item.category }}</td>
+                  <td>{{ trait.name }}</td>
+                  <td class="text-center">{{ trait.rating || '—' }}</td>
+                  <td class="text-center">{{ trait.score | number:'1.1-1' }}</td>
+                  <td *ngIf="ti === 0" [attr.rowspan]="item.traitRatings.length" class="text-center">{{ item.score | number:'1.2-2' }}</td>
+                  <td *ngIf="ti === 0" [attr.rowspan]="item.traitRatings.length" class="remarks-readonly-cell">
+                    <span *ngIf="item.supervisorRemarks; else noDepictRemark">{{ item.supervisorRemarks }}</span>
+                    <ng-template #noDepictRemark><span class="no-remark">—</span></ng-template>
+                  </td>
+                  <td *ngIf="ti === 0" [attr.rowspan]="item.traitRatings.length">
+                    <textarea nbInput fullWidth [(ngModel)]="item.hodRemarks" rows="2"
+                      placeholder="Add HOD remarks (optional)"></textarea>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- DEPICT Behavioral Assessment Band Reference -->
+        <div class="behavioral-score-ref">
+          <table class="behavioral-ref-table">
+            <thead>
+              <tr>
+                <th>Score Level</th>
+                <th>Behavioral Performance Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="score-level-cell">1.00</td>
+                <td><strong>Unsatisfactory</strong> – Performance is consistently below expectations; behavioral goals and standards are not met.</td>
+              </tr>
+              <tr>
+                <td class="score-level-cell">2.00</td>
+                <td><strong>Requires Improvement</strong> – Does not fully meet behavioral expectations; significant improvement is needed in key areas.</td>
+              </tr>
+              <tr>
+                <td class="score-level-cell">3.00</td>
+                <td><strong>Partially Meets Expectations</strong> – Meets some behavioral expectations, but overall conduct and consistency fall short of requirements.</td>
+              </tr>
+              <tr>
+                <td class="score-level-cell">4.00</td>
+                <td><strong>Meets Expectations</strong> – Consistently demonstrates the required behaviors and meets expected performance standards.</td>
+              </tr>
+              <tr>
+                <td class="score-level-cell">5.00</td>
+                <td><strong>Exceeds Expectations</strong> – Regularly demonstrates behaviors above required standards and clearly exceeds expectations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Additional Competencies -->
+      <section class="hod-section" *ngIf="additionalCompetencies.length > 0">
+        <h4 class="section-title">Additional Competencies</h4>
+        <p class="hod-hint"><nb-icon icon="info-outline"></nb-icon> You may add remarks only. Scores cannot be changed.</p>
+        <div class="table-responsive">
+          <table class="hod-table">
+            <thead>
+              <tr>
+                <th>Sl.</th>
+                <th>Competency</th>
+                <th>Expected Outcome</th>
+                <th>Score</th>
+                <th>Supervisor Remarks</th>
+                <th>HOD Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of additionalCompetencies">
+                <td>{{ item.slNo }}</td>
+                <td>{{ item.competency }}</td>
+                <td>{{ item.expectedOutcome }}</td>
+                <td>{{ item.score | number:'1.2-2' }}</td>
+                <td class="remarks-readonly-cell">
+                  <span *ngIf="item.supervisorRemarks; else noCompRemark">{{ item.supervisorRemarks }}</span>
+                  <ng-template #noCompRemark><span class="no-remark">—</span></ng-template>
+                </td>
+                <td>
+                  <textarea nbInput fullWidth [(ngModel)]="item.hodRemarks" rows="2"
+                    placeholder="Add HOD remarks (optional)"></textarea>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Performance Summary (read-only) -->
+      <section class="hod-section">
+        <h4 class="section-title">Performance Summary</h4>
+
+        <!-- Score cards -->
+        <div class="summary-cards">
+          <div class="summary-card">
+            <label>Functional Score</label>
+            <div class="summary-value">{{ functionalPerformanceScore | number:'1.2-2' }}</div>
+          </div>
+          <div class="summary-card">
+            <label>KPI Rating</label>
+            <div class="summary-value">
+              <span class="rating-code">{{ kpiRatingCode }}</span>
+              <span class="rating-label-sm">{{ kpiRatingLabel }}</span>
+            </div>
+          </div>
+          <div class="summary-card">
+            <label>Behavioral Score</label>
+            <div class="summary-value">{{ behavioralScore | number:'1.2-2' }}</div>
+          </div>
+          <div class="summary-card">
+            <label>Behavioral Grade</label>
+            <div class="summary-value">
+              <span class="grade-code">{{ behavioralGradeCode }}</span>
+              <span class="rating-label-sm">{{ behavioralGradeLabel }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final combined rating panel -->
+        <div class="summary-final-panel">
+          <div class="final-label">Final Combined Rating</div>
+          <div class="final-score">{{ finalCombinedRating }}</div>
+          <div class="final-tags">
+            <span class="chip chip-functional">KPI {{ kpiRatingCode }} – {{ kpiRatingLabel }}</span>
+            <span class="chip chip-behavioral">Grade {{ behavioralGradeCode }} – {{ behavioralGradeLabel }}</span>
+          </div>
+          <div class="final-note">Final Rating = KPI Rating (1–5) combined with Behavioral Grade (A–E) &nbsp;·&nbsp; e.g. <strong>1-A, 3-C, 4-D</strong></div>
+        </div>
+
+        <!-- Rating reference tables -->
+        <div class="rating-ref-wrap">
+          <!-- KPI / Functional -->
+          <div class="rating-ref-table">
+            <div class="ref-table-title">KPI Performance Score</div>
+            <table>
+              <thead><tr><th>Code</th><th>Label</th><th>Score Range</th></tr></thead>
+              <tbody>
+                <tr [class.ref-row-active]="kpiRatingCode === '1'"><td class="ref-code">1</td><td>Outstanding</td><td>≥ 125</td></tr>
+                <tr [class.ref-row-active]="kpiRatingCode === '2'"><td class="ref-code">2</td><td>Exceeds Expectations</td><td>101 – 124</td></tr>
+                <tr [class.ref-row-active]="kpiRatingCode === '3'"><td class="ref-code">3</td><td>Meets Expectations</td><td>81 – 100</td></tr>
+                <tr [class.ref-row-active]="kpiRatingCode === '4'"><td class="ref-code">4</td><td>Below Average</td><td>61 – 80</td></tr>
+                <tr [class.ref-row-active]="kpiRatingCode === '5'"><td class="ref-code">5</td><td>Unsatisfactory</td><td>&lt; 60</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Behavioral Grade -->
+          <div class="rating-ref-table">
+            <div class="ref-table-title">Behavioral Grade (DEPICT Score)</div>
+            <table>
+              <thead><tr><th>Grade</th><th>Label</th><th>Score Range</th></tr></thead>
+              <tbody>
+                <tr [class.ref-row-active]="behavioralGradeCode === 'A'"><td class="ref-code ref-code-grade">A</td><td>Role Model</td><td>86 – 100</td></tr>
+                <tr [class.ref-row-active]="behavioralGradeCode === 'B'"><td class="ref-code ref-code-grade">B</td><td>Highly Effective</td><td>71 – 85</td></tr>
+                <tr [class.ref-row-active]="behavioralGradeCode === 'C'"><td class="ref-code ref-code-grade">C</td><td>Acceptable</td><td>56 – 70</td></tr>
+                <tr [class.ref-row-active]="behavioralGradeCode === 'D'"><td class="ref-code ref-code-grade">D</td><td>Needs Improvement</td><td>41 – 55</td></tr>
+                <tr [class.ref-row-active]="behavioralGradeCode === 'E'"><td class="ref-code ref-code-grade">E</td><td>Unsatisfactory</td><td>0 – 40</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Actions -->
+      <div class="hod-actions">
+        <div class="hod-action-buttons">
+          <button nbButton status="success" (click)="saveRemarks()" [disabled]="saving || reverting || !evaluationId || isAlreadyApproved">
+            <nb-icon icon="checkmark-circle-outline"></nb-icon>
+            {{ saving ? 'Saving...' : 'Approve & Save Remarks' }}
+          </button>
+          <button nbButton status="warning" (click)="revertToSupervisor()" [disabled]="reverting || saving || !evaluationId || isAlreadyApproved">
+            <nb-icon icon="undo-outline"></nb-icon>
+            {{ reverting ? 'Reverting...' : 'Revert to Supervisor' }}
+          </button>
+          <button nbButton status="basic" (click)="close()" [disabled]="saving || reverting">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>

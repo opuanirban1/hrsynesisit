@@ -1,0 +1,83 @@
+.apply-button {
+  background-color: white;
+  color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  margin-left: 150px;
+  font-size: medium
+}
+
+.apply-button:hover {
+  color: white;
+  background-color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+}
+
+.apply-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+
+.report-filter {
+  box-sizing: border-box !important;
+}
+
+.reset-button {
+  background-color: white;
+  color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  font-size: medium
+}
+
+.reset-button:hover {
+  color: white;
+  background-color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+}
+
+.reset-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.report-select {
+  max-width: 100% !important;
+  width: 100%;
+}
+@media screen and (min-width: 299px) and (max-width: 767px) {
+  .apply-button {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+    margin-left: 0px;
+  }
+
+
+  .reset-button {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+
+  }
+
+
+}
+@media screen and (min-width: 768px) and (max-width: 932px) {
+  .apply-button {
+    margin-left: 50px;
+  }
+
+
+}

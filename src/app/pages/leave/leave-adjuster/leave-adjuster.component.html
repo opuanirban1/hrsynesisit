@@ -1,0 +1,48 @@
+<div class="card">
+    <nb-card-header>
+      Leave Adjuster
+    </nb-card-header>
+    <div  aria-labelledby="headingThree" data-parent="#accordion">
+      <div class="card-body">
+        <div class="row report-filter">
+          <div class="col-md-6">
+            <div class="form-group" [formGroup]="leaveForm">
+              <input *ngIf="disableUserName == false" formControlName="employeeName" #autoInput
+                     nbInput type="text"
+                     (input)="onChange()" placeholder="Enter Employee Name" [nbAutocomplete]="auto" [(ngModel)]="selectedValue"
+                     fullWidth
+                     required />
+              <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+                <nb-option *ngFor="let option of filteredOptions | async" [value]="option?.name"
+                           (click)="storeNameAndID(option)">
+                  {{ option?.name }}
+                </nb-option>
+              </nb-autocomplete>
+            </div>
+          </div>
+
+
+          <div class="col-md-6">
+              <button class="btn apply-button" [disabled]="isApplyDisabled()" (click)="applySearchConfig()">Search
+              </button>
+              <button class="btn reset-button " (click)="onResetButtonClick()"
+              >Reset
+              </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container pb-3">
+        <h6 class="ml-4" *ngIf="isVisible">Leave Information</h6>
+        <ng2-smart-table *ngIf="isVisible" [settings]="settings" [source]="leaveBalanceAndSpend"></ng2-smart-table>
+    </div>
+    <div></div>
+    <div class="table-container pt-3">
+        <h6 class="ml-4" *ngIf="isVisibleAdjust">Leave Adjust Information</h6>
+        <ng2-smart-table *ngIf="isVisible" [settings]="settingsAdjust" [source]="allLeaveAdjust"></ng2-smart-table>
+    </div>
+  </div>
+
+
+

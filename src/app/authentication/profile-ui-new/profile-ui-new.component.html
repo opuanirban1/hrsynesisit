@@ -1,0 +1,1427 @@
+<div class="row">
+    <div class="col-sm-2">
+        <div class="col-sm-12 profileBox profileBoxHeight">
+            <img src="assets/images/female1.png" class="img-thumbnail profileImg">
+        </div>
+    </div>
+    <div class="col-sm-6 whiteBox tesxtStyle P-2">
+        <table class="infoTable">
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left" style="width: 40%;">Name</td>
+                <td class="proName txt-left">Nadia Sultana</td>
+            </tr>
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left">ID</td>
+                <td class="txtDarkColor txt-left">#10199</td>
+            </tr>
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left">Designation</td>
+                <td class="txtDarkColor txt-left">Junior UX Designer</td>
+            </tr>
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left">Team</td>
+                <td class="txtDarkColor txt-left">UX-eGovernment team</td>
+            </tr>
+            <tr>
+                <td class="txtLigthtColor infoTable txt-left">Department</td>
+                <td class="txtDarkColor txt-left">Software Development & Implementation</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="col-sm-4">
+        <div class="col-sm-12  whiteBox tesxtStyle P-2 profileBoxHeight2">
+            <table class="infoTable">
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left" style="width: 50%;">Joining Date</td>
+                    <td class="txtDarkColor txt-left">11-08-2024</td>
+                </tr>
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left">Employment Type</td>
+                    <td class="txtDarkColor txt-left">Full-Time</td>
+                </tr>
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left">Work Location</td>
+                    <td class="txtDarkColor txt-left">BDBL 2nd Floor</td>
+                </tr>
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left">Line Manager</td>
+                    <td class="txtDarkColor txt-left">Shihabul Islam Shajib</td>
+                </tr>
+                <tr>
+                    <td class="txtLigthtColor infoTable txt-left">Team</td>
+                    <td class="txtDarkColor txt-left">UX-eGovernment team</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+
+</div>
+
+
+
+
+<div class="row mt-20">
+    <div class="col-sm-12">
+        <button class="tabBtnCustom" (click)="tabPersonalEducationalInformationDiv()">Personal & Educational Information</button>
+        <button class="tabBtnCustom" (click)="tabWorkExperience()">Work Experience</button>
+        <button class="tabBtnCustom" (click)="tabWorkTrainingCertification()">Training & Certification</button>
+        <button class="tabBtnCustom" (click)="tabBank()">Bank</button>
+        <button class="tabBtnCustom" (click)="tabFamilyNominee()">Family & Nominee</button>
+    </div>
+ </div>
+
+<div class="row mt-20 rowsidePadding">
+    <div class="col-sm-12  whiteBox pb-2" *ngIf="visiblePersonalEducationalInformationDiv">
+        <h2>Personal, Contact, Verification & Educational Information</h2>
+        <div class="tabRow mt-20" *ngIf="personalInfoAddDiv">
+            <div class="d-flex justify-content-between bd-highlight">
+                <div class="p-2 bd-highlight">
+                    <img class="icoImgBG" src="assets/images/address-book 1.png">Personal Details
+                </div>
+                <div class="p-2 bd-highlight">
+                    <button type="button" (click)="openModalPersonalDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col mt-20" *ngIf="personalDetailsDiv">
+                <div class="col col-sm-12 table-responsive tabRow" >
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td ><img class="icoImgBG" src="assets/images/address-book 1.png"><span>Personal Details</span></td>
+                            <td class="txtEnd"><button (click)="openModalPersonalDetails()" type="button" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button></td>
+                        </tr>
+                    </table>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Employee Name</td>
+                            <td class="txtDarkColor">Nadia Sultana</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Father’s Name</td>
+                            <td class="txtDarkColor">Md. karim Uddin</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Mother's Name</td>
+                            <td class="txtDarkColor">Mustofa kulsum</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Date of birth</td>
+                            <td class="txtDarkColor">01-04-1995</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Birthplace</td>
+                            <td class="txtDarkColor">Upozila, Zila</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Blood Group</td>
+                            <td class="txtDarkColor">B+</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Gender</td>
+                            <td class="txtDarkColor">Female</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Religion</td>
+                            <td class="txtDarkColor">Islam</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Nationality</td>
+                            <td class="txtDarkColor">Bangladeshi</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Marital  Status</td>
+                            <td class="txtDarkColor">Unmarried</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Digital Signature</td>
+                            <td class="txtDarkColor"><img src="assets/images/address-book 1.png"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="col" *ngIf="contactverificationDiv">
+                <div class="col-sm-12 mt-20 table-responsive tabRow" *ngIf="contactDetailsDiv">
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td><img class="icoImgBG" src="assets/images/VectorContact.png"><span>Contact Details</span></td>
+                            <td class="txtEnd"><button type="button" (click)="openModalContactDetails()" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button></td>
+                        </tr>
+                    </table>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Phone Number</td>
+                            <td class="txtDarkColor">+880-017123456789</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Personal E-mail</td>
+                            <td class="txtDarkColor">nadiaatsynesisit.com</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Present address</td>
+                            <td class="txtDarkColor">36 Haji Camp, South Chittagong</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Permanent address</td>
+                            <td class="txtDarkColor">3 Barkat Road, North Town Dhaka</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-sm-12 mt-20 table-responsive tabRow" *ngIf="verificationDetailsDiv">
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td><img class="icoImgBG" src="assets/images/address-book-icon.png"><span>Verification</span></td>
+                            <td class="txtEnd">
+                                <button type="button" class="btn btn-outline-dark">View <img src="assets/images/eyeView.png"></button>
+                                <button type="button" (click)="openModalVerificationDetails()" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button>
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 40%;" class="txtLigthtColor">NID</td>
+                            <td class="txtDarkColor">***************</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Passport</td>
+                            <td class="txtDarkColor">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">E-Tin</td>
+                            <td class="txtDarkColor">*******************************</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-20 mb-20" *ngIf="educationDetailsDiv">
+            <div class="col-sm-12"><hr class="hrLine"></div>
+            <div class="col mt-20">
+                <div class="col-sm-12 table-responsive tabRow" >
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td><img class="icoImgBG" src="assets/images/VectorED.png"><span>Education Information</span></td>
+                            <td class="txtEnd"><button type="button" (click)="openModalEducationalDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><hr class="hrLine"></td>
+                        </tr>
+                    </table>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">NID</td>
+                            <td class="txtDarkColor">***************</td>
+                            <td class="txtEnd"><button type="button" (click)="openModalEducationalDetails()" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Level Of Education</td>
+                            <td class="txtDarkColor" colspan="2">Undergraduate</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Institution Name </td>
+                            <td class="txtDarkColor" colspan="2">BRAC University</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Subject/Major/Concentration</td>
+                            <td class="txtDarkColor" colspan="2">CSE</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Degree title</td>
+                            <td class="txtDarkColor" colspan="2">Bachelor of Science (Bsc.)</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Result Type</td>
+                            <td class="txtDarkColor" colspan="2">CGPA</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Current Result</td>
+                            <td class="txtDarkColor" colspan="2">CGPA 3.10 out of 4.00</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Starting Year</td>
+                            <td class="txtDarkColor" colspan="2">2016</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Passing Year</td>
+                            <td class="txtDarkColor" colspan="2">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Duration</td>
+                            <td class="txtDarkColor" colspan="2">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Achievements</td>
+                            <td class="txtDarkColor" colspan="2">Admission test scholarship, 1st year merit based scholarship, 3rd year merit based scholars</td>
+                        </tr>
+                    </table>
+                    <div class="col-sm-12"><hr class="hrLine"></div>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Level Of Education</td>
+                            <td class="txtDarkColor">HSC</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Institution Name</td>
+                            <td class="txtDarkColor">Birshrestha Noor Mohammad Public College</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Subject/Major/Concentration</td>
+                            <td class="txtDarkColor">Science</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Degree title</td>
+                            <td class="txtDarkColor">HSC</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Result Type</td>
+                            <td class="txtDarkColor">GPA</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Result</td>
+                            <td class="txtDarkColor">CGPA 5.00 out of 5.00</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Starting Year</td>
+                            <td class="txtDarkColor">2016</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Passing Year</td>
+                            <td class="txtDarkColor">2018</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Duration</td>
+                            <td class="txtDarkColor">02 years</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Achievements</td>
+                            <td class="txtDarkColor">-</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabRow mt-20" *ngIf="contactInfoAddDiv">
+            <div class="d-flex justify-content-between bd-highlight">
+                <div class="p-2 bd-highlight">
+                    <img class="icoImgBG" src="assets/images/VectorContact.png">Contact Details
+                </div>
+                <div class="p-2 bd-highlight">
+                    <button type="button" (click)="openModalContactDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="tabRow mt-20" *ngIf="verificationInfoAddDiv">
+            <div class="d-flex justify-content-between bd-highlight">
+                <div class="p-2 bd-highlight">
+                    <img class="icoImgBG" src="assets/images/address-book-icon.png">Verification Details
+                </div>
+                <div class="p-2 bd-highlight">
+                    <button type="button" (click)="openModalVerificationDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabRow mt-20 mb-30" *ngIf="educationalInfoAddDiv">
+            <div class="d-flex justify-content-between bd-highlight">
+                <div class="p-2 bd-highlight">
+                    <img class="icoImgBG" src="assets/images/VectorED.png">Educational Details
+                </div>
+                <div class="p-2 bd-highlight">
+                    <button type="button" (click)="openModalEducationalDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12 whiteBox pb-2" *ngIf="visibleWorkExperience">
+        <h2>Work Experience Information</h2>
+        <div class="tabRow mt-20 mb-30" *ngIf="workExprienceInfoAddDiv">
+            <div class="d-flex justify-content-between bd-highlight">
+                <div class="p-2 bd-highlight">
+                    <img class="icoImgBG" src="assets/images/workIcon.png">Work Experience
+                </div>
+                <div class="p-2 bd-highlight">
+                    <button type="button" (click)="openModalWorkExperienceDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-20 mb-20" *ngIf="workExperinceDetailsDiv">
+            <div class="col-sm-12"><hr class="hrLine"></div>
+            <div class="col mt-20">
+                <div class="col-sm-12 table-responsive tabRow mb-30" >
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td><img class="icoImgBG" src="assets/images/workIcon.png"><span>Work Experience Information</span></td>
+                            <td class="txtEnd"><button type="button" (click)="openModalWorkExperienceDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><hr class="hrLine"></td>
+                        </tr>
+                    </table>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Designation</td>
+                            <td class="txtDarkColor">Web Developer</td>
+                            <td class="txtEnd"><button type="button" (click)="openModalWorkExperienceDetails()" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Organization Name</td>
+                            <td class="txtDarkColor" colspan="2">ABC Teach ltd.</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Department </td>
+                            <td class="txtDarkColor" colspan="2">Software Development & Implementation</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Job Type</td>
+                            <td class="txtDarkColor" colspan="2">Full - Time</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Date of Joining</td>
+                            <td class="txtDarkColor" colspan="2">B06-07-2016</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Date of Departure</td>
+                            <td class="txtDarkColor" colspan="2">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Duration</td>
+                            <td class="txtDarkColor" colspan="2">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Office Address</td>
+                            <td class="txtDarkColor" colspan="2">12 Karwan Bazar, Dhaka</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Office Website Link</td>
+                            <td class="txtDarkColor" colspan="2">www.google.com</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Duration</td>
+                            <td class="txtDarkColor" colspan="2">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Responsibilities</td>
+                            <td class="txtDarkColor" colspan="2">
+                                <ul>
+                                    <li>Website Development: Build and maintain websites using coding languages like HTML, CSS, JavaScript, and others.</li>
+                                    <li>Responsive Design: Ensure websites work smoothly on various devices (mobile, tablet, desktop).</li>
+                                    <li>Frontend and Backend Development: Develop user interfaces (frontend) and manage server-side logic (backend).</li>
+                                    <li> Website Maintenance: Regularly update and maintain website functionality, security, and performance.</li>
+                                    <li> Testing and Debugging: Test websites for errors and fix bugs.</li>
+                                    <li> SEO Optimization: Implement strategies to make websites search engine friendly.</li>
+                                    <li> Collaboration: Work with designers, content creators, and other team members to deliver a cohesive product.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="col-sm-12"><hr class="hrLine"></div>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Designation</td>
+                            <td class="txtDarkColor">Web Developer</td>
+                            <td class="txtEnd"><button type="button" (click)="openModalWorkExperienceDetails()" class="btn btn-outline-dark">Edit<img src="assets/images/editIcon.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Organization Name</td>
+                            <td class="txtDarkColor" colspan="2">ABC Teach ltd.</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Department </td>
+                            <td class="txtDarkColor" colspan="2">Software Development & Implementation</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Job Type</td>
+                            <td class="txtDarkColor" colspan="2">Full - Time</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Date of Joining</td>
+                            <td class="txtDarkColor" colspan="2">B06-07-2016</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Date of Departure</td>
+                            <td class="txtDarkColor" colspan="2">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Duration</td>
+                            <td class="txtDarkColor" colspan="2">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Office Address</td>
+                            <td class="txtDarkColor" colspan="2">12 Karwan Bazar, Dhaka</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Office Website Link</td>
+                            <td class="txtDarkColor" colspan="2">www.google.com</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Duration</td>
+                            <td class="txtDarkColor" colspan="2">-</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Responsibilities</td>
+                            <td class="txtDarkColor" colspan="2">
+                                <ul>
+                                    <li>Website Development: Build and maintain websites using coding languages like HTML, CSS, JavaScript, and others.</li>
+                                    <li>Responsive Design: Ensure websites work smoothly on various devices (mobile, tablet, desktop).</li>
+                                    <li>Frontend and Backend Development: Develop user interfaces (frontend) and manage server-side logic (backend).</li>
+                                    <li> Website Maintenance: Regularly update and maintain website functionality, security, and performance.</li>
+                                    <li> Testing and Debugging: Test websites for errors and fix bugs.</li>
+                                    <li> SEO Optimization: Implement strategies to make websites search engine friendly.</li>
+                                    <li> Collaboration: Work with designers, content creators, and other team members to deliver a cohesive product.</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12" *ngIf="visibleTrainingCertification" style="padding-left: 0; padding-right: 0;">
+        <div class="col-sm-12 whiteBox pb-2" >
+            <h2>Training & Certification</h2>
+            <div class="tabRow mt-20 mb-30" *ngIf="trainingInfoAddDiv">
+                <div class="d-flex justify-content-between bd-highlight">
+                    <div class="p-2 bd-highlight">
+                        <img class="icoImgBG" src="assets/images/tainingIcon.png">Training Details
+                    </div>
+                    <div class="p-2 bd-highlight">
+                        <button type="button" (click)="openModalTrainingDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabRow mt-20 mb-30" *ngIf="certificateInfoAddDiv">
+                <div class="d-flex justify-content-between bd-highlight">
+                    <div class="p-2 bd-highlight">
+                        <img class="icoImgBG" src="assets/images/certificateIcon.png">Certificate Details
+                    </div>
+                    <div class="p-2 bd-highlight">
+                        <button type="button" (click)="openModalCertificateDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-20 mb-20" *ngIf="trainingDetailsDiv">
+                <div class="col-sm-12"><hr class="hrLine"></div>
+                <div class="col mt-20">
+                    <div class="col-sm-12 table-responsive tabRow mb-30" >
+                        <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                            <tr>
+                                <td><img class="icoImgBG" src="assets/images/tainingIcon.png"><span>Training Information</span></td>
+                                <td class="txtEnd"><button type="button" (click)="openModalTrainingDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><hr class="hrLine"></td>
+                            </tr>
+                        </table>
+                        <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                            <tr>
+                                <td style="width: 30%;" class="txtLigthtColor">Training Title</td>
+                                <td class="txtDarkColor">Professional Certificate on Social media marketing </td>
+                                <td class="txtEnd"><button type="button" (click)="openModalTrainingDetails()" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button></td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Institute Name</td>
+                                <td class="txtDarkColor" colspan="2">Google professional training</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Certfication Number</td>
+                                <td class="txtDarkColor" colspan="2">122345678</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Year of held</td>
+                                <td class="txtDarkColor" colspan="2">2020</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Duration</td>
+                                <td class="txtDarkColor" colspan="2">2 years</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Certificate</td>
+                                <td class="txtDarkColor" colspan="2"><img src="assets/images/certificateIcon.png"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabRow mt-20 mb-30 ol-sm-12 whiteBox pb-2" *ngIf="certificateDetailsMainDiv">
+            <div class="col-md-12" *ngIf="certificateInfoAddDivTow">
+                <div class="d-flex justify-content-between bd-highlight">
+                    <div class="p-2 bd-highlight">
+                        <img class="icoImgBG" src="assets/images/certificateIcon.png">Certificate Details
+                    </div>
+                    <div class="p-2 bd-highlight">
+                        <button type="button" (click)="openModalCertificateDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                    </div>
+                </div>
+             </div>
+
+             <div class="col-sm-12 mt-20 mb-20" *ngIf="certificateDetailsDiv">
+                <div class="col mt-20">
+                    <div class="col-sm-12 table-responsive tabRow mb-30" >
+                        <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                            <tr>
+                                <td><img class="icoImgBG" src="assets/images/certificateIcon.png"><span>Certificate Information</span></td>
+                                <td class="txtEnd"><button type="button" (click)="openModalCertificateDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><hr class="hrLine"></td>
+                            </tr>
+                        </table>
+                        <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                            <tr>
+                                <td style="width: 30%;" class="txtLigthtColor">Certification Title</td>
+                                <td class="txtDarkColor">Professional Certificate on Social media marketing</td>
+                                <td class="txtEnd"><button type="button" (click)="openModalCertificateDetails()" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button></td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Institute Name</td>
+                                <td class="txtDarkColor" colspan="2">Google professional training</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Certfication Number</td>
+                                <td class="txtDarkColor" colspan="2">122345678</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Year of held</td>
+                                <td class="txtDarkColor" colspan="2">2020</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Duration</td>
+                                <td class="txtDarkColor" colspan="2">2 years</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Certificate</td>
+                                <td class="txtDarkColor" colspan="2"><img src="assets/images/certificateIcon.png"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="col-sm-12  whiteBox pb-2" *ngIf="visibleBank">
+        <h2>Bank & Nominee Inforfation</h2>
+        <div class="tabRow mt-20 mb-20" *ngIf="bankInfoAddDiv">
+            <div class="d-flex justify-content-between bd-highlight">
+                <div class="p-2 bd-highlight">
+                    <img class="icoImgBG" src="assets/images/bankIcon.png">Bank Account Informatoin
+                </div>
+                <div class="p-2 bd-highlight">
+                    <button type="button" (click)="openModalBankDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-20 mb-20" *ngIf="bankInfoDetailsDiv">
+            <div class="col-sm-12"><hr class="hrLine"></div>
+            <div class="col mt-20">
+                <div class="col-sm-12 table-responsive tabRow mb-30" >
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td><img class="icoImgBG" src="assets/images/bankIcon.png"><span>Bank Informatoin</span></td>
+                            <td class="txtEnd"><button type="button" (click)="openModalBankDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><hr class="hrLine"></td>
+                        </tr>
+                    </table>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Bank Name</td>
+                            <td class="txtDarkColor">Brac Bank</td>
+                            <td class="txtEnd"><button type="button" (click)="openModalBankDetails()" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Branch Name</td>
+                            <td class="txtDarkColor" colspan="2">Karwan Bazar Branch</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Account Number</td>
+                            <td class="txtDarkColor" colspan="2">9876543245678908765</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Account Name</td>
+                            <td class="txtDarkColor" colspan="2">Nadia Sultana</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Routing Number</td>
+                            <td class="txtDarkColor" colspan="2">234567898765</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12  whiteBox pb-2" *ngIf="visibleFamilyNominee">
+        <h2>Family & Nominee Information</h2>
+        <div class="tabRow mt-20 mb-20" *ngIf="familyAndnomineeInfoAddDiv">
+            <div class="d-flex justify-content-between bd-highlight">
+                <div class="p-2 bd-highlight">
+                    <img class="icoImgBG" src="assets/images/familyIcon.png">Family & Nominee Information
+                </div>
+                <div class="p-2 bd-highlight">
+                    <button type="button" (click)="openModalFamilyandNomineeDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-20 mb-20" *ngIf="familyAndnomineeInfoDetailsDiv">
+            <div class="col-sm-12"><hr class="hrLine"></div>
+            <div class="col mt-20">
+                <div class="col-sm-12 table-responsive tabRow mb-30" >
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td><img class="icoImgBG" src="assets/images/familyIcon.png"><span>Family & Nominee Information</span></td>
+                            <td class="txtEnd"><button type="button" (click)="openModalFamilyandNomineeDetails()" class="btn btn-outline-dark">Add  <img  src="assets/images/VectorAdd.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><hr class="hrLine"></td>
+                        </tr>
+                    </table>
+                    <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                        <tr>
+                            <td style="width: 30%;" class="txtLigthtColor">Nominee Name</td>
+                            <td class="txtDarkColor">Rumki begum</td>
+                            <td class="txtEnd"><button type="button" (click)="openModalFamilyandNomineeDetails()" class="btn btn-outline-dark">Edit <img src="assets/images/editIcon.png"></button></td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Phone Number</td>
+                            <td class="txtDarkColor" colspan="2">01234598765</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">NID Number</td>
+                            <td class="txtDarkColor" colspan="2">9876543245678908765</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Date of Birth</td>
+                            <td class="txtDarkColor" colspan="2">08-07-1993</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Relation</td>
+                            <td class="txtDarkColor" colspan="2">Sister</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Present Address</td>
+                            <td class="txtDarkColor" colspan="2">20/4 Wari, Dhaka</td>
+                        </tr>
+                        <tr>
+                            <td class="txtLigthtColor">Relation</td>
+                            <td class="txtDarkColor" colspan="2">20/4 Wari, Dhaka</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="modal  fade" tabindex="-1" [ngClass]="{'show': isModalOpenPersonalDetails, 'fade': true}" [style.display]="isModalOpenPersonalDetails ? 'block' : 'none'" (click)="closeModalPersonalDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Personal Information</h6>
+          <button type="button" class="close" (click)="closeModalPersonalDetails()">
+            <span>&times;</span>
+          </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-group">
+                    <label>Employee Name<span>*</span></label>
+                    <input type="text" class="form-control" readonly>
+                  </div>
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label >Father’s Name<span>*</span></label>
+                    <input type="text" class="form-control" >
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label >Mother’s Name<span>*</span></label>
+                    <input type="text" class="form-control" >
+                  </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-3">
+                      <label >Date of Birth*</label>
+                      <input type="date" class="form-control" >
+                    </div>
+                    <div class="form-group col-md-3">
+                      <label>Birthplace*</label>
+                      <select class="form-control">
+                        <option value=""></option>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label >Blood Group*</label>
+                        <select class="form-control">
+                            <option value=""></option>
+                          </select>
+                      </div>
+                      <div class="form-group col-md-3">
+                        <label >Gender*</label>
+                        <select class="form-control">
+                            <option value=""></option>
+                          </select>
+                      </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                      <label >Religion*</label>
+                      <input type="date" class="form-control" >
+                    </div>
+                    <div class="form-group col-md-4">
+                      <label>Nationality<span>*</span></label>
+                      <select class="form-control">
+                        <option value=""></option>
+                      </select>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label >Marital Status<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                          </select>
+                      </div>
+                 </div>
+                 <div class="form-group">
+                    <label>Digital Signature<span>*</span></label>
+                    <input type="file" class="form-control">
+                  </div>
+              </form>
+
+        </div>
+        <hr class="hrLine3 mb-20">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalPersonalDetails()">Cancel</button>
+          <button type="button" (click)="savePersonalInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+</div>
+
+
+
+  <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenContactDetails, 'fade': true}" [style.display]="isModalOpenContactDetails ? 'block' : 'none'" (click)="closeModalContactDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+            <h6 class="modal-title">Contact Information</h6>
+            <button type="button" class="close" (click)="closeModalContactDetails()">
+                <span>&times;</span>
+            </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Phone Number<span>*</span></label>
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Personal E-mail<span>*</span></label>
+                        <input type="text" class="form-control" >
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Official Phone Number</label>
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Work Location<span>*</span></label>
+                        <input type="text" class="form-control" >
+                    </div>
+                </div>
+                <h6 class="modal-title">Present Address</h6>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>House & Road Number<span>*</span></label>
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Ward/Union*</label>
+                        <input type="text" class="form-control" >
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Village/Area/Moholla<span>*</span></label>
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Division<span>*</span></label>
+                        <input type="text" class="form-control" >
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>District<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Upazilla/P.s<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Post Office<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Pose Code<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <h6 class="innerTitle">Permanent address same as present address?</h6>
+                <div class="btn-group btn-group-toggle mt-10" data-toggle="buttons">
+                    <label class="p-2">
+                      <input type="radio" (click)="permanentAddressDivHide()" name="options" id="option1"> Yes
+                    </label>
+                    <label class="p-2">
+                      <input type="radio" (click)="permanentAddressDivShow()" name="options" id="option2"> No
+                    </label>
+                  </div>
+                  <div *ngIf="permanentAddressDiv">
+                    <h6 class="modal-title">Permanent Address</h6>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>House & Road Number<span>*</span></label>
+                            <input type="text" class="form-control" >
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Ward/Union<span>*</span></label>
+                            <input type="text" class="form-control" >
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Village/Area/Moholla<span>*</span></label>
+                            <input type="text" class="form-control" >
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Division<span>*</span></label>
+                            <input type="text" class="form-control" >
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>District<span>*</span></label>
+                            <select class="form-control">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Upazilla/P.s<span>*</span></label>
+                            <select class="form-control">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Post Office<span>*</span></label>
+                            <select class="form-control">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Pose Code<span>*</span></label>
+                            <select class="form-control">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr class="hrLine3 mb-20">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalContactDetails()">Cancel</button>
+          <button type="button" (click)="saveContactInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenVerificationDetails, 'fade': true}" [style.display]="isModalOpenVerificationDetails ? 'block' : 'none'" (click)="closeModalVerificationDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Verification Information</h6>
+          <button type="button" class="close" (click)="closeModalVerificationDetails()">
+            <span>&times;</span>
+          </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>NID<span>*</span></label>
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>E-Tin</label>
+                        <input type="text" class="form-control" >
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Passport</label>
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Tax Circle</label>
+                        <input type="text" class="form-control" >
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr class="hrLine3 mb-20">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalVerificationDetails()">Cancel</button>
+          <button type="button" (click)="saveVerificationInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenEducationalDetails, 'fade': true}" [style.display]="isModalOpenEducationalDetails ? 'block' : 'none'" (click)="closeModalEducationalDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Educational Information</h6>
+          <button type="button" class="close" (click)="closeModalEducationalDetails()">
+            <span>&times;</span>
+          </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Level of Education<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Institution Name <span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Subject/Major/Concentration<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Degree Title<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Result Type<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Current Result<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label class="p-2">
+                            <input type="checkbox" name="options" id="option2"> is Currently Studying?
+                          </label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Starting Year<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Passing Year<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Duration<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Achievments<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr class="hrLine3">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalEducationalDetails()">Cancel</button>
+          <button type="button" (click)="saveEducationalInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenWorkExperienceDetails, 'fade': true}" [style.display]="isModalOpenWorkExperienceDetails ? 'block' : 'none'" (click)="closeModalWorkExperienceDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Work Experience Information</h6>
+          <button type="button" class="close" (click)="closeModalWorkExperienceDetails()">
+            <span>&times;</span>
+          </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Organization Name<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Department<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Designation<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Job Type*<span>*</span></label>
+                        <select class="form-control" name="" id=""><option value=""></option></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Office Address<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Company Website Link</label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label class="p-2">
+                            <input type="checkbox" name="options" id="option2"> Is Nominee?
+                          </label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label>Family Member Name*<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Phone Number<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>NID Number<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Date of Birth<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Relationship<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr class="hrLine3">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalWorkExperienceDetails()">Cancel</button>
+          <button type="button" (click)="saveWorkExperienceInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenTrainingDetails, 'fade': true}" [style.display]="isModalOpenTrainingDetails ? 'block' : 'none'" (click)="closeModalTrainingDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Training Information</h6>
+          <button type="button" class="close" (click)="closeModalTrainingDetails()">
+            <span>&times;</span>
+          </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Training Title<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Institute name<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Training Number<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Year of held*<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Duration<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Certificate</label>
+                        <input type="file" class="form-control">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr class="hrLine3">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalTrainingDetails()">Cancel</button>
+          <button type="button" (click)="saveTrainingInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenCertificateDetails, 'fade': true}" [style.display]="isModalOpenCertificateDetails ? 'block' : 'none'" (click)="closeModalCertificateDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Certificate Information</h6>
+          <button type="button" class="close" (click)="closeModalCertificateDetails()">
+            <span>&times;</span>
+          </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Certification Title<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Institute Name<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Certification Number*<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Year of held<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Duration<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Certificate*</label>
+                        <input type="file" class="form-control">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr class="hrLine3">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalCertificateDetails()">Cancel</button>
+          <button type="button" (click)="saveCertificateInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenBankDetails, 'fade': true}" [style.display]="isModalOpenBankDetails ? 'block' : 'none'" (click)="closeModalBankDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Bank Information Details</h6>
+          <button type="button" class="close" (click)="closeModalBankDetails()">
+            <span>&times;</span>
+          </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label>Bank Name<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Bank Account No<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Bank Account Name<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Branch Name<span>*</span></label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Routing Number<span>*</span></label>
+                        <input type="file" class="form-control">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr class="hrLine3">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalBankDetails()">Cancel</button>
+          <button type="button" (click)="saveBankInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenFamilyandNomineeDetails, 'fade': true}" [style.display]="isModalOpenFamilyandNomineeDetails ? 'block' : 'none'" (click)="closeModalFamilyandNomineeDetails()">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" (click)="$event.stopPropagation()" >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Family & Nominee Information Details</h6>
+          <button type="button" class="close" (click)="closeModalFamilyandNomineeDetails()">
+            <span>&times;</span>
+          </button>
+        </div>
+        <hr class="hrLine2">
+        <div class="modal-body mt-20">
+            <form>
+                <div class="form-row">
+                    <div class="form-check form-check-inline col-md-12">
+                        <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1">
+                        <label class="form-check-label" for="inlineCheckbox1">Is Nominee?</label>
+                      </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label>Family Member Name<span>*</span></label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Phone Number<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>NID Number<span>*</span></label>
+                        <select class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Date of Birth<span>*</span></label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Relationship*</label>
+                        <input type="file" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Present Address<span>*</span></label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Permanent Address*</label>
+                        <input type="file" class="form-control">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <hr class="hrLine3">
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="closeModalFamilyandNomineeDetails()">Cancel</button>
+          <button type="button" (click)="saveFamilyandNomineeInfoButton()" class="modalsaveBtnCustom">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+

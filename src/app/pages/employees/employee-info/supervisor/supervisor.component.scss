@@ -1,0 +1,10 @@
+/* You can add these styles to your global styles.css or component-specific CSS */
+.options-container {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping to the next line if the container overflows */
+}
+
+/* Optionally, you can add spacing between the nb-option elements */
+nb-option {
+  margin-right: 10px; /* Adjust the value as needed */
+}

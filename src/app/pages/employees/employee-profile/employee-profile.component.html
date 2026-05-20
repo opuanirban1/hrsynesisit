@@ -1,0 +1,159 @@
+<nb-card>
+  <nb-card-header>
+
+    <img style="margin-bottom: 10px; border-radius: 2rem;" *ngIf="employeeProfilePicture" [src]="employeeProfilePicture"
+         width="180"
+         height="200"
+         alt="">
+
+
+    <nb-user size="giant" name={{profile?.fullName}} title={{profile?.designation?.longName}}>
+
+    </nb-user>
+    <div *ngIf="employeeCV" class="col-6" style="margin-left: 4.4rem;">
+      <div class="row">
+        <div class="cv" (click)="downloadCV()">{{employeeCVName}}</div>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="row">
+      <div [hidden]="!description" class="col-lg-12">
+        <h5>
+          <nb-icon icon="bulb"></nb-icon>
+          Job Description
+        </h5>
+        <nb-card>
+          <nb-card-body>
+            <div class="row">
+              <p>{{description}}</p>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </div>
+      <div class="col-lg-12">
+        <h5>
+          <nb-icon icon="file-text"></nb-icon>
+          Basic Information
+        </h5>
+      </div>
+      <div class="col-lg-12">
+        <nb-card>
+          <nb-card-body>
+            <div class="row">
+              <div class="col-md-6">
+                <label for="Employee ID">
+                  <strong>Employee ID : {{profile?.id}}</strong>
+                </label> <br>
+                <label for="Official Email">Official Email : {{profile?.officialEmail}}</label> <br>
+                <label for="Personal Email">Personal Email : {{profile?.personalEmail}}</label> <br>
+                <label for="Phone">Phone : {{profile?.phoneNumber}}</label> <br>
+                <label for="Present Address">Present Address : {{preserntAddress}}</label> <br>
+                <label for="Permanent Address">Permanent Address : {{permanentAddress}}</label>
+                <br>
+                <label for="Nationality">Nationality : {{profile?.nationality}}</label> <br>
+              </div>
+              <div class="col-md-6">
+                <label for="Employee Nid">National ID : {{profile?.identificationNo}}</label> <br>
+                <label for="Blood Group">Blood Group : {{profile?.bloodGroup}}</label> <br>
+                <label for="Religion">Religion : {{profile?.religion}}</label> <br>
+                <label for="Employee Type Id">Employment Type: {{profile?.employeeType}}</label> <br>
+                <label for="Department">Department : {{profile?.department?.longName}}</label> <br>
+                <label for="JoiningDate">JoiningDate : {{profile?.joiningDate}}</label> <br>
+              </div>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      <div class="col-lg-12">
+        <h5>
+          <nb-icon icon="briefcase"></nb-icon>
+          Experiences
+        </h5>
+      </div>
+      <div class="col-lg-12" *ngFor="let e of experiences">
+        <nb-card class="profile-card">
+          <nb-card-body>
+            <div class="row">
+              <div class="col-sm-6">
+                <label for="Organization">Organization : {{e?.organization}}</label> <br>
+                <label for="Departure Date">Departure Date : {{e?.departureDate}}</label> <br>
+              </div>
+              <div class="col-sm-6">
+                <label for="Designation">Designation : {{e?.designation}}</label> <br>
+                <label for="Joining Date">Joining Date : {{e?.joiningDate}}</label> <br>
+              </div>
+              <div class="col-sm-12">
+                <label for="Address">Address : {{e?.address}}</label> <br>
+                <label for="Job Responsibilites">Responsibilites : {{e?.responsibilities}}</label> <br>
+              </div>
+            </div>
+
+
+          </nb-card-body>
+        </nb-card>
+      </div>
+      <div class="col-lg-12">
+        <h5>
+          <nb-icon icon="book-open"></nb-icon>
+          Educations
+        </h5>
+      </div>
+      <div class="col-lg-12" *ngFor="let e of educations">
+        <nb-card class="profile-card">
+          <nb-card-body>
+            <div class="row">
+              <div class="col-sm-6">
+                <label for="Level">Level : {{e?.level}}</label> <br>
+                <label for="Subject">Subject: {{e?.subject}}</label> <br>
+                <label for="Result Type">Result Type: {{e?.resultType}}</label> <br>
+              </div>
+              <div class="col-sm-6">
+                <label for="Institute">Institute: {{e?.institute}}</label> <br>
+                <label for="Passing Year">Passing Year: {{e?.passingYear}}</label> <br>
+                <label for="Result">Result: {{e?.result}}</label> <br>
+              </div>
+            </div>
+
+
+          </nb-card-body>
+        </nb-card>
+      </div>
+      <div class="col-lg-12">
+        <h5>
+          <nb-icon icon="credit-card"></nb-icon>
+          Salary Information
+        </h5>
+      </div>
+      <div class="col-lg-12">
+        <nb-card>
+          <nb-card-body>
+            <div class="row">
+              <div class="col-md-6">
+                <label for="Permanent Date">Permanent Date : {{salaryInfo?.permanentDate}}</label> <br>
+                <label for="Service Status">Service Status: {{salaryInfo?.serviceStatus}}</label> <br>
+                <label for="Location">Job Location : {{salaryInfo?.jobLocation}}</label> <br>
+                <label for="In Time">In Time : {{salaryInfo?.inTime}}</label> <br>
+                <label for="Out Time">Out Time : {{salaryInfo?.outTime}}</label> <br>
+              </div>
+              <div class="col-md-6">
+                <label for="Salary Unit">Salary Unit: {{salaryInfo?.salaryUnit}}</label> <br>
+                <label for="Salary Grade">Salary Grade : {{salaryInfo?.salaryGrade}}</label> <br>
+                <label for="Basic Salary">Basic Salary : {{salaryInfo?.basicSalary}}</label> <br>
+                <label for="Gross Salary">Gross Salary : {{salaryInfo?.grossSalary}}</label> <br>
+                <!--                <label for="Departure Date">Departure Date : {{salaryInfo.departureDate}}</label> <br>-->
+
+              </div>
+
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+
+    </div>
+
+
+  </nb-card-body>
+</nb-card>

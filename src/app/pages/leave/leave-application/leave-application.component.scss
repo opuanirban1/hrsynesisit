@@ -1,0 +1,135 @@
+nb-card-body {
+    overflow: visible;
+    padding-top: 0;
+
+    > * {
+      margin-top: 1rem;
+    }
+}
+
+.earned-leave {
+    // background-color: rgb(138, 243, 234);
+    // display: block;
+    margin: 20%;
+    margin-bottom: 0;
+    // padding:5%;
+}
+.alert-message p{
+  color: red;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.required {
+  color: red;
+  margin-left: 3px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.alert-message p {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
+.is-invalid {
+  border-color: red;
+}
+
+.form-group.row {
+  margin-bottom: 1rem;
+}
+
+.form-group.row label {
+  margin-bottom: 0.5rem;
+}
+
+textarea.form-control {
+  padding: 0.75rem;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.info-icon {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: #3366ff;
+}
+
+.modal {
+  background: rgba(0,0,0,0.8);
+}
+
+.alternative-details {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  background-color: transparent;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem;
+  vertical-align: top;
+  border-top: 1px solid #dee2e6;
+}
+
+.table thead th {
+  vertical-align: bottom;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.no-records {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.modal-dialog {
+  max-width: 600px;
+}
+
+.modal-footer {
+  flex-direction: column;
+}
+
+.note-text {
+  color: #dc3545;
+  font-size: 12px;
+  margin-bottom: 10px;
+  text-align: left;
+  font-style: italic;
+}
+.note-text-black {
+  color: #000000;
+  font-size: 8px;
+ 
+  font-style: italic;
+}
+
+.btn-default {
+  transition: all 0.3s ease;
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: white;
+  
+  &:hover {
+    background-color: white;
+    border-color: #dc3545;
+    color: #dc3545;
+  }
+}

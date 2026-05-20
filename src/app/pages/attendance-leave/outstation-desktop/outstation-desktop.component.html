@@ -1,0 +1,182 @@
+<div class="container plr-0" *ngIf="!isLoadingLocation && locationEnabled && !locationBlocked">
+  <div class="d-flex bd-highlight mb-3">
+    <div class="p-2 flex-grow-1">
+      <h3 class="page-title">Outstation Request</h3>
+    </div>
+    <div class="p-2 bd-highlight">
+      <button nbButton status="basic" (click)="goBack()">
+        <nb-icon icon="arrow-back-outline"></nb-icon>
+        Back
+      </button>
+    </div>
+  </div>
+
+  <div class="outstation-content-wrapper">
+    <div class="map-section" *ngIf="currentLatitude && currentLongitude">
+      <nb-card class="map-card">
+        <nb-card-header>
+          <h4>Current Location</h4>
+        </nb-card-header>
+        <nb-card-body>
+          <div id="locationMap" class="location-map"></div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+
+    <div class="form-section">
+      <nb-card>
+        <nb-card-body>
+          <form>
+            <div class="form-group mb-3">
+              <label class="form-label">Office Name <span class="required">*</span></label>
+              <nb-select
+                fullWidth
+                [(ngModel)]="selectedOffice"
+                name="office"
+                placeholder="Select Office"
+                [required]="true">
+                <nb-option *ngFor="let office of officeNames" [value]="office">
+                  {{ office }}
+                </nb-option>
+              </nb-select>
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="form-label">Time Selection <span class="required">*</span></label>
+              <div class="time-buttons-container">
+                <button
+                  type="button"
+                  nbButton
+                  status="success"
+                  (click)="setStartTime()"
+                  [disabled]="startTimeDisabled"
+                  class="time-button">
+                  <nb-icon icon="clock-outline"></nb-icon>
+                  Start Time
+                </button>
+                <button
+                  type="button"
+                  nbButton
+                  status="info"
+                  (click)="setEndTime()"
+                  [disabled]="endTimeDisabled"
+                  class="time-button">
+                  <nb-icon icon="clock-outline"></nb-icon>
+                  End Time
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group mb-3" *ngIf="startTime || endTime">
+              <label class="form-label">Set Times</label>
+              <div class="time-display-container">
+                <div class="time-display-item" *ngIf="startTime">
+                  <span class="time-label">Start Time:</span>
+                  <span class="time-value">{{ startTime }}</span>
+                </div>
+                <div class="time-display-item" *ngIf="endTime">
+                  <span class="time-label">End Time:</span>
+                  <span class="time-value">{{ endTime }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                nbButton
+                status="primary"
+                (click)="onSubmit()"
+                [disabled]="!selectedOffice || (!startTime && !endTime) || isLoadingLocation">
+                Submit
+              </button>
+              <button
+                type="button"
+                nbButton
+                status="basic"
+                (click)="goBack()"
+                style="margin-left: 10px;">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+</div>
+
+<div class="container plr-0" *ngIf="isLoadingLocation">
+  <div class="loading-container">
+    <p class="loading-text">Getting your location...</p>
+    <p class="loading-subtext" *ngIf="locationStatus">{{ locationStatus }}</p>
+    <p class="loading-subtext" *ngIf="!locationStatus">Please allow location access when prompted by your browser</p>
+    <div class="loading-spinner">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container plr-0" *ngIf="!isLoadingLocation && locationBlocked">
+  <div class="location-blocked-container">
+    <div class="blocked-content">
+      <div class="blocked-icon">
+        <nb-icon icon="navigation-2-outline" pack="eva" style="font-size: 4rem; color: #ff3d71;"></nb-icon>
+      </div>
+      <h3 class="blocked-title">Location Access Required</h3>
+      <p class="blocked-message">{{ locationError }}</p>
+
+      <div class="location-instructions">
+        <h5>How to enable location access:</h5>
+        <ol>
+          <li>Click the location icon (📍) in your browser's address bar</li>
+          <li>Select "Allow" or "Always allow" for this site</li>
+          <li>Click "Try Again" below to refresh location access</li>
+        </ol>
+
+        <div class="browser-help" style="margin-top: 15px; font-size: 0.85em; color: #666;">
+          <strong>Alternative:</strong> Go to browser settings and enable location for this website.<br>
+          • Chrome: Settings → Privacy → Site settings → Location<br>
+          • Firefox: Settings → Privacy & Security → Permissions → Location<br>
+          • Edge: Settings → Cookies and site permissions → Location
+        </div>
+      </div>
+
+      <div class="blocked-actions">
+        <button nbButton status="primary" (click)="retryLocationAccess()">
+          <nb-icon icon="refresh-outline"></nb-icon>
+          Try Again
+        </button>
+        <button nbButton status="basic" (click)="goBack()" style="margin-left: 10px;">
+          <nb-icon icon="arrow-back-outline"></nb-icon>
+          Go Back
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container plr-0" *ngIf="!isLoadingLocation && !locationEnabled && !locationBlocked && locationError">
+  <div class="location-error-container">
+    <div class="error-content">
+      <div class="error-icon">
+        <nb-icon icon="alert-triangle-outline" pack="eva" style="font-size: 4rem; color: #ffaa00;"></nb-icon>
+      </div>
+      <h3 class="error-title">Location Error</h3>
+      <p class="error-message">{{ locationError }}</p>
+
+      <div class="error-actions">
+        <button nbButton status="primary" (click)="retryLocationAccess()">
+          <nb-icon icon="refresh-outline"></nb-icon>
+          Try Again
+        </button>
+        <button nbButton status="basic" (click)="goBack()" style="margin-left: 10px;">
+          <nb-icon icon="arrow-back-outline"></nb-icon>
+          Go Back
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

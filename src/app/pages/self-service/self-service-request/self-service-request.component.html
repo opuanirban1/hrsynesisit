@@ -1,0 +1,161 @@
+<!--<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpen, 'fade': true}"-->
+<!--     [style.display]="isModalOpen ? 'block' : 'none'" >-->
+<!--  <div class="modal-dialog" style="width: 85%!important;" (click)="$event.stopPropagation()">-->
+<div class="modal-content">
+  <div class="modal-body">
+
+    <div class="d-flex">
+      <div class="p-2 flex-fill">
+        <form [formGroup]="saveSelfServiceRequestFrom">
+          <div class="row modalBodyAreaa">
+            <!--            <div class="col-md-6">-->
+            <!--              <div class="row modalBodyAreaa">-->
+            <!--          <div class="col-sm-12">Select Leave Duration</div>-->
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label>Application Type</label><span class="text-danger">*</span>
+                <nb-select fullWidth formControlName="selfServiceApplicationType"
+                           placeholder="Select Self Service Application Type" required
+                           (selectedChange)="getSelfServiceRequiredFields($event)">
+                  <nb-option [value]="'Employment_Certificate'">{{ "Employment Certificate" }}</nb-option>
+                  <nb-option [value]="'No_Objection_Certificate'">{{ "No Objection Certificate" }}</nb-option>
+                  <!--<nb-option [value]="'Resignation_Letter'">{{ "Resignation Letter" }}</nb-option>-->
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.fatherName">
+              <div class="form-group">
+                <label>Father Name</label><span class="text-danger">*</span>
+                <input type="text" formControlName="fatherName" class="form-control">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.motherName">
+              <div class="form-group">
+                <label>Mother Name</label><span class="text-danger">*</span>
+                <input type="text" formControlName="motherName" class="form-control">
+              </div>
+            </div>
+
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.organization">
+              <!--              <div class="form-group">-->
+              <label>Organization</label><span class="text-danger">*</span>
+              <!--                <input type="text" class="form-control" formControlName="organization">-->
+              <!--              </div>-->
+              <nb-select fullWidth formControlName="organization" placeholder="Select Organization" required>
+                <nb-option [value]="'Synesis_It'">{{ "Synesis IT PLC." }}</nb-option>
+                <nb-option [value]="'Tender_Bazar'">{{ "Tender Bazar" }}</nb-option>
+              </nb-select>
+            </div>
+
+            <!--              </div>-->
+            <!--            </div>-->
+            <!--            <div class="col-md-6">-->
+            <!--              <div class="row modalBodyAreaa">-->
+            <!--          <div class="col-sm-12">Select Leave Duration</div>-->
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.passportNumber">
+              <div class="form-group">
+                <label>Passport Number</label><span class="text-danger">*</span>
+                <input type="text" formControlName="passportNumber" class="form-control">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.visitCountry">
+              <div class="form-group">
+                <label>Visit Country</label><span class="text-danger">*</span>
+                <input type="text" formControlName="visitCountry" class="form-control">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.purposeOfVisit">
+              <div class="form-group">
+                <label>Purpose Of Visit</label><span class="text-danger">*</span>
+                <input type="text" class="form-control" formControlName="purposeOfVisit">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.employeeType">
+              <div class="form-group">
+                <label>Employee Type</label><span class="text-danger">*</span>
+                <input type="text" class="form-control" formControlName="employeeType">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.startDate">
+              <div class="form-group">
+                <label>Start Date</label><span class="text-danger">*</span>
+                <input type="date" class="form-control" formControlName="startDate" [max]="saveSelfServiceRequestFrom.get('endDate').value" min="{{date | date:'yyyy-MM-dd'}}">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.endDate">
+              <div class="form-group">
+                <label>End Date</label><span class="text-danger">*</span>
+                <input type="date" class="form-control" formControlName="endDate" [min]="saveSelfServiceRequestFrom.get('startDate').value">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.applicationRemarks">
+              <div class="form-group">
+                <label>Application Purpose</label><span class="text-danger">*</span>
+                <input type="text" class="form-control" formControlName="remarks">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.lastWorkingDate">
+              <div class="form-group">
+                <label>Last Working Date</label><span class="text-danger">*</span>
+                <input type="date" class="form-control" formControlName="lastWorkingDate" (change)="onDateChange($event)" [min]="now">
+              </div>
+            </div>
+
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.durationForNoc">
+              <div class="form-group">
+                <label>Duration For Noc</label><span class="text-danger">*</span>
+                <input type="number" class="form-control" formControlName="durationForNoc" min="0">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.projectName">
+              <div class="form-group">
+                <label>Project Name</label>
+                <input type="text" class="form-control" formControlName="projectName">
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.leaveType">
+              <div class="form-group">
+                <label>Leave Type</label><span class="text-danger">*</span>
+                <nb-select selected="1" fullWidth id="leaveType" formControlName="leaveType"
+                           placeholder="Select Leave Type">
+                  <nb-option *ngFor="let e of leaveTypes" [value]="e.leaveType"> {{ e.leaveType }}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6" *ngIf="selfServiceRequiredFieldRequest.relieverNameWithProject">
+              <div class="form-group">
+                <label>Reliever Name With Project</label><span class="text-danger">*</span>
+                <textarea formControlName="relieverNameWithProject" class="form-control" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="col-sm-12" *ngIf="selfServiceRequiredFieldRequest.permanentAddress">
+              <div class="form-group">
+                <label>Permanent Address</label><span class="text-danger">*</span>
+                <textarea formControlName="permanentAddress" class="form-control" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="col-sm-12" *ngIf="selfServiceRequiredFieldRequest.reasonForResignation">
+              <div class="form-group">
+                <label>Reason For Resignation</label><span class="text-danger">*</span>
+                <textarea formControlName="reasonForResignation" class="form-control" rows="3"></textarea>
+              </div>
+            </div>
+
+            <!--              </div>-->
+            <!--            </div>-->
+          </div>
+
+
+        </form>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" (click)="cancel()">Cancel</button>
+          <button type="button" class="btn btn-secondary btn-primary-two" [disabled]="!saveSelfServiceRequestFrom.valid"
+                  (click)="saveSelfServiceRequest()">Send Request
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--  </div>-->
+<!--</div>-->

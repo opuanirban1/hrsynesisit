@@ -1,0 +1,152 @@
+<div id="accordion">
+  <div class="card">
+    <div class="card-header" id="headingThree">
+      <h5 class="mb-0 d-flex justify-content-between align-items-center">
+        <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+          Filter
+        </button>
+        <button class="btn btn-primary cc-payment-btn" (click)="openPaymentSetupModal()">
+          CC Payment Setup
+        </button>
+      </h5>
+    </div>
+    <div aria-labelledby="headingThree" data-parent="#accordion">
+      <div class="card-body">
+        <div class="row report-filter">
+          <div class="col-md-6">
+            <div>
+              <nb-select class="report-select" [(ngModel)]="selectedValue" placeholder="Select Month">
+                <nb-option *ngFor="let option of options" [value]="option.value" [disabled]="option.value > getMonth">
+                  {{ option.viewValue }}
+                </nb-option>
+              </nb-select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <button class="btn apply-button" (click)="applySearchConfig()">Apply</button>
+            <button class="btn reset-button" type="button" (click)="onResetButtonClick()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nb-card>
+  <nb-card-header>
+    Call Center Monthly Attendance Report
+    <span style="float: right" class="file-btn d-flex">
+      <button (click)="calculatePayment()" [disabled]="calculatingPayment" nbButton status="primary" appearance="outline" shape="rectangle" size="small" class="add-button" style="margin-right: 10px;">
+        <span *ngIf="!calculatingPayment">Calculate Payment</span>
+        <span *ngIf="calculatingPayment">Calculating...</span>
+        <nb-icon icon="calculator-outline"></nb-icon>
+      </button>
+      <button *ngIf="isAdmin" (click)="downloadExcel()" nbButton status="primary" appearance="outline" shape="rectangle" size="small" class="add-button">
+        Monthly report<nb-icon icon="download-outline"></nb-icon>
+      </button>
+    </span>
+  </nb-card-header>
+
+  <nb-card-body>
+    <div *ngIf="loading" class="d-flex justify-content-center">
+      <nb-spinner></nb-spinner>
+    </div>
+    <div *ngIf="!loading">
+      <ng2-smart-table [settings]="settings" [source]="attendanceData">
+      </ng2-smart-table>
+    </div>
+
+    <div *ngIf="!loading && attendanceData.length === 0" class="text-center">
+      No data found
+    </div>
+  </nb-card-body>
+</nb-card>
+
+<!-- Payment Setup Modal -->
+<div class="modal" *ngIf="showPaymentSetupModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <nb-card>
+        <nb-card-header class="d-flex justify-content-between align-items-center">
+          <span>Call Center Payment Setup</span>
+          <button class="close" (click)="closePaymentSetupModal()">
+            <nb-icon icon="close-outline"></nb-icon>
+          </button>
+        </nb-card-header>
+        <nb-card-body>
+          <form [formGroup]="paymentSetupForm" (ngSubmit)="onSubmitPaymentSetup()">
+            <div class="row align-items-center" *ngIf="isAdmin">
+              <div class="col-md-6 col-lg-3 mb-3">
+                <label class="form-label">Tag</label>
+                <select class="form-control" formControlName="tag">
+                  <option *ngFor="let tag of tagOptions" [value]="tag">
+                    {{ tagNames[tag] || tag }}
+                  </option>
+                </select>
+              </div>
+              <div class="col-md-6 col-lg-3 mb-3">
+                <label class="form-label">Shift</label>
+                <select class="form-control" formControlName="shift">
+                  <option *ngFor="let shift of shiftOptions" [value]="shift">
+                    {{ shift === 'Select Shift' ? shift : shift + ' (' + (shiftDetails[shift]?.hours || 0) + 'h)' }}
+                  </option>
+                </select>
+              </div>
+              <div class="col-md-6 col-lg-2 mb-3">
+                <label class="form-label">Amount</label>
+                <input type="number" nbInput fullWidth formControlName="amount" placeholder="Enter amount">
+              </div>
+              <div class="col-md-6 col-lg-2 mb-3">
+                <label class="form-label">Shift Hours</label>
+                <input type="text" nbInput fullWidth formControlName="shiftHours" placeholder="Shift hours" readonly [attr.disabled]="true" class="readonly-input">
+                <input type="hidden" formControlName="id">
+              </div>
+              <div class="col-md-6 col-lg-2 mb-3">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" nbButton fullWidth status="primary" [disabled]="paymentSetupForm.invalid">
+                  {{ isEditMode ? 'Update' : 'Save' }}
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="mt-4">
+            <h6>Existing Payment Setup</h6>
+            <div *ngIf="paymentSetupLoading" class="d-flex justify-content-center">
+              <nb-spinner></nb-spinner>
+            </div>
+            <div *ngIf="!paymentSetupLoading" class="table-responsive">
+              <table class="table table-bordered table-hover">
+                <thead>
+                  <tr>
+                    <th>Tag</th>
+                    <th>Tag Name</th>
+                    <th>Shift</th>
+                    <th>Amount</th>
+                    <th>Shift Hours</th>
+                    <th class="action-column" *ngIf="isHR">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of paymentSetupData">
+                    <td>{{ item.tag }}</td>
+                    <td>{{ item.tagName }}</td>
+                    <td>{{ item.shift }}</td>
+                    <td>{{ item.amount }}</td>
+                    <td>{{ item.shiftHours }}</td>
+                    <td class="action-column" *ngIf="isHR">
+                      <button nbButton size="small" status="info" class="edit-btn" (click)="editPaymentSetup(item)">
+                        <nb-icon icon="edit-outline"></nb-icon>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" *ngIf="showPaymentSetupModal" (click)="closePaymentSetupModal()"></div> 

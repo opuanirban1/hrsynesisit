@@ -1,0 +1,76 @@
+<div class="row">
+  <form [formGroup]="educationInfoForm" (ngSubmit)="onSubmit()" #educationForm="ngForm">
+    <div class="col-lg-12">
+      <nb-card>
+        <nb-card-body>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Education Level <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="level" placeholder="Select Education Level">
+                  <nb-option value="PSC">PSC</nb-option>
+                  <nb-option value="JSC">JSC</nb-option>
+                  <nb-option value="SSC">SSC</nb-option>
+                  <nb-option value="HSC">HSC</nb-option>
+                  <nb-option value="Bachelor">Bachelor</nb-option>
+                  <nb-option value="Master">Master</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Institute <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="institute" placeholder="Institute" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Subject <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="subject" placeholder="Subject" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Passing Year <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="passingYear" placeholder="Passing Year" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Result Type</label>
+                <nb-select fullWidth formControlName="resultType" placeholder="Select Result Type">
+                  <nb-option value="GPA">GPA</nb-option>
+                  <nb-option value="CGPA">CGPA</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Result</label>
+                <input type="text" nbInput fullWidth formControlName="result" placeholder="Result">
+              </div>
+            </div>
+          </div>
+          <button type="submit" nbButton [disabled]="educationForm.invalid">Submit</button>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </form>
+</div>
+
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header class="info-header">
+        Education Information
+      </nb-card-header>
+      <ng2-smart-table
+        class="smart-table"
+        [settings]="settings"
+        [source]="source">
+      </ng2-smart-table>
+    </nb-card>
+  </div>
+</div>
+
+

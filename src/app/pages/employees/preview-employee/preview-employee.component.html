@@ -1,0 +1,418 @@
+<div class="card">
+  <nb-card-header>
+    Employee Information Details
+  </nb-card-header>
+  <div class="card-body" *ngIf="!loading && employeeDetails">
+    <div class="container" #employeeDetailsContent>
+      <!-- 1. Employee Details -->
+      <table>
+        <tr><td colspan="5" class="section-title">Employee Details</td></tr>
+        <tr>
+          <td>Name:</td>
+          <td>{{ employeeDetails.fullName }}</td>
+          <td>Gender:</td>
+          <td>{{ employeeDetails.gender }}</td>
+          <td rowspan="7" class="section-img">
+            <img *ngIf="employeeProfilePicture" [src]="employeeProfilePicture" class="pp-image"
+                 alt="Employee Image">
+          </td>
+        </tr>
+        <tr>
+          <td>Employee ID:</td>
+          <td>{{ employeeDetails.employeeId }}</td>
+          <td>Employment Type:</td>
+          <td>{{ employeeDetails.employmentType }}</td>
+        </tr>
+        <tr>
+          <td>Date of Joining:</td>
+          <td>{{employeeDetails.joiningDate | date}}</td>
+          <td>Work Location:</td>
+          <td>{{employeeDetails.workLocation}}</td>
+        </tr>
+        <tr>
+          <td>Department:</td>
+          <td>{{ employeeDetails.department }}</td>
+          <td>Date of Birth:</td>
+          <td>{{ employeeDetails.birthDate | date }}</td>
+        </tr>
+        <tr>
+          <td>Designation:</td>
+          <td>{{ employeeDetails.designation }}</td>
+          <td>Birth Place:</td>
+          <td>{{ employeeDetails.birthPlace }}</td>
+        </tr>
+        <tr>
+          <td>Job Grade:</td>
+          <td>{{ employeeDetails.jobGrade }}</td>
+          <td>Religion:</td>
+          <td>{{ employeeDetails.religion }}</td>
+        </tr>
+        <tr>
+          <td>Blood Group:</td>
+          <td>{{ employeeDetails.bloodGroup }}</td>
+          <td>Nationality:</td>
+          <td>{{ employeeDetails.nationality }}</td>
+        </tr>
+      </table>
+
+      <!-- 2. Contact Information -->
+      <table>
+        <tr><td colspan="4" class="section-title">Contact Information</td></tr>
+        <tr>
+          <td>Contact Number:</td>
+          <td>{{ employeeDetails.phoneNumber }}</td>
+          <td>Personal Email:</td>
+          <td>{{ employeeDetails.personalEmail }}</td>
+        </tr>
+        <tr>
+          <td>Official Number:</td>
+          <td>{{ employeeDetails.officialPhoneNumber }}</td>          
+          <td>Official Email:</td>
+          <td>{{ employeeDetails.officialEmail }}</td>
+        </tr>
+      </table>
+
+      <!-- 3. Project Info -->
+      <table>
+        <tr><td colspan="4" class="section-title">Project Info</td></tr>
+        <tr>
+          <td>Line Manager:</td>
+          <td>{{ employeeDetails.supervisorName }}</td>
+          <td>Head of the Department:</td>
+          <td>{{ employeeDetails.headOfDepartmentName }}</td>
+        </tr>
+        <tr>
+          <td>Functional Manager:</td>
+          <td>{{ employeeDetails.functionalManagerName }}</td>
+          <td>Project:</td>
+          <td>{{ employeeDetails.projectNames?.join(', ') }}</td>
+        </tr>
+      </table>
+
+      <!-- 4. Identification Details -->
+      <table>
+        <tr><td colspan="4" class="section-title">Identification Details</td></tr>
+        <tr>
+          <td>National ID:</td>
+          <td>{{ employeeDetails.nidNumber }}</td>
+          <td>Passport No.:</td>
+          <td>{{ employeeDetails.passportNumber }}</td>
+        </tr>
+        <tr>
+          <td>E-tin:</td>
+          <td>{{employeeDetails.tin}}</td>
+          <td>Driving License No:</td>
+          <td>{{employeeDetails.drivingLicense}}</td>
+        </tr>
+      </table>
+
+      <!-- 5. Address Details -->
+      <table *ngIf="employeeDetails.addresses">
+        <tr><td colspan="4" class="section-title">Address Details</td></tr>
+        <tr *ngFor="let address of employeeDetails.addresses">
+          <td colspan="1">{{ address.type }} Address:</td>
+          <td colspan="3">{{ address.district }}, {{ address.thana }}, Post Code: {{ address.postCode }}, {{
+            address.address }}</td>
+        </tr>
+      </table>
+
+      <!-- 6. Parental Details -->
+      <table>
+        <tr><td colspan="4" class="section-title">Parental Details</td></tr>
+        <tr>
+          <td>Father's Name:</td>
+          <td colspan="3">{{ employeeDetails.fatherName }}</td>
+        </tr>
+        <tr>
+          <td>Mother's Name:</td>
+          <td colspan="3">{{ employeeDetails.motherName }}</td>
+        </tr>
+      </table>
+
+      <!-- 7. Marital Details -->
+      <table>
+        <tr><td colspan="4" class="section-title">Marital Details</td></tr>
+        <tr>
+          <td>Status:</td>
+          <td colspan="3">{{ employeeDetails.maritalStatus }}</td>
+        </tr>
+        <ng-container *ngFor="let spouse of employeeDetails.nominees">
+          <ng-container *ngIf="spouse.relationWithNominee === 'Spouse'">
+            <tr>
+              <td>Name of Spouse:</td>
+              <td>{{ spouse.nomineeName }}</td>
+              <td>Occupation:</td>
+              <td>{{ spouse.occupation }}</td>
+            </tr>
+            <tr>
+              <td>Date of Birth:</td>
+              <td>{{ spouse.birthDate | date }}</td>
+              <td>Blood Group:</td>
+              <td>{{ spouse.bloodGroup }}</td>
+            </tr>
+            <tr>
+              <td>Academic Qualification:</td>
+              <td colspan="3">{{ spouse.academicQualification }}</td>
+            </tr>
+          </ng-container>
+        </ng-container>
+      </table>
+
+      <!-- 8. Offspring Details -->
+      <table *ngIf="hasChildren()">
+        <tr><td colspan="4" class="section-title">Offspring Details</td></tr>
+        <ng-container *ngFor="let child of employeeDetails.nominees">
+          <ng-container *ngIf="child.relationWithNominee === 'Child'">
+            <tr>
+              <td>Name:</td>
+              <td>{{ child.nomineeName }}</td>
+              <td>Gender:</td>
+              <td>{{ child.gender }}</td>
+            </tr>
+            <tr>
+              <td>Date of Birth:</td>
+              <td>{{ child.birthDate | date }}</td>
+              <td>Blood Group:</td>
+              <td>{{ child.bloodGroup }}</td>
+            </tr>
+            <tr>
+              <td>Educational Qualification:</td>
+              <td colspan="3">{{ child.educationalQualification }}</td>
+            </tr>
+            
+          </ng-container>
+        </ng-container>
+      </table>
+
+      <!-- 9. Education Information -->
+      <table *ngIf="employeeDetails.educations">
+        <tr><td colspan="4" class="section-title">Education Information</td></tr>
+        <ng-container *ngFor="let education of getSortedEducations()">
+          <tr>
+            <td>Level:</td>
+            <td>{{ education.level }}</td>
+            <td>Degree:</td>
+            <td>{{ education.degree }}</td>
+          </tr>
+          <tr>
+            <td>Institute:</td>
+            <td>{{ education.institute }}</td>
+            <td>Subject:</td>
+            <td>{{ education.subject }}</td>
+          </tr>
+          <tr>
+            <td>Result Type:</td>
+            <td>{{ education.resultType }}</td>
+            <td>Result:</td>
+            <td>{{ education.result }}</td>
+          </tr>
+          <tr>
+            <td>Starting Year:</td>
+            <td>{{ education.startingYear }}</td>
+            <td>Passing Year:</td>
+            <td>{{ education.passingYear }}</td>
+          </tr>
+          <tr>
+            <td>Duration:</td>
+            <td>{{ education.duration }} Years</td>
+            <td>Achievement:</td>
+            <td>{{ education.achievement }}</td>
+          </tr>
+          <tr>
+            <td colspan="4"><hr></td>
+          </tr>
+        </ng-container>
+      </table>
+
+      <!-- 10. Professional Degree -->
+      <table *ngIf="employeeDetails.trainings">
+        <tr><td colspan="4" class="section-title">Professional Degree</td></tr>
+        <ng-container *ngFor="let training of employeeDetails.trainings">
+          <tr>
+            <td>Training Title:</td>
+            <td>{{ training.trainingTitle }}</td>
+            <td>Institute:</td>
+            <td>{{ training.institute }}</td>
+          </tr>
+          <tr>
+            <td>Certification Number:</td>
+            <td>{{ training.certificationNumber }}</td>
+            <td>Year:</td>
+            <td>{{ training.yearOfHeld }}</td>
+          </tr>
+          <tr>
+            <td>Duration:</td>
+            <td colspan="3">{{ training.duration }} Years</td>
+          </tr>
+        </ng-container>
+      </table>
+
+      <!-- 11. Previous Employment Details -->
+      <table *ngIf="employeeDetails.experiences">
+        <tr><td colspan="4" class="section-title">Previous Employment Details</td></tr>
+        <ng-container *ngFor="let experience of getSortedExperiences()">
+          <tr>
+            <td>Organization Name:</td>
+            <td>{{ experience.organizationName }}</td>
+            <td>Designation:</td>
+            <td>{{ experience.designation }}</td>
+          </tr>
+          <tr>
+            <td>Department:</td>
+            <td>{{ experience.department }}</td>
+            <td>Office Address:</td>
+            <td>{{ experience.address }}</td>
+          </tr>
+          <tr>
+            <td>Date of Joining:</td>
+            <td>{{ experience.joiningDate | date }}</td>
+            <td>Date of Departure:</td>
+            <td>{{ experience.departureDate | date }}</td>
+          </tr>
+          <tr>
+            <td>Duration:</td>
+            <td colspan="3">{{ experience.totalDuration }}</td>
+          </tr>
+          <tr>
+            <td>Area of Work:</td>
+            <td colspan="3">{{ experience.responsibilities }}</td>
+          </tr>
+          <tr>
+            <td colspan="4"><hr></td>
+          </tr>
+        </ng-container>
+      </table>
+
+      <!-- 12. Bank Account Details -->
+      <table *ngIf="employeeDetails.bankInfo">
+        <tr><td colspan="4" class="section-title">Bank Account Details</td></tr>
+        <tr>
+          <td>Bank A/C Name:</td>
+          <td>{{ employeeDetails.bankInfo.accountName }}</td>
+          <td>Bank A/C No.:</td>
+          <td>{{ employeeDetails.bankInfo.accountNumber }}</td>
+        </tr>
+        <tr>
+          <td>Bank Name:</td>
+          <td>{{ employeeDetails.bankInfo.bankName }}</td>
+          <td>Branch Name:</td>
+          <td>{{ employeeDetails.bankInfo.branchName }}</td>
+        </tr>
+        <tr>
+          <td>Routing No.:</td>
+          <td colspan="3">{{ employeeDetails.bankInfo.routingNumber }}</td>
+        </tr>
+      </table>
+
+      <!-- 13. Nominee Details -->
+      <table *ngIf="employeeDetails.nominees">
+        <tr><td colspan="4" class="section-title">Nominee Details</td></tr>
+        <ng-container *ngFor="let nominee of employeeDetails.nominees">
+          <ng-container *ngIf="nominee.nominee">
+            <tr>
+              <td>Nominee Name:</td>
+              <td>{{ nominee.nomineeName }}</td>
+              <td>Relationship:</td>
+              <td>{{ nominee.relationWithNominee }}</td>
+            </tr>
+            <tr>
+              <td>Phone No.:</td>
+              <td>{{ nominee.nomineePhoneNumber }}</td>
+              <td>NID No.:</td>
+              <td>{{ nominee.nomineeNidNumber }}</td>
+            </tr>
+            <tr>
+              <td>Date of Birth:</td>
+              <td>{{ nominee.birthDate | date }}</td>
+              <td>Present Address:</td>
+              <td>{{ nominee.presentAddress }}</td>
+            </tr>
+          </ng-container>
+        </ng-container>
+      </table>
+
+      <!-- 14. Emergency Contact -->
+      <table>
+        <tr><td colspan="4" class="section-title">Emergency Contact</td></tr>
+        <tr>
+          <td>Name:</td>
+          <td>{{ employeeDetails.emergencyContactName }}</td>
+          <td>Relationship:</td>
+          <td>{{ employeeDetails.emergencyContactRelationship }}</td>
+        </tr>
+        <tr>
+          <td>Mobile No:</td>
+          <td>{{ employeeDetails.emergencyContactMobile }}</td>
+          <td>Mailing Address:</td>
+          <td >{{ employeeDetails.emergencyContactAddress }}</td>
+        </tr>
+        
+      </table>
+
+      <!-- 15. Any relative in Synesis IT PLC -->
+      <table *ngIf="getSynesisEmployeeRelatives()?.length">
+        <tr><td colspan="4" class="section-title">Relative in Synesis IT PLC</td></tr>
+        <ng-container *ngFor="let relative of getSynesisEmployeeRelatives()">
+          <tr>
+            <td>Name:</td>
+            <td>{{ relative.nomineeName }}</td>
+            <td>Relationship:</td>
+            <td>{{ relative.relationWithNominee }}</td>
+          </tr>
+          <tr>
+            <td>Designation:</td>
+            <td>{{ relative.designation }}</td>
+            <td>Department:</td>
+            <td>{{ relative.department }}</td>
+          </tr>
+          <tr *ngIf="relative.nomineeEmail">
+            <td>Email:</td>
+            <td colspan="3">{{ relative.nomineeEmail }}</td>
+          </tr>
+          <tr *ngIf="!relative.nomineeEmail">
+            <td colspan="4"><hr></td>
+          </tr>
+        </ng-container>
+      </table>
+
+      <!-- Signature Table -->
+      <table class="signature-table">
+        <tr>
+          <th>Submitted by:</th>
+          <th>Verified by:</th>
+          <th>Approved by:</th>
+        </tr>
+        <tr>
+          <td>
+            <img *ngIf="employeeDetails.digitalSignature" [src]="employeeDetails.digitalSignature"
+                 class="signature-img">
+            <div *ngIf="!employeeDetails.digitalSignature" class="signature-placeholder"></div>
+            <p></p>
+            Name: {{ employeeDetails.fullName }}
+            <br>Designation: {{ employeeDetails.designation }}
+            <br>Department: {{ employeeDetails.department }}
+          </td>
+          <td>
+            <img *ngIf="employeeDetails.verifiedSign" [src]="employeeDetails.verifiedSign" class="signature-img">
+            <div *ngIf="!employeeDetails.verifiedSign" class="signature-placeholder"></div>
+            <p></p>
+            Name: {{ employeeDetails.verifyByName || 'Nafisa Islam Biva' }}
+            <br>Designation: {{ employeeDetails.verifyByDesignation }}
+            <br>Department: {{ employeeDetails.verifyByDepartment }}
+          </td>
+          <td>
+            <img *ngIf="employeeDetails.approvedSign" [src]="employeeDetails.approvedSign" class="signature-img">
+            <div *ngIf="!employeeDetails.approvedSign" class="signature-placeholder"></div>
+            <p></p>
+            Name: {{ employeeDetails.approvedByName || 'Md Foizul Hossain Chowdhury' }}
+            <br>Designation: {{ employeeDetails.approvedByDesignation }}
+            <br>Department: {{ employeeDetails.approvedByDepartment }}
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="download-btn">
+    <button class="btn btn-primary" (click)="downloadPDF()">Download PDF</button>
+  </div>
+</div>

@@ -1,0 +1,776 @@
+.card {
+  border-radius: 1.25rem;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  nb-card-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  nb-card-body {
+    padding: 1.5rem;
+  }
+}
+
+.card-title {
+  border-bottom: 3px solid #edf1f7 !important;
+  text-align: center;
+  color: #8f9bb3;
+  text-transform: uppercase;
+}
+
+nb-select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.form-control {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+nb-select.form-control {
+  padding: 0;
+  border: none;
+}
+
+input.form-control {
+  height: 40px;
+  border-radius: 0.25rem;
+  border: 1px solid #e4e9f2;
+  padding: 0.6875rem 1rem;
+  transition: border-color 0.2s ease-in-out;
+  
+  &:focus {
+    border-color: #3366ff;
+    box-shadow: 0 0 0 0.2rem rgba(51, 102, 255, 0.1);
+  }
+  
+  &::placeholder {
+    color: #8f9bb3;
+  }
+}
+
+.nb-theme-default nb-select.appearance-outline .select-button {
+  min-width: 100%;
+  padding: 0.6875rem 1rem;
+}
+
+.search-btn {
+  width: 100%;
+  margin-bottom: 1rem;
+  background-color: #3366ff;
+  border-color: #3366ff;
+  color: white;
+  padding: 0.6875rem 1rem;
+  
+  &:hover {
+    background-color: #1a4bff;
+    border-color: #1a4bff;
+  }
+  
+  &:active {
+    background-color: #0033ff;
+    border-color: #0033ff;
+  }
+}
+
+// Common form element height
+.form-control, 
+input.form-control,
+nb-select.form-control,
+.nb-theme-default nb-select.appearance-outline .select-button,
+button[nbButton],
+input[nbInput] {
+  height: 35px !important;
+}
+
+// Remove individual height declarations
+input.form-control {
+  border-radius: 0.25rem;
+  border: 1px solid #e4e9f2;
+  padding: 0.6875rem 1rem;
+  transition: border-color 0.2s ease-in-out;
+  
+  &:focus {
+    border-color: #3366ff;
+    box-shadow: 0 0 0 0.2rem rgba(51, 102, 255, 0.1);
+  }
+  
+  &::placeholder {
+    color: #8f9bb3;
+  }
+}
+
+.nb-theme-default nb-select.appearance-outline .select-button {
+  min-width: 100%;
+  padding: 0.6875rem 1rem;
+}
+
+.search-btn {
+  width: 100%;
+  margin-bottom: 1rem;
+  background-color: #3366ff;
+  border-color: #3366ff;
+  color: white;
+  padding: 0.6875rem 1rem;
+  
+  &:hover {
+    background-color: #1a4bff;
+    border-color: #1a4bff;
+  }
+  
+  &:active {
+    background-color: #0033ff;
+    border-color: #0033ff;
+  }
+}
+
+// Remove height from this selector since it's handled above
+nb-select, input[nbInput], button[nbButton] {
+  border-radius: 0.25rem;
+}
+
+// Fix dropdown list positioning and width
+::ng-deep {
+  nb-option-list {
+    min-width: 100% !important;
+  }
+  
+  .nb-theme-default nb-option {
+    padding: 0.75rem 1rem;
+  }
+}
+
+// Button styling
+button[nbButton] {
+  height: 26px;
+  width: 100%;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(51, 102, 255, 0.2);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Form group spacing
+.form-group {
+  margin-bottom: 1rem;
+}
+
+// Row spacing
+.row {
+  margin-bottom: 1.5rem;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Datepicker input specific styling
+input[nbDatepicker] {
+  cursor: pointer;
+  background-color: #fff;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .col-md-2 {
+    margin-bottom: 1rem;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  .search-btn {
+    margin-top: 1rem;
+  }
+}
+
+.modal {
+  background: rgba(0,0,0,0.8);
+  
+  ::ng-deep {
+    nb-select {
+      .select-button {
+        min-width: 120px;
+        max-width: 100%;
+      }
+    }
+
+    .cdk-overlay-container {
+      z-index: 1500;
+    }
+
+    nb-option-list {
+      z-index: 1500 !important;
+      position: fixed;
+      
+      .options-list {
+        max-height: 200px;
+        overflow-y: auto;
+      }
+    }
+
+    .overlay-backdrop {
+      z-index: 1499 !important;
+    }
+  }
+}
+
+.modal-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.modal-footer {
+  border: none;
+}
+
+.modal-title {
+  font-family: Poppins;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: left;
+  color: #000000;
+}
+
+.hrLine {
+  background-color: #DEE0E3;
+  margin: -10px 14px -10px 14px;
+}
+
+.hrLine2 {
+  background-color: #DEE0E3;
+  margin: 2px 14px -10px 14px;
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  
+  th, td {
+    padding: 0.75rem;
+    text-align: center;
+    border-bottom: 1px solid #dee2e6;
+  }
+  
+  th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+  }
+  
+  tbody tr:hover {
+    background-color: #f8f9fa;
+  }
+  
+  td {
+    vertical-align: middle;
+    position: unset;
+    
+    input.form-control {
+      min-width: 120px;
+      height: 36px;
+    }
+    
+    nb-select {
+      display: block;
+      width: 100%;
+      
+      .select-button {
+        width: 100%;
+        min-height: 36px;
+      }
+    }
+
+    select.form-control {
+      min-width: 120px;
+      height: 36px;
+      padding: 0.375rem 0.75rem;
+      border: 1px solid #e4e9f2;
+      border-radius: 0.25rem;
+      background-color: #fff;
+      
+      &:focus {
+        border-color: #3366ff;
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(51, 102, 255, 0.1);
+      }
+    }
+  }
+}
+
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 576px) {
+  .modal-dialog {
+    max-width: 1015px;
+    padding-top: 30px;
+    margin: 1.75rem auto;
+  }
+}
+
+.modal-content {
+  width: 100%;
+}
+
+.detail-row {
+  margin-bottom: 8px;
+}
+
+.close-button {
+  float: right;
+}
+
+nb-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #000;
+  text-shadow: 0 1px 0 #fff;
+  opacity: .5;
+  cursor: pointer;
+  padding: 0.5rem;
+  margin: -0.5rem;
+
+  &:hover {
+    opacity: .75;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.btn-primary {
+  background-color: #08558b;
+  color: white;
+  margin-left: 10px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  
+  &:hover {
+    background-color: #064670;
+  }
+}
+
+.dropdown-menu {
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  position: absolute;
+  z-index: 1000;
+  
+  .dropdown-item {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+}
+
+.name-search-container {
+  position: relative;
+  
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 2px;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 1050;
+    
+    .dropdown-item {
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      
+      &:hover {
+        background-color: #f8f9fa;
+      }
+    }
+  }
+}
+
+.table {
+  td {
+    vertical-align: middle;
+    padding: 0.75rem;
+    
+    input.form-control,
+    select.form-control {
+      min-width: 120px;
+      height: 36px;
+      margin-bottom: 0;
+    }
+    
+    .btn {
+      margin: 0;
+    }
+  }
+  
+  th {
+    white-space: nowrap;
+  }
+}
+
+.modal-dialog {
+  @media (min-width: 576px) {
+    max-width: 800px;
+  }
+}
+
+.modal-lg {
+  @media (min-width: 992px) {
+    max-width: 1200px;
+  }
+}
+
+.modal-body {
+  .row {
+    margin: 0 -10px;
+    
+    .col {
+      padding: 0 10px;
+    }
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .form-control {
+    width: 100%;
+    height: 36px;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid #e4e9f2;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    
+    &:focus {
+      border-color: #3366ff;
+      box-shadow: 0 0 0 0.2rem rgba(51, 102, 255, 0.1);
+    }
+  }
+
+  .btn-primary {
+    height: 36px;
+    margin: 0;
+  }
+}
+
+.name-search-container {
+  position: relative;
+  
+  .dropdown-menu {
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+}
+
+// Make inputs same width
+.col {
+  flex: 1;
+  min-width: 0; // Prevents flex items from overflowing
+  
+  input,
+  select {
+    width: 100%;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 991px) {
+  .modal-body .row {
+    flex-direction: column;
+    
+    .col {
+      width: 100%;
+      margin-bottom: 1rem;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.confirmation-details {
+  list-style: none;
+  padding: 1rem;
+  margin: 1rem 0;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  
+  li {
+    margin-bottom: 0.5rem;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+    
+    strong {
+      display: inline-block;
+      width: 100px;
+    }
+  }
+}
+
+.alert {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  
+  &.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    color: #856404;
+  }
+  
+  &.alert-info {
+    background-color: #cce5ff;
+    border-color: #b8daff;
+    color: #004085;
+    
+    ul {
+      margin-bottom: 0;
+      padding-left: 1.5rem;
+    }
+  }
+}
+
+.form-check {
+  padding: 1rem;
+  margin: 1rem 0;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+  
+  .form-check-input {
+    margin-top: 0.3rem;
+  }
+  
+  .form-check-label {
+    margin-left: 0.5rem;
+    font-weight: 500;
+  }
+}
+
+.badge {
+  padding: 0.4em 0.8em;
+  font-size: 85%;
+  font-weight: 500;
+  border-radius: 0.25rem;
+  
+  &.badge-success {
+    background-color: #28a745;
+    color: white;
+  }
+  
+  &.badge-danger {
+    background-color: #dc3545;
+    color: white;
+  }
+}
+
+.modal-lg {
+  max-width: 900px;
+}
+
+nb-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  button {
+    margin-left: 0;
+    white-space: nowrap;
+  }
+}
+
+::ng-deep {
+  .modal-lg ng2-smart-table {
+    .ng2-smart-filter input,
+    .ng2-smart-filter select {
+      height: 35px;
+      border-radius: 0.25rem;
+      border: 1px solid #e4e9f2;
+      padding: 0.375rem 0.75rem;
+      width: 100%;
+      
+      &:focus {
+        border-color: #3366ff;
+        box-shadow: 0 0 0 0.2rem rgba(51, 102, 255, 0.1);
+        outline: none;
+      }
+    }
+    
+    table {
+      tr {
+        td, th {
+          padding: 0.75rem;
+          vertical-align: middle;
+        }
+      }
+      
+      thead {
+        tr {
+          background-color: #f8f9fa;
+          
+          th {
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+
+    .btn-sm {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      border-radius: 0.2rem;
+    }
+
+    .toggle-status {
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+}
+
+:host ::ng-deep {
+  .negative-deviation {
+    color: red !important;
+    font-weight: 500;
+  }
+  
+  .positive-deviation {
+    color: green !important;
+    font-weight: 500;
+  }
+} 
+
+@media (max-width: 576px) {
+  /* Stack and center header with two buttons */
+  nb-card-header {
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center;
+
+    .card-title {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      border-bottom: none !important;
+    }
+
+    div:last-child {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      align-items: center;
+      gap: 0.5rem;
+
+      button[nbButton] {
+        width: 100%;
+        max-width: 220px;
+      }
+    }
+  }
+
+  /* Stack all inputs and buttons vertically */
+  .row.mb-4 {
+    flex-direction: column;
+    align-items: stretch;
+
+    .col-md-2,
+    .col-md-1 {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    button[nbButton] {
+      width: 100%;
+      margin-top: 5px;
+    }
+  }
+
+  /* Add spacing between Search and Download buttons */
+  button[nbButton][status="primary"] {
+    margin-bottom: 8px;
+  }
+
+  /* Compact modal table for small screens */
+  .modal-body table {
+    th,
+    td {
+      font-size: 0.85rem;
+      padding: 0.5rem;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+  }
+}

@@ -1,0 +1,1107 @@
+<ng-template #employeeSummaryModalTemplate>
+  <nb-card class="employee-summary-modal-card" *ngIf="selectedEmpSummary">
+    <nb-card-header>
+      <div class="summary-header-row">
+        <div class="summary-employee-title">
+          <nb-icon icon="person-outline" class="summary-avatar-icon"></nb-icon>
+          <div>
+            <h4>{{ selectedEmpSummary.employeeName }}</h4>
+            <span class="summary-sub">{{ selectedEmpSummary.designation || '–' }}&nbsp;·&nbsp;{{ selectedEmpSummary.department || '–' }}</span>
+          </div>
+        </div>
+        <span class="stage-badge" [ngClass]="getWorkflowStageClass(selectedEmpSummary.workflowStage)">
+          {{ getWorkflowStageLabel(selectedEmpSummary.workflowStage) }}
+        </span>
+      </div>
+    </nb-card-header>
+
+    <nb-card-body>
+      <!-- Meta row -->
+      <div class="summary-meta-row">
+        <div class="summary-meta-item">
+          <span class="meta-label">Supervisor</span>
+          <span class="meta-value">{{ selectedEmpSummary.supervisorName || '–' }}</span>
+        </div>
+        <div class="summary-meta-item" *ngIf="selectedEmpSummary.evaluationDate">
+          <span class="meta-label">Evaluation Date</span>
+          <span class="meta-value">{{ formatDate(selectedEmpSummary.evaluationDate) }}</span>
+        </div>
+        <div class="summary-meta-item" *ngIf="selectedEmpSummary.isEligibleForCycle === false">
+          <span class="eligibility-badge" [nbTooltip]="selectedEmpSummary.eligibilityMessage">Not Eligible</span>
+        </div>
+      </div>
+
+      <!-- Workflow Stage Pipeline -->
+      <div class="stage-pipeline">
+        <ng-container *ngFor="let stage of workflowStageOrder; let i = index; let last = last">
+          <div class="pipeline-step"
+               [class.step-completed]="getWorkflowStageIndex(selectedEmpSummary.workflowStage) > i"
+               [class.step-active]="getWorkflowStageIndex(selectedEmpSummary.workflowStage) === i">
+            <div class="step-icon">
+              <nb-icon *ngIf="getWorkflowStageIndex(selectedEmpSummary.workflowStage) > i" icon="checkmark-outline"></nb-icon>
+              <span *ngIf="getWorkflowStageIndex(selectedEmpSummary.workflowStage) <= i">{{ i + 1 }}</span>
+            </div>
+            <div class="step-name">{{ getWorkflowStageLabel(stage) }}</div>
+          </div>
+          <div *ngIf="!last" class="pipeline-connector"
+               [class.connector-filled]="getWorkflowStageIndex(selectedEmpSummary.workflowStage) > i"></div>
+        </ng-container>
+      </div>
+
+      <!-- Loading evaluation data -->
+      <div *ngIf="loadingEmpSummary" class="summary-loading">
+        <nb-spinner size="medium"></nb-spinner>
+        <span>Loading evaluation data…</span>
+      </div>
+
+      <!-- Score summary (when evaluation data loaded) -->
+      <div *ngIf="!loadingEmpSummary && empSummaryEvalData" class="summary-eval-section">
+        <div class="summary-score-grid">
+          <div class="score-card">
+            <div class="score-label">Functional Score</div>
+            <div class="score-value">{{ empSummaryEvalData.functionalScore | number:'1.2-2' }}</div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">Behavioral Score</div>
+            <div class="score-value">{{ empSummaryEvalData.behavioralScore | number:'1.2-2' }}</div>
+          </div>
+          <div class="score-card score-meta">
+            <div class="score-label">KRAs / KPIs</div>
+            <div class="score-value score-value-sm">{{ empSummaryEvalData.kraCount }} KRA{{ empSummaryEvalData.kraCount !== 1 ? 's' : '' }} · {{ empSummaryEvalData.kpiCount }} KPI{{ empSummaryEvalData.kpiCount !== 1 ? 's' : '' }}</div>
+          </div>
+          <div class="score-card score-meta" *ngIf="empSummaryEvalData.recommendationType">
+            <div class="score-label">Recommendation</div>
+            <div class="score-value score-value-sm">{{ empSummaryEvalData.recommendationType | titlecase }}</div>
+          </div>
+        </div>
+
+        <!-- Performance Summary -->
+        <div class="perf-summary-section">
+          <div class="perf-rating-row">
+            <div class="perf-rating-card">
+              <div class="prc-label">KPI Rating</div>
+              <div class="prc-badge prc-kpi">{{ empSummaryEvalData.performanceRating }}</div>
+              <div class="prc-sublabel">{{ empSummaryEvalData.kpiRatingLabel }}</div>
+            </div>
+            <div class="perf-rating-sep">–</div>
+            <div class="perf-rating-card">
+              <div class="prc-label">Behavioral Grade</div>
+              <div class="prc-badge prc-behavioral">{{ empSummaryEvalData.behavioralGrade }}</div>
+              <div class="prc-sublabel">{{ empSummaryEvalData.behavioralGradeLabel }}</div>
+            </div>
+            <div class="perf-rating-sep">=</div>
+            <div class="perf-rating-card">
+              <div class="prc-label">Final Rating</div>
+              <div class="prc-badge prc-final">{{ empSummaryEvalData.finalRating }}</div>
+            </div>
+          </div>
+
+          <!-- Mapping Reference -->
+          <div class="rating-mapping-ref">
+            <div class="rmr-col">
+              <div class="rmr-title">KPI Performance Score</div>
+              <div class="rmr-row"><span class="rmr-code">1</span><span class="rmr-desc">Outstanding</span><span class="rmr-range">≥ 125</span></div>
+              <div class="rmr-row"><span class="rmr-code">2</span><span class="rmr-desc">Exceeds Expectations</span><span class="rmr-range">101–124</span></div>
+              <div class="rmr-row"><span class="rmr-code">3</span><span class="rmr-desc">Meets Expectations</span><span class="rmr-range">81–100</span></div>
+              <div class="rmr-row"><span class="rmr-code">4</span><span class="rmr-desc">Below Average</span><span class="rmr-range">61–80</span></div>
+              <div class="rmr-row"><span class="rmr-code">5</span><span class="rmr-desc">Unsatisfactory</span><span class="rmr-range">&lt; 60</span></div>
+            </div>
+            <div class="rmr-divider"></div>
+            <div class="rmr-col">
+              <div class="rmr-title">Behavioral Score</div>
+              <div class="rmr-row"><span class="rmr-code rmr-code-letter">A</span><span class="rmr-desc">Role Model</span><span class="rmr-range">86–100</span></div>
+              <div class="rmr-row"><span class="rmr-code rmr-code-letter">B</span><span class="rmr-desc">Highly Effective</span><span class="rmr-range">71–85</span></div>
+              <div class="rmr-row"><span class="rmr-code rmr-code-letter">C</span><span class="rmr-desc">Acceptable</span><span class="rmr-range">56–70</span></div>
+              <div class="rmr-row"><span class="rmr-code rmr-code-letter">D</span><span class="rmr-desc">Needs Improvement</span><span class="rmr-range">41–55</span></div>
+              <div class="rmr-row"><span class="rmr-code rmr-code-letter">E</span><span class="rmr-desc">Unsatisfactory</span><span class="rmr-range">0–40</span></div>
+            </div>
+          </div>
+          <div class="rmr-final-note">
+            Final Rating = [KPI Score] – [Behavioral Grade] &nbsp;·&nbsp; e.g. <strong>1-A, 2-B, 3-C, 4-D, 5-E</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- No evaluation started yet -->
+      <div *ngIf="!loadingEmpSummary && !empSummaryEvalData && !selectedEmpSummary.evaluationId" class="summary-empty">
+        <nb-icon icon="clock-outline"></nb-icon>
+        <p>Evaluation has not been started yet.</p>
+      </div>
+    </nb-card-body>
+
+    <nb-card-footer>
+      <div class="summary-footer-actions">
+        <button nbButton status="info" size="small"
+                [disabled]="selectedEmpSummary.isEligibleForCycle === false"
+                (click)="onSummaryViewFull()">
+          <nb-icon icon="eye-outline"></nb-icon> View Full Evaluation
+        </button>
+        <button *ngIf="selectedEmpSummary.workflowStage === 'HOD_APPROVED'"
+                nbButton status="warning" size="small"
+                [disabled]="revertingEmpId === selectedEmpSummary.employeeId"
+                (click)="revertToHod(selectedEmpSummary)"
+                nbTooltip="Send back to HOD for re-review">
+          <nb-icon icon="undo-outline"></nb-icon>
+          {{ revertingEmpId === selectedEmpSummary.employeeId ? 'Reverting...' : 'Revert to HOD' }}
+        </button>
+        <button *ngIf="selectedEmpSummary.workflowStage === 'SUPERVISOR_SCORED' || selectedEmpSummary.workflowStage === 'HOD_APPROVED'"
+                nbButton status="danger" size="small"
+                [disabled]="revertingEmpId === selectedEmpSummary.employeeId"
+                (click)="revertToEmployee(selectedEmpSummary)"
+                nbTooltip="Send back to employee for re-scoring">
+          <nb-icon icon="person-outline"></nb-icon>
+          {{ revertingEmpId === selectedEmpSummary.employeeId ? 'Reverting...' : 'Revert to Employee' }}
+        </button>
+        <button nbButton status="basic" size="small" (click)="closeEmployeeSummaryModal()">Close</button>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>
+
+<ng-template #createCycleModalTemplate>
+  <nb-card class="create-cycle-modal-card">
+    <nb-card-header>
+      <h4>Create New Cycle</h4>
+    </nb-card-header>
+    <nb-card-body>
+      <div class="form-grid">
+          <div class="form-item">
+            <label>Cycle Type <span class="required">*</span></label>
+            <nb-select [(ngModel)]="cycleForm.cycleName" (ngModelChange)="onCycleTypeChange()" placeholder="Select cycle type" fullWidth>
+              <nb-option *ngFor="let type of cycleTypes" [value]="type.value">{{ type.label }}</nb-option>
+            </nb-select>
+          </div>
+          <div class="form-item">
+            <label>Year <span class="required">*</span></label>
+            <input type="number" nbInput [(ngModel)]="cycleForm.year" (ngModelChange)="onCycleTypeChange()" placeholder="Year" fullWidth>
+          </div>
+          <div class="form-item">
+            <label>Start Date <span class="required">*</span> <span class="lifecycle-badge">Cycle Lifecycle</span></label>
+            <input nbInput type="date" [(ngModel)]="cycleForm.evaluationStartDate" placeholder="Start Date" fullWidth>
+          </div>
+          <div class="form-item">
+            <label>End Date <span class="required">*</span> <span class="lifecycle-badge">Cycle Lifecycle</span></label>
+            <input nbInput type="date" [(ngModel)]="cycleForm.evaluationEndDate" placeholder="End Date" fullWidth>
+          </div>
+          <div class="form-item">
+            <label>Joining Month From <span class="required">*</span></label>
+            <nb-select [(ngModel)]="cycleForm.joiningMonthFrom" placeholder="Select month" fullWidth>
+              <nb-option *ngFor="let m of monthOptions" [value]="m.value">{{ m.label }}</nb-option>
+            </nb-select>
+          </div>
+          <div class="form-item">
+            <label>Joining Month To <span class="required">*</span></label>
+            <nb-select [(ngModel)]="cycleForm.joiningMonthTo" placeholder="Select month" fullWidth>
+              <nb-option *ngFor="let m of monthOptions" [value]="m.value">{{ m.label }}</nb-option>
+            </nb-select>
+          </div>
+          <div class="form-item">
+            <label>Phase <span class="required">*</span></label>
+            <nb-select [(ngModel)]="cycleForm.phase" placeholder="Select phase" fullWidth>
+              <nb-option *ngFor="let phase of phases" [value]="phase.value">{{ phase.label }}</nb-option>
+            </nb-select>
+          </div>
+        </div>
+
+        <div *ngIf="cycleForm.phase === 'LIVE'" class="phase-activation-section">
+          <span class="phase-activation-label">Phase Activation</span>
+          <div class="phase-activation-checkboxes">
+            <label class="phase-checkbox-label">
+              <input type="checkbox" [(ngModel)]="cycleForm.goalSettingActive">
+              Goal Setting Active
+            </label>
+            <label class="phase-checkbox-label">
+              <input type="checkbox" [(ngModel)]="cycleForm.evaluationPhaseActive">
+              Evaluation Active
+            </label>
+          </div>
+        </div>
+
+        <div class="sub-phase-section">
+          <h6 class="sub-phase-heading">Sub-Phase Deadlines</h6>
+          <div class="sub-phase-group">
+            <span class="sub-phase-label">Goal Setting Phase</span>
+            <div class="form-grid sub-phase-grid">
+              <div class="form-item">
+                <label>Start Date <span class="required">*</span></label>
+                <input nbInput type="date" [(ngModel)]="cycleForm.goalSettingStartDate" placeholder="Start Date" fullWidth>
+              </div>
+              <div class="form-item">
+                <label>End Date <span class="required">*</span></label>
+                <input nbInput type="date" [(ngModel)]="cycleForm.goalSettingEndDate" placeholder="End Date" fullWidth>
+              </div>
+            </div>
+          </div>
+          <div class="sub-phase-group">
+            <span class="sub-phase-label">Evaluation Phase</span>
+            <div class="form-grid sub-phase-grid">
+              <div class="form-item">
+                <label>Start Date <span class="required">*</span></label>
+                <input nbInput type="date" [(ngModel)]="cycleForm.evaluationPhaseStartDate" placeholder="Start Date" fullWidth>
+              </div>
+              <div class="form-item">
+                <label>End Date <span class="required">*</span></label>
+                <input nbInput type="date" [(ngModel)]="cycleForm.evaluationPhaseEndDate" placeholder="End Date" fullWidth>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depict-section">
+          <h5>A. DEPICT Value Framework (70 Marks)</h5>
+          <p class="depict-subtitle">{{ (cycleForm.depictConfigs?.length || 0) }}/6 DEPICT categories. Total must equal 70.</p>
+          <div *ngIf="!(cycleForm.depictConfigs?.length) || cycleForm.depictConfigs.length === 0" class="depict-empty">
+            <button nbButton status="primary" size="small" (click)="addDepictCategory()" type="button">
+              <nb-icon icon="plus-outline"></nb-icon> Add category
+            </button>
+          </div>
+          <table *ngIf="cycleForm.depictConfigs?.length" class="depict-table">
+            <thead>
+              <tr>
+                <th>Sl.</th>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Behavioral Trait</th>
+                <th>Trait Max Score</th>
+                <th>Category Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let config of (cycleForm.depictConfigs || []); let i = index">
+                <tr *ngFor="let trait of config.behavioralTraits; let ti = index">
+                  <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length" class="text-center">{{ i + 1 }}</td>
+                  <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length">
+                    <input nbInput type="text" [(ngModel)]="config.categoryCode" [ngModelOptions]="{standalone: true}" class="category-code-input">
+                  </td>
+                  <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length">
+                    <input nbInput type="text" [(ngModel)]="config.categoryName" [ngModelOptions]="{standalone: true}" class="category-name-input">
+                  </td>
+                  <td>
+                    <div class="trait-row">
+                      <input nbInput type="text" [(ngModel)]="trait.name" [ngModelOptions]="{standalone: true}" placeholder="Trait name" class="trait-input">
+                      <button nbButton status="basic" size="tiny" (click)="removeTrait(i, ti)" [disabled]="(config.behavioralTraits?.length || 0) <= 1" type="button"><nb-icon icon="close-outline"></nb-icon></button>
+                    </div>
+                    <button *ngIf="ti === config.behavioralTraits.length - 1" nbButton status="primary" size="tiny" (click)="addTrait(i)" type="button" class="add-trait-btn"><nb-icon icon="plus-outline"></nb-icon> Add trait</button>
+                  </td>
+                  <td>
+                    <input type="number" nbInput [(ngModel)]="trait.maxScore" [ngModelOptions]="{standalone: true}" min="0" step="1" class="max-score-input" [readonly]="true">
+                  </td>
+                  <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length" class="text-center category-total">
+                    <strong>{{ getCategoryMaxScore(config) }}</strong>
+                  </td>
+                  <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length">
+                    <button nbButton status="basic" size="tiny" (click)="removeDepictCategory(i)" type="button"><nb-icon icon="trash-2-outline"></nb-icon></button>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4"><strong>Total DEPICT Score:</strong></td>
+                <td></td>
+                <td><strong [class.valid-total]="getDepictTotal() === 70" [class.invalid-total]="getDepictTotal() !== 70">{{ getDepictTotal() }}</strong> / 70</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+          <div *ngIf="cycleForm.depictConfigs?.length && cycleForm.depictConfigs.length < 6" class="depict-add-row">
+            <button nbButton status="primary" size="small" (click)="addDepictCategory()" type="button"><nb-icon icon="plus-outline"></nb-icon> Add category</button>
+          </div>
+        </div>
+
+        <!-- B. Performance Bands (Functional KPI Rating) -->
+        <div class="bands-section">
+          <div class="bands-section-header">
+            <h5>Performance Bands of KPI/Functional KPI Parameters</h5>
+            <button nbButton status="basic" size="tiny" (click)="resetPerformanceBands()" type="button" nbTooltip="Reset to defaults">
+              <nb-icon icon="refresh-outline"></nb-icon> Reset
+            </button>
+          </div>
+          <p class="bands-subtitle">Define the score ranges and labels for functional KPI performance ratings.</p>
+          <table class="bands-table">
+            <thead>
+              <tr>
+                <th>Rating Level</th>
+                <th>Level</th>
+                <th>Min Score</th>
+                <th>Max Score</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let band of cycleForm.performanceBands; let i = index">
+                <td><input nbInput type="text" [(ngModel)]="band.code" [ngModelOptions]="{standalone: true}" placeholder="e.g. 1" class="band-code-input"></td>
+                <td><input nbInput type="text" [(ngModel)]="band.label" [ngModelOptions]="{standalone: true}" placeholder="e.g. Outstanding" class="band-label-input"></td>
+                <td><input nbInput type="number" [(ngModel)]="band.minScore" [ngModelOptions]="{standalone: true}" placeholder="None" class="band-score-input"></td>
+                <td><input nbInput type="number" [(ngModel)]="band.maxScore" [ngModelOptions]="{standalone: true}" placeholder="None" class="band-score-input"></td>
+                <td>
+                  <button nbButton status="basic" size="tiny" (click)="removePerformanceBand(i)" [disabled]="(cycleForm.performanceBands?.length || 0) <= 1" type="button">
+                    <nb-icon icon="close-outline"></nb-icon>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="bands-add-row">
+            <button nbButton status="primary" size="small" (click)="addPerformanceBand()" type="button">
+              <nb-icon icon="plus-outline"></nb-icon> Add band
+            </button>
+          </div>
+        </div>
+
+        <!-- C. Behavioral Competency Bands -->
+        <div class="bands-section">
+          <div class="bands-section-header">
+            <h5>Accumulated Behavioral Assessment Band</h5>
+            <button nbButton status="basic" size="tiny" (click)="resetBehavioralBands()" type="button" nbTooltip="Reset to defaults">
+              <nb-icon icon="refresh-outline"></nb-icon> Reset
+            </button>
+          </div>
+          <p class="bands-subtitle">Define the score ranges and grade labels for behavioral competency ratings.</p>
+          <table class="bands-table">
+            <thead>
+              <tr>
+                <th>Grade</th>
+                <th>Level</th>
+                <th>Min Score</th>
+                <th>Max Score</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let band of cycleForm.behavioralCompetencyBands; let i = index">
+                <td><input nbInput type="text" [(ngModel)]="band.code" [ngModelOptions]="{standalone: true}" placeholder="e.g. A" class="band-code-input"></td>
+                <td><input nbInput type="text" [(ngModel)]="band.label" [ngModelOptions]="{standalone: true}" placeholder="e.g. Role Model" class="band-label-input"></td>
+                <td><input nbInput type="number" [(ngModel)]="band.minScore" [ngModelOptions]="{standalone: true}" placeholder="None" class="band-score-input"></td>
+                <td><input nbInput type="number" [(ngModel)]="band.maxScore" [ngModelOptions]="{standalone: true}" placeholder="None" class="band-score-input"></td>
+                <td>
+                  <button nbButton status="basic" size="tiny" (click)="removeBehavioralBand(i)" [disabled]="(cycleForm.behavioralCompetencyBands?.length || 0) <= 1" type="button">
+                    <nb-icon icon="close-outline"></nb-icon>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="bands-add-row">
+            <button nbButton status="primary" size="small" (click)="addBehavioralBand()" type="button">
+              <nb-icon icon="plus-outline"></nb-icon> Add band
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button nbButton status="success" (click)="openConfirmEmployeesModal()" [disabled]="loading">
+            <nb-icon icon="checkmark-outline"></nb-icon> Create cycle
+          </button>
+          <button nbButton status="basic" (click)="cancelCreateModal()" [disabled]="loading">Cancel</button>
+        </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #confirmEmployeesModalTemplate>
+  <nb-card class="confirm-employees-modal-card">
+    <nb-card-header>
+      <h4>Confirm: Employees in this cycle</h4>
+    </nb-card-header>
+    <nb-card-body class="confirm-employees-modal-body">
+      <p class="employees-subtitle">Joining month range: {{ getMonthLabel(cycleForm.joiningMonthFrom) }} – {{ getMonthLabel(cycleForm.joiningMonthTo) }}</p>
+      <div class="employees-actions-row">
+        <span>Add to cycle:</span>
+        <input nbInput type="text"
+               [(ngModel)]="employeeSearchInput"
+               placeholder="Search employee..."
+               [nbAutocomplete]="employeeAutocomplete"
+               class="add-employee-search"
+               fullWidth>
+        <nb-autocomplete #employeeAutocomplete (selectedChange)="onEmployeeAutocompleteSelect($event)">
+          <nb-option *ngFor="let e of getFilteredEmployeesForAdd()" [value]="e.fullName" (click)="selectEmployeeToAdd(e)">
+            {{ e.fullName }}
+          </nb-option>
+        </nb-autocomplete>
+      </div>
+      <div *ngIf="loadingPreview" class="loading-container"><nb-spinner size="medium"></nb-spinner></div>
+      <div *ngIf="!loadingPreview && getEffectivePreviewList().length === 0" class="empty-employees">
+        <p>No employees in this range. Add manually above or go back to adjust joining dates.</p>
+      </div>
+      <div *ngIf="!loadingPreview && getEffectivePreviewList().length > 0" class="employees-table-wrap">
+        <table class="employees-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Joining Date</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Source</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let emp of getEffectivePreviewList(); let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ emp.fullName }}</td>
+              <td>{{ formatDate(emp.joiningDate) }}</td>
+              <td>{{ emp.departmentName || '–' }}</td>
+              <td>{{ emp.designationName || '–' }}</td>
+              <td><span class="source-badge" [class.source-included]="emp.source === 'INCLUDED'">{{ emp.source === 'INCLUDED' ? 'Added' : 'By range' }}</span></td>
+              <td>
+                <button nbButton status="danger" size="tiny" (click)="emp.source === 'INCLUDED' ? removeIncluded(emp) : removeFromPreview(emp)" type="button" title="Remove from cycle">
+                  <nb-icon icon="trash-2-outline"></nb-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="employees-count">{{ getEffectivePreviewList().length }} employee(s) will be in this cycle.</p>
+      </div>
+      <div class="form-actions">
+        <button nbButton status="success" (click)="confirmAndCreateCycle()" [disabled]="loading">
+          <nb-icon icon="checkmark-outline"></nb-icon> Confirm
+        </button>
+        <button nbButton status="basic" (click)="closeConfirmModal()" [disabled]="loading">Back</button>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</ng-template>
+
+<ng-template #deleteCycleModalTemplate>
+  <nb-card style="min-width: 380px; max-width: 460px;">
+    <nb-card-header>
+      <div style="display: flex; align-items: center; gap: 8px; color: #dc3545;">
+        <nb-icon icon="alert-triangle-outline"></nb-icon>
+        <span>Delete Cycle</span>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <p *ngIf="cycleToArchive">
+        Delete <strong>{{ getCycleTypeLabel(cycleToArchive.cycleName) }} - {{ cycleToArchive.year }}</strong>?
+      </p>
+      <div style="margin-top: 12px;">
+        <label style="display: block; margin-bottom: 6px; font-size: 0.85rem;">
+          Type <strong>delete</strong> to confirm
+        </label>
+        <input
+          nbInput
+          fullWidth
+          [(ngModel)]="archiveConfirmText"
+          placeholder="delete"
+          autocomplete="off"
+          (paste)="$event.preventDefault()"
+        />
+      </div>
+    </nb-card-body>
+    <nb-card-footer style="display: flex; justify-content: flex-end; gap: 8px;">
+      <button nbButton status="basic" (click)="closeArchiveModal()" [disabled]="loading">Cancel</button>
+      <button
+        nbButton
+        status="danger"
+        [disabled]="archiveConfirmText !== 'delete' || loading"
+        (click)="onConfirmArchiveCycle()"
+      >
+        <nb-icon icon="trash-2-outline"></nb-icon>
+        Delete Cycle
+      </button>
+    </nb-card-footer>
+  </nb-card>
+</ng-template>
+
+<div class="performance-evaluation-hr-dashboard">
+  <nb-card>
+    <nb-card-header>
+      <div class="header-row">
+        <h3>Performance Evaluation Cycle Management</h3>
+        <button nbButton status="primary" (click)="onCreateCycle()" [disabled]="loading">
+          <nb-icon icon="plus-outline"></nb-icon>
+          Create New Cycle
+        </button>
+      </div>
+    </nb-card-header>
+
+    <nb-card-body>
+      <!-- Evaluation Tracking Section -->
+      <div #trackingSection class="evaluation-tracking-section">
+        <div class="tracking-section-header">
+          <button *ngIf="selectedCycleIdForTracking" nbButton status="basic" size="small" (click)="onBackFromTracking()" class="back-from-tracking-btn" nbTooltip="Back to cycles">
+            <nb-icon icon="arrow-back-outline"></nb-icon>
+          </button>
+          <h4>Evaluation Tracking – Workflow Stages</h4>
+        </div>
+
+        <div *ngIf="loadingHrDashboard" class="loading-container">
+          <nb-spinner size="large"></nb-spinner>
+        </div>
+
+        <div *ngIf="!loadingHrDashboard && hrDashboardData" class="tracking-content">
+          <!-- Stage Summary Cards -->
+          <div class="stage-summary-cards">
+            <div class="stage-card not-started">
+              <div class="stage-number">{{ getStageCount('NOT_STARTED') }}</div>
+              <div class="stage-label">Not Started</div>
+            </div>
+            <div class="stage-card employee">
+              <div class="stage-number">{{ getStageCount('EMPLOYEE_FILLS_UP') }}</div>
+              <div class="stage-label">Employee Fills Up</div>
+            </div>
+            <div class="stage-card submitted">
+              <div class="stage-number">{{ getStageCount('EMPLOYEE_SUBMITTED') }}</div>
+              <div class="stage-label">Employee Submitted</div>
+            </div>
+            <div class="stage-card supervisor">
+              <div class="stage-number">{{ getStageCount('SUPERVISOR_SCORED') }}</div>
+              <div class="stage-label">Supervisor Scored</div>
+            </div>
+            <div class="stage-card hod-approved">
+              <div class="stage-number">{{ getStageCount('HOD_APPROVED') }}</div>
+              <div class="stage-label">HOD Approved</div>
+            </div>
+          </div>
+
+          <!-- Cycle Statistics: Pie Chart + Department Table -->
+          <div class="cycle-stats-wrap">
+
+            <!-- Donut Pie Chart -->
+            <div class="pie-chart-card">
+              <h5 class="stats-card-title">Stage Distribution</h5>
+              <div class="pie-chart-inner">
+                <svg width="140" height="140" viewBox="0 0 140 140">
+                  <circle cx="70" cy="70" r="50" fill="none" stroke="#e4e9f2" stroke-width="22"/>
+                  <circle *ngFor="let seg of getPieSegments()"
+                          cx="70" cy="70" r="50"
+                          fill="none"
+                          [attr.stroke]="seg.color"
+                          stroke-width="22"
+                          [attr.stroke-dasharray]="seg.dashArray"
+                          [attr.stroke-dashoffset]="seg.dashOffset"
+                          stroke-linecap="butt"/>
+                  <text x="70" y="66" text-anchor="middle" class="pie-center-total">{{ hrDashboardData.employees.length }}</text>
+                  <text x="70" y="82" text-anchor="middle" class="pie-center-label">Total</text>
+                </svg>
+                <div class="pie-legend">
+                  <div class="pie-legend-item" *ngFor="let seg of getPieSegments()">
+                    <span class="pie-legend-dot" [style.background]="seg.color"></span>
+                    <span class="pie-legend-label">{{ seg.label }}</span>
+                    <span class="pie-legend-count">{{ seg.count }}</span>
+                    <span class="pie-legend-pct">({{ seg.percentage }}%)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Department-wise Statistics Table -->
+            <div class="dept-stats-card" *ngIf="getDepartmentStats().length > 0">
+              <h5 class="stats-card-title">Department-wise Statistics</h5>
+              <div class="dept-stats-table-wrap">
+                <table class="dept-stats-table">
+                  <thead>
+                    <tr>
+                      <th>Department</th>
+                      <th class="text-center">Total</th>
+                      <th class="text-center">Not Started</th>
+                      <th class="text-center">In Progress</th>
+                      <th class="text-center">HOD Approved</th>
+                      <th class="text-center">Done</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let stat of getDepartmentStats()">
+                      <td class="dept-name-cell">{{ stat.department }}</td>
+                      <td class="text-center">{{ stat.total }}</td>
+                      <td class="text-center">{{ stat.stageCounts['NOT_STARTED'] || 0 }}</td>
+                      <td class="text-center">
+                        {{ (stat.stageCounts['EMPLOYEE_FILLS_UP'] || 0) +
+                           (stat.stageCounts['EMPLOYEE_SUBMITTED'] || 0) +
+                           (stat.stageCounts['SUPERVISOR_SCORED'] || 0) }}
+                      </td>
+                      <td class="text-center">{{ stat.stageCounts['HOD_APPROVED'] || 0 }}</td>
+                      <td class="text-center">
+                        <span class="dept-done-badge" [class.badge-done]="stat.completionPct === 100">
+                          {{ stat.completionPct }}%
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Employee Table -->
+          <div class="tracking-table-section">
+            <div class="employee-list-header">
+              <h5>Employee List ({{ hrDashboardData.employees.length }} in cycle)</h5>
+              <div class="employee-list-search-wrap">
+                <input nbInput type="text"
+                       [(ngModel)]="employeeListSearchQuery"
+                       placeholder="Search by name, designation, department, supervisor..."
+                       class="employee-list-search"
+                       fullWidth>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="tracking-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Employee Name</th>
+                    <th>Designation</th>
+                    <th>Department</th>
+                    <th>Supervisor</th>
+                    <th>Workflow Stage</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let emp of getFilteredEmployeeList(); let i = index" [class.not-eligible]="emp.isEligibleForCycle === false">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ emp.employeeName || '-' }}</td>
+                    <td>{{ emp.designation || '-' }}</td>
+                    <td>{{ emp.department || '-' }}</td>
+                    <td>{{ emp.supervisorName || '-' }}</td>
+                    <td>
+                      <span class="stage-badge" [ngClass]="getWorkflowStageClass(emp.workflowStage)">
+                        {{ getWorkflowStageLabel(emp.workflowStage) }}
+                      </span>
+                      <span *ngIf="emp.isEligibleForCycle === false" class="eligibility-badge" nbTooltip="{{ emp.eligibilityMessage }}">Not eligible</span>
+                    </td>
+                    <td class="action-cell">
+                      <button nbButton status="basic" size="small" (click)="openEmployeeSummaryModal(emp)"
+                              nbTooltip="Quick summary">
+                        <nb-icon icon="info-outline"></nb-icon>
+                        Summary
+                      </button>
+                      <button nbButton status="info" size="small" (click)="viewEvaluationAsHr(emp)"
+                              [disabled]="emp.isEligibleForCycle === false"
+                              [nbTooltip]="emp.isEligibleForCycle === false ? (emp.eligibilityMessage || 'Not eligible') : 'View evaluation'">
+                        <nb-icon icon="eye-outline"></nb-icon>
+                        View
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!loadingHrDashboard && selectedCycleIdForTracking && !hrDashboardData" class="empty-tracking">
+          <p>No data available for this cycle.</p>
+        </div>
+      </div>
+
+      <!-- Create/Edit Form -->
+      <nb-card *ngIf="showCreateForm" class="form-card">
+        <nb-card-header>
+          <h4>{{ editingCycle ? 'Edit Cycle' : 'Create New Cycle' }}</h4>
+        </nb-card-header>
+        <nb-card-body>
+          <div class="form-grid">
+            <div class="form-item">
+              <label>Cycle Type <span class="required">*</span></label>
+              <nb-select [(ngModel)]="cycleForm.cycleName" (ngModelChange)="onCycleTypeChange()" placeholder="Select cycle type" fullWidth>
+                <nb-option *ngFor="let type of cycleTypes" [value]="type.value">{{ type.label }}</nb-option>
+              </nb-select>
+            </div>
+
+            <div class="form-item">
+              <label>Year <span class="required">*</span></label>
+              <input type="number" nbInput [(ngModel)]="cycleForm.year" (ngModelChange)="onCycleTypeChange()" placeholder="Year" fullWidth>
+            </div>
+
+            <div class="form-item">
+              <label>Start Date <span class="required">*</span></label>
+              <input nbInput type="date" [(ngModel)]="cycleForm.evaluationStartDate" placeholder="Start Date" fullWidth>
+            </div>
+
+            <div class="form-item">
+              <label>End Date <span class="required">*</span></label>
+              <input nbInput type="date" [(ngModel)]="cycleForm.evaluationEndDate" placeholder="End Date" fullWidth>
+            </div>
+
+            <div class="form-item">
+              <label>Joining Month From <span class="required">*</span></label>
+              <nb-select [(ngModel)]="cycleForm.joiningMonthFrom" placeholder="Select month" fullWidth>
+                <nb-option *ngFor="let m of monthOptions" [value]="m.value">{{ m.label }}</nb-option>
+              </nb-select>
+            </div>
+            <div class="form-item">
+              <label>Joining Month To <span class="required">*</span></label>
+              <nb-select [(ngModel)]="cycleForm.joiningMonthTo" placeholder="Select month" fullWidth>
+                <nb-option *ngFor="let m of monthOptions" [value]="m.value">{{ m.label }}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+
+          <div *ngIf="cycleForm.phase === 'LIVE'" class="phase-activation-section">
+            <span class="phase-activation-label">Phase Activation</span>
+            <div class="phase-activation-checkboxes">
+              <label class="phase-checkbox-label">
+                <input type="checkbox" [(ngModel)]="cycleForm.goalSettingActive">
+                Goal Setting Active
+              </label>
+              <label class="phase-checkbox-label">
+                <input type="checkbox" [(ngModel)]="cycleForm.evaluationPhaseActive">
+                Evaluation Active
+              </label>
+            </div>
+          </div>
+
+          <!-- A. DEPICT Value Framework (70 Marks) — all fields locked when editing an existing cycle -->
+          <div class="depict-section">
+            <h5>A. DEPICT Value Framework (70 Marks)</h5>
+            <p class="depict-subtitle">{{ (cycleForm.depictConfigs?.length || 0) }}/6 DEPICT categories. Add and fill each category (code, name, traits, max score). Total must equal 70.</p>
+            <div *ngIf="!!editingCycle" class="depict-readonly-banner info-banner">
+              <nb-icon icon="lock-outline"></nb-icon>
+              <span><strong>Read-only.</strong> DEPICT category scores cannot be changed after a cycle is created.</span>
+            </div>
+            <div *ngIf="!(cycleForm.depictConfigs?.length) || cycleForm.depictConfigs.length === 0" class="depict-empty">
+              <p>No categories added yet. Click "Add category" to add up to 6 DEPICT value categories.</p>
+              <button nbButton status="primary" size="small" (click)="addDepictCategory()" type="button" [disabled]="!!editingCycle">
+                <nb-icon icon="plus-outline"></nb-icon> Add category
+              </button>
+            </div>
+            <table *ngIf="cycleForm.depictConfigs?.length" class="depict-table">
+              <thead>
+                <tr>
+                  <th>Sl. No.</th>
+                  <th>Category Code</th>
+                  <th>Category Name</th>
+                  <th>Behavioral Trait</th>
+                  <th>Trait Max Score</th>
+                  <th>Category Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <ng-container *ngFor="let config of (cycleForm.depictConfigs || []); let i = index">
+                  <tr *ngFor="let trait of config.behavioralTraits; let ti = index">
+                    <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length" class="text-center">{{ i + 1 }}</td>
+                    <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length">
+                      <input nbInput type="text" [(ngModel)]="config.categoryCode" [ngModelOptions]="{standalone: true}" placeholder="e.g. D" class="category-code-input" [readonly]="!!editingCycle">
+                    </td>
+                    <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length">
+                      <input nbInput type="text" [(ngModel)]="config.categoryName" [ngModelOptions]="{standalone: true}" placeholder="e.g. Dedication" class="category-name-input" [readonly]="!!editingCycle">
+                    </td>
+                    <td>
+                      <div class="trait-row">
+                        <input nbInput type="text" [(ngModel)]="trait.name" [ngModelOptions]="{standalone: true}" placeholder="Trait name" class="trait-input" [readonly]="!!editingCycle">
+                        <button nbButton status="basic" size="tiny" (click)="removeTrait(i, ti)" [disabled]="!!editingCycle || (config.behavioralTraits?.length || 0) <= 1" type="button">
+                          <nb-icon icon="close-outline"></nb-icon>
+                        </button>
+                      </div>
+                      <button *ngIf="ti === config.behavioralTraits.length - 1" nbButton status="primary" size="tiny" (click)="addTrait(i)" type="button" [disabled]="!!editingCycle" class="add-trait-btn">
+                        <nb-icon icon="plus-outline"></nb-icon> Add trait
+                      </button>
+                    </td>
+                    <td>
+                      <input type="number" nbInput [(ngModel)]="trait.maxScore" [ngModelOptions]="{standalone: true}" min="0" step="1" class="max-score-input" [readonly]="true">
+                    </td>
+                    <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length" class="text-center category-total">
+                      <strong>{{ getCategoryMaxScore(config) }}</strong>
+                    </td>
+                    <td *ngIf="ti === 0" [attr.rowspan]="config.behavioralTraits.length">
+                      <button nbButton status="basic" size="tiny" (click)="removeDepictCategory(i)" type="button" title="Remove category" [disabled]="!!editingCycle">
+                        <nb-icon icon="trash-2-outline"></nb-icon>
+                      </button>
+                    </td>
+                  </tr>
+                </ng-container>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4"><strong>Total DEPICT Score:</strong></td>
+                  <td></td>
+                  <td>
+                    <strong [class.valid-total]="getDepictTotal() === 70" [class.invalid-total]="getDepictTotal() !== 70">{{ getDepictTotal() }}</strong> / 70
+                  </td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+            <div *ngIf="cycleForm.depictConfigs?.length && cycleForm.depictConfigs.length < 6" class="depict-add-row">
+              <button nbButton status="primary" size="small" (click)="addDepictCategory()" type="button" [disabled]="!!editingCycle">
+                <nb-icon icon="plus-outline"></nb-icon> Add category
+              </button>
+            </div>
+          </div>
+
+          <!-- B. Performance Bands (Functional KPI Rating) -->
+          <div class="bands-section">
+            <div class="bands-section-header">
+              <h5>Performance Bands of KPI/Functional KPI Parameters</h5>
+              <button nbButton status="basic" size="tiny" (click)="resetPerformanceBands()" type="button" nbTooltip="Reset to defaults">
+                <nb-icon icon="refresh-outline"></nb-icon> Reset
+              </button>
+            </div>
+            <p class="bands-subtitle">Define the score ranges and labels for functional KPI performance ratings.</p>
+            <table class="bands-table">
+              <thead>
+                <tr>
+                  <th>Rating Level</th>
+                  <th>Level</th>
+                  <th>Min Score</th>
+                  <th>Max Score</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let band of cycleForm.performanceBands; let i = index">
+                  <td><input nbInput type="text" [(ngModel)]="band.code" [ngModelOptions]="{standalone: true}" placeholder="e.g. 1" class="band-code-input"></td>
+                  <td><input nbInput type="text" [(ngModel)]="band.label" [ngModelOptions]="{standalone: true}" placeholder="e.g. Outstanding" class="band-label-input"></td>
+                  <td><input nbInput type="number" [(ngModel)]="band.minScore" [ngModelOptions]="{standalone: true}" placeholder="None" class="band-score-input"></td>
+                  <td><input nbInput type="number" [(ngModel)]="band.maxScore" [ngModelOptions]="{standalone: true}" placeholder="None" class="band-score-input"></td>
+                  <td>
+                    <button nbButton status="basic" size="tiny" (click)="removePerformanceBand(i)" [disabled]="(cycleForm.performanceBands?.length || 0) <= 1" type="button">
+                      <nb-icon icon="close-outline"></nb-icon>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="bands-add-row">
+              <button nbButton status="primary" size="small" (click)="addPerformanceBand()" type="button">
+                <nb-icon icon="plus-outline"></nb-icon> Add band
+              </button>
+            </div>
+          </div>
+
+          <!-- C. Behavioral Competency Bands -->
+          <div class="bands-section">
+            <div class="bands-section-header">
+              <h5>Accumulated Behavioral Assessment Band</h5>
+              <button nbButton status="basic" size="tiny" (click)="resetBehavioralBands()" type="button" nbTooltip="Reset to defaults">
+                <nb-icon icon="refresh-outline"></nb-icon> Reset
+              </button>
+            </div>
+            <p class="bands-subtitle">Define the score ranges and grade labels for behavioral competency ratings.</p>
+            <table class="bands-table">
+              <thead>
+                <tr>
+                  <th>Grade</th>
+                  <th>Level</th>
+                  <th>Min Score</th>
+                  <th>Max Score</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let band of cycleForm.behavioralCompetencyBands; let i = index">
+                  <td><input nbInput type="text" [(ngModel)]="band.code" [ngModelOptions]="{standalone: true}" placeholder="e.g. A" class="band-code-input"></td>
+                  <td><input nbInput type="text" [(ngModel)]="band.label" [ngModelOptions]="{standalone: true}" placeholder="e.g. Role Model" class="band-label-input"></td>
+                  <td><input nbInput type="number" [(ngModel)]="band.minScore" [ngModelOptions]="{standalone: true}" placeholder="None" class="band-score-input"></td>
+                  <td><input nbInput type="number" [(ngModel)]="band.maxScore" [ngModelOptions]="{standalone: true}" placeholder="None" class="band-score-input"></td>
+                  <td>
+                    <button nbButton status="basic" size="tiny" (click)="removeBehavioralBand(i)" [disabled]="(cycleForm.behavioralCompetencyBands?.length || 0) <= 1" type="button">
+                      <nb-icon icon="close-outline"></nb-icon>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="bands-add-row">
+              <button nbButton status="primary" size="small" (click)="addBehavioralBand()" type="button">
+                <nb-icon icon="plus-outline"></nb-icon> Add band
+              </button>
+            </div>
+          </div>
+
+          <!-- Employees section — only shown when editing an existing cycle -->
+          <div *ngIf="!!editingCycle" class="edit-employees-section">
+            <div class="edit-employees-header" (click)="showEditEmployeesSection = !showEditEmployeesSection">
+              <h5>
+                <nb-icon [icon]="showEditEmployeesSection ? 'chevron-down-outline' : 'chevron-right-outline'"></nb-icon>
+                Employees in Cycle
+                <span class="employees-count-badge">{{ editCycleEmployees.length }}</span>
+              </h5>
+            </div>
+
+            <div *ngIf="showEditEmployeesSection" class="edit-employees-body">
+              <div class="employees-actions-row">
+                <span>Add employee:</span>
+                <input nbInput type="text"
+                       [(ngModel)]="editEmployeeSearchInput"
+                       placeholder="Search employee..."
+                       [nbAutocomplete]="editEmployeeAutocomplete"
+                       class="add-employee-search"
+                       fullWidth>
+                <nb-autocomplete #editEmployeeAutocomplete>
+                  <nb-option *ngFor="let e of getFilteredEmployeesForEditAdd()" [value]="e.fullName" (click)="selectEmployeeForEditCycleAdd(e)">
+                    {{ e.fullName }}
+                  </nb-option>
+                </nb-autocomplete>
+              </div>
+
+              <div *ngIf="loadingEditCycleEmployees" class="loading-container">
+                <nb-spinner size="medium"></nb-spinner>
+              </div>
+
+              <div *ngIf="!loadingEditCycleEmployees && editCycleEmployees.length === 0" class="empty-employees">
+                <p>No employees in this cycle yet.</p>
+              </div>
+
+              <div *ngIf="!loadingEditCycleEmployees && editCycleEmployees.length > 0" class="employees-table-wrap">
+                <table class="employees-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Name</th>
+                      <th>Joining Date</th>
+                      <th>Department</th>
+                      <th>Designation</th>
+                      <th>Source</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let emp of editCycleEmployees; let i = index">
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ emp.fullName }}</td>
+                      <td>{{ formatDate(emp.joiningDate) }}</td>
+                      <td>{{ emp.departmentName || '–' }}</td>
+                      <td>{{ emp.designationName || '–' }}</td>
+                      <td><span class="source-badge" [class.source-included]="emp.source === 'INCLUDED'">{{ emp.source === 'INCLUDED' ? 'Added' : 'By range' }}</span></td>
+                      <td>
+                        <button nbButton status="danger" size="tiny" (click)="removeEmployeeFromEditCycle(emp)" type="button" title="Remove from cycle">
+                          <nb-icon icon="trash-2-outline"></nb-icon>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="employees-count">{{ editCycleEmployees.length }} employee(s) in this cycle.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button nbButton status="success" (click)="saveCycle()" [disabled]="loading">
+              <nb-icon icon="checkmark-outline"></nb-icon>
+              {{ editingCycle ? 'Update' : 'Create' }}
+            </button>
+            <button nbButton status="basic" (click)="cancelForm()" [disabled]="loading">
+              Cancel
+            </button>
+          </div>
+        </nb-card-body>
+      </nb-card>
+
+      <!-- Cycles List -->
+      <div class="cycles-section">
+        <h4>Evaluation Cycles</h4>
+        
+        <div *ngIf="loading" class="loading-container">
+          <nb-spinner size="large"></nb-spinner>
+        </div>
+
+        <div *ngIf="!loading && cycles.length === 0" class="empty-state">
+          <nb-icon icon="calendar-outline" [options]="{ animation: { type: 'pulse' } }"></nb-icon>
+          <p>No cycles found. Create your first evaluation cycle.</p>
+        </div>
+
+        <div *ngIf="!loading && cycles.length > 0" class="cycles-grid">
+          <nb-card *ngFor="let cycle of cycles" [class.active-cycle]="cycle.isActive" [class.selected-for-tracking]="selectedCycleIdForTracking === cycle.id" class="cycle-card" (click)="openCycleForTracking(cycle)">
+            <nb-card-header>
+              <div class="cycle-header">
+                <div>
+                  <h5>{{ getCycleTypeLabel(cycle.cycleName) }} - {{ cycle.year }}</h5>
+                  <span *ngIf="cycle.isActive" class="active-badge">Active</span>
+                </div>
+                <div class="cycle-actions" (click)="$event.stopPropagation()">
+                  <div class="phase-control-wrapper">
+                    <select class="phase-native-select"
+                            [ngModel]="cycle.phase"
+                            (ngModelChange)="onPhaseChange(cycle, $event)"
+                            (click)="$event.stopPropagation()"
+                            [disabled]="!canChangePhase(cycle)"
+                            [title]="canChangePhase(cycle) ? 'Change phase' : 'Only the cycle creator can change the phase'">
+                      <option *ngFor="let phase of phases" [value]="phase.value">{{ phase.label }}</option>
+                    </select>
+                    <span *ngIf="cycle.phase === 'LIVE'" class="effective-phase-badge"
+                          [class.badge-goal-setting]="cycle.effectivePhase === 'GOAL_SETTING'"
+                          [class.badge-evaluation]="cycle.effectivePhase === 'EVALUATION'"
+                          [class.badge-both]="cycle.effectivePhase === 'BOTH'"
+                          [class.badge-hold]="!cycle.effectivePhase || cycle.effectivePhase === 'HOLD'">
+                      {{ getEffectivePhaseLabel(cycle) }}
+                    </span>
+                  </div>
+                  <button nbButton status="basic" size="small" (click)="onEditCycle(cycle)" [disabled]="loading">
+                    <nb-icon icon="edit-outline"></nb-icon>
+                  </button>
+                  <button *ngIf="!isCycleDeleteDisabled" nbButton status="danger" size="small" (click)="onDeleteCycle(cycle)" [disabled]="loading"
+                          [nbTooltip]="cycle.isActive ? 'Warning: This is an active cycle. Deleting it will affect ongoing evaluations.' : ''"
+                          nbTooltipStatus="warning">
+                    <nb-icon icon="trash-2-outline"></nb-icon>
+                  </button>
+                </div>
+              </div>
+            </nb-card-header>
+            <nb-card-body>
+              <div class="cycle-details">
+                <div class="detail-item">
+                  <nb-icon icon="calendar-outline"></nb-icon>
+                  <span><strong>Start:</strong> {{ formatDate(cycle.evaluationStartDate) }}</span>
+                </div>
+                <div class="detail-item">
+                  <nb-icon icon="calendar-outline"></nb-icon>
+                  <span><strong>End:</strong> {{ formatDate(cycle.evaluationEndDate) }}</span>
+                </div>
+                <div class="detail-item" *ngIf="(cycle.joiningMonthFrom != null && cycle.joiningMonthTo != null) || (cycle.joiningDateFrom && cycle.joiningDateTo)">
+                  <nb-icon icon="people-outline"></nb-icon>
+                  <span><strong>Joining range:</strong>
+                    <ng-container *ngIf="cycle.joiningMonthFrom != null && cycle.joiningMonthTo != null">
+                      {{ getMonthLabel(cycle.joiningMonthFrom) }} – {{ getMonthLabel(cycle.joiningMonthTo) }}
+                    </ng-container>
+                    <ng-container *ngIf="(cycle.joiningMonthFrom == null || cycle.joiningMonthTo == null) && cycle.joiningDateFrom">
+                      {{ formatDate(cycle.joiningDateFrom) }} – {{ formatDate(cycle.joiningDateTo) }}
+                    </ng-container>
+                  </span>
+                </div>
+                <div class="detail-item" *ngIf="cycle.createdBy">
+                  <nb-icon icon="person-outline"></nb-icon>
+                  <span><strong>Created by:</strong> {{ getCreatorName(cycle.createdBy) }}</span>
+                </div>
+                <div class="detail-item" *ngIf="cycle.createdAt">
+                  <nb-icon icon="clock-outline"></nb-icon>
+                  <span><strong>Created:</strong> {{ formatDate(cycle.createdAt) }}</span>
+                </div>
+                <div class="detail-item depict-summary">
+                  <nb-icon icon="award-outline"></nb-icon>
+                  <span>{{ getDepictSummary(cycle) }}</span>
+                </div>
+                <div *ngIf="cycle.phase === 'LIVE'" class="phase-activation-panel" (click)="$event.stopPropagation()">
+                  <span class="phase-activation-panel-label">Phase Activation</span>
+                  <div class="phase-activation-panel-controls">
+                    <label class="phase-toggle-label">
+                      <input type="checkbox" [checked]="cycle.goalSettingActive" (change)="onPhaseActivationChange(cycle, 'goalSetting', $event)">
+                      <span>Goal Setting</span>
+                    </label>
+                    <label class="phase-toggle-label">
+                      <input type="checkbox" [checked]="cycle.evaluationPhaseActive" (change)="onPhaseActivationChange(cycle, 'evaluation', $event)">
+                      <span>Evaluation</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </nb-card-body>
+          </nb-card>
+        </div>
+      </div>
+
+      <!-- Active Cycle Highlight -->
+      <nb-card *ngIf="activeCycle" class="active-cycle-highlight">
+        <nb-card-body>
+          <div class="active-cycle-info">
+            <nb-icon icon="checkmark-circle-2-outline" status="success"></nb-icon>
+            <div>
+              <h5>Currently Active Cycle</h5>
+              <p>{{ getCycleTypeLabel(activeCycle.cycleName) }} - {{ activeCycle.year }} ({{ getPhaseLabel(activeCycle.phase) }})</p>
+              <small>{{ formatDate(activeCycle.evaluationStartDate) }} to {{ formatDate(activeCycle.evaluationEndDate) }}</small>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </nb-card-body>
+  </nb-card>
+</div>

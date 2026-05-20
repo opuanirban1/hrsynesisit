@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card class="card">
+      <nb-card-header class="card-title">Salary Head</nb-card-header>
+      <nb-card-body>
+        <form [formGroup]="salaryHeadForm" class="row">
+
+          <div class="col-sm-3">
+            <div class="form-group">
+              <!--              <input nbInput (change)="getSalaryHeadListByParam()" fullWidth placeholder="Salary Head"-->
+              <!--                     formControlName="salary_head">-->
+              <nb-select formControlName="salary_head" fullWidth placeholder="Salary Head">
+                <nb-option (click)="getSalaryHeadList()" value="{{item.id}}"
+                           *ngFor="let item of salaryHead">{{item.salary_head}}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="form-group">
+              <nb-select formControlName="allowance_type" fullWidth placeholder="Allowance Type">
+                <nb-option (click)="getSalaryHeadList()" value="{{item.id}}"
+                           *ngFor="let item of allowanceTypeList">{{item.type}}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="form-group">
+              <nb-select formControlName="allowance_dependency" fullWidth placeholder="Allowance Dependency">
+                <nb-option (click)="getSalaryHeadList()" value="{{item.id}}"
+                           *ngFor="let item of allowanceDependencyList">{{item.dependency}}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+                      <span class="file-btn"><button (click)="onReset()" nbButton status="primary" appearance="outline"
+                                                     shape="rectangle" size="medium" class="reset-btn">Reset <nb-icon
+                        icon="repeat-outline"></nb-icon></button>
+          </span>
+          </div>
+
+        </form>
+      </nb-card-body>
+    </nb-card>
+    <nb-card class="card">
+      <nb-card-body>
+        <ng2-smart-table class="smart-table" [settings]="settings" [source]="salaryHeadList">
+        </ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

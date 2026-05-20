@@ -1,0 +1,13 @@
+.vertical-tabset ::ng-deep .tabs {
+  display: flex;
+  align-content: center;
+  //flex-direction: column;
+}
+
+.vertical-tabset ::ng-deep .tab-link {
+  //border: solid;
+  //min-height: 7rem;
+  text-align: left;
+  padding: 1rem;
+  white-space: nowrap;
+}

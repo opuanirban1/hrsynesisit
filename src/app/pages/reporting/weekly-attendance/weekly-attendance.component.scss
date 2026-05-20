@@ -1,0 +1,122 @@
+/* Base structure */
+nb-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  nb-card-header .file-btn {
+    float: none !important;
+    flex-shrink: 0;
+  }
+  
+  nb-card-body {
+    overflow-x: auto;
+  }
+  
+  /* Extra small devices */
+  @media (max-width: 400px) {
+    nb-card-header {
+      flex-direction: column;
+      text-align: center;
+      padding: 12px 8px;
+      font-size: 14px;
+    }
+  
+    .file-btn {
+      margin-top: 14px !important;
+      width: 100%;
+    }
+  
+    .file-btn button {
+      min-height: 36px;
+      font-size: 12px;
+      padding: 8px 16px;
+      width: 100%;
+      max-width: 200px;
+    }
+  
+    nb-card-body { padding: 8px; }
+    ng2-smart-table table { min-width: 600px; }
+    ng2-smart-table th, ng2-smart-table td { padding: 4px 6px; font-size: 11px; }
+  }
+  
+  /* Small devices */
+  @media (max-width: 576px) {
+    nb-card-header {
+      flex-direction: column;
+      text-align: center;
+      padding: 16px 12px;
+      font-size: 16px;
+    }
+  
+    .file-btn { margin-top: 16px; width: 100%; }
+    .file-btn button { font-size: 13px; padding: 8px 20px; max-width: 250px; }
+  
+    nb-card-body { padding: 12px; }
+    ng2-smart-table table { min-width: 700px; }
+    ng2-smart-table th, ng2-smart-table td { padding: 6px 8px; font-size: 12px; }
+  }
+  
+  /* Tablets */
+  @media (max-width: 768px) {
+    nb-card-header {
+      flex-direction: column;
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 18px;
+    }
+  
+    .file-btn {
+      margin-top: 10px !important;
+      width: 100%;
+    }
+  
+    .file-btn button {
+      font-size: 14px;
+      padding: 10px 24px;
+      max-width: 300px;
+    }
+  
+    nb-card-body { padding: 16px; }
+    ng2-smart-table table { min-width: 800px; }
+    ng2-smart-table th, ng2-smart-table td { padding: 8px 10px; font-size: 13px; }
+  }
+  
+  /* Medium devices */
+  @media (max-width: 992px) {
+    nb-card-header {
+      justify-content: space-between;
+      padding: 24px 20px;
+      font-size: 20px;
+    }
+  
+    .file-btn button { font-size: 14px; padding: 10px 20px; }
+    nb-card-body { padding: 20px; }
+    ng2-smart-table table { min-width: 900px; }
+    ng2-smart-table th, ng2-smart-table td { padding: 10px 12px; font-size: 14px; }
+  }
+  
+  /* Large devices */
+  @media (max-width: 1200px) {
+    nb-card-header { padding: 28px 24px; font-size: 22px; }
+    .file-btn button { font-size: 15px; padding: 12px 24px; }
+    nb-card-body { padding: 24px; }
+    ng2-smart-table table { min-width: 1000px; }
+    ng2-smart-table th, ng2-smart-table td { padding: 12px 14px; font-size: 15px; }
+  }
+  
+  /* Ultra-wide */
+  @media (min-width: 2000px) {
+    nb-card { max-width: 80%; margin: 40px auto; }
+  
+    nb-card-header {
+      padding: 32px 28px;
+      font-size: 24px;
+    }
+  
+    .file-btn button { font-size: 16px; padding: 14px 28px; }
+    nb-card-body { padding: 28px; }
+    ng2-smart-table th, ng2-smart-table td { padding: 14px 16px; font-size: 16px; }
+  }
+  

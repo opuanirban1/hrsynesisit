@@ -1,0 +1,60 @@
+<!--<form [formGroup]="saveUserRoleForm">-->
+<nb-card>
+  <nb-card-body>
+    <div class="row">
+      <div class="col-md-3"><label><b>Employee Name </b></label></div>
+      <div class="col-md-3"><span>: {{userInfo.fullName}}</span></div>
+    </div>
+    <div class="row">
+      <div class="col-md-3"><label><b>Department Name </b></label></div>
+      <div class="col-md-3"><span>: {{userInfo?.department?.longName}}</span></div>
+    </div>
+    <div class="row">
+      <div class="col-md-3"><label><b>Designation Name </b></label></div>
+      <div class="col-md-3"><span>: {{userInfo?.designation?.longName}}</span></div>
+    </div>
+    <div class="row">
+      <div class="col-md-3"><label><b>Role Name </b></label></div>
+      <div class="col-md-3"><span>: {{userRolePermissionInfo?.roleName}}</span></div>
+    </div>
+    <div class="row" *ngIf="userRolePermissionInfo?.roleName==='ADMIN'">
+      <div class="col-md-3"><label><b>Permission Level </b></label></div>
+      <div class="col-md-3"><span>: {{userRolePermissionInfo?.approvalPermissionName}}</span></div>
+    </div>
+    <br>
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="label">User Role <span class="text-danger">*</span></label>
+          <nb-select fullWidth [(ngModel)]="roleName" placeholder="Select User Role">
+            <nb-option *ngIf="userRolePermissionInfo?.roleName!=='EMPLOYEE'" value="EMPLOYEE">{{'EMPLOYEE'}}</nb-option>
+            <nb-option value="ADMIN">{{"ADMIN"}}</nb-option>
+          </nb-select>
+        </div>
+      </div>
+      <div class="col-sm-6" *ngIf="roleName==='ADMIN'">
+        <div class="form-group">
+          <label class="label">Permission Level <span class="text-danger">*</span></label>
+          <nb-select fullWidth [(ngModel)]="levelOfPermission" placeholder="Select User Role">
+            <nb-option *ngIf="userRolePermissionInfo?.approvalPermissionName!=='VERIFY'"
+                       value="VERIFY">{{'VERIFY'}}</nb-option>
+            <nb-option *ngIf="userRolePermissionInfo?.approvalPermissionName!=='APPROVE'"
+                       value="APPROVE">{{"APPROVE"}}</nb-option>
+          </nb-select>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="form-group">
+          <!--            (click)="onSubmit()" [disabled]="changeLength===0"-->
+          <button Class="save" type="submit" (click)="onSubmit()"
+                  [disabled]="roleName!=='ADMIN' && roleName!=='EMPLOYEE'">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+<!--</form>-->

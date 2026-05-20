@@ -1,0 +1,534 @@
+<ngx-dashboard-new></ngx-dashboard-new>
+<div class="container">
+  <div class="d-flex bd-high">
+    <!--    <div class="p-2 flex-grow-1 bd-highlight body-Heading">Managerial Dashboard</div>-->
+    <!--    <div class="p-2 bd-highlight">-->
+    <!--      <button (click)="filterDivButton()" class="btn btn-link downloadBtnList">-->
+    <!--        <img src="assets/images/list-icon.png">-->
+    <!--      </button>-->
+    <!--    </div>-->
+  </div>
+  <!--  <div class="container cardCustom mb-2" *ngIf="filterDivArea">-->
+  <!--    <div class="row">-->
+  <!--      <div class="col-md-8">-->
+  <!--          <nb-select placeholder="Search by month" [(ngModel)]="month" style="font-size: 11px; appearance: none;" fullWidth (ngModelChange)="onDateChange(month)">-->
+  <!--            <nb-option *ngFor="let option of options" [value]="option.value" [disabled]="option.value > getMonth" style="font-size: 11px;">-->
+  <!--              {{ option.viewValue }} <span>{{ liveDate | date : ", yyyy" }}</span>-->
+  <!--            </nb-option>-->
+  <!--          </nb-select>-->
+  <!--      </div>-->
+  <!--&lt;!&ndash;      <div class="col-md-5"><input type="date" placeholder="Form" class="form-control filter-form-control"></div>&ndash;&gt;-->
+  <!--&lt;!&ndash;      <div class="col-md-3"><input type="text" placeholder="select team" class="form-control filter-form-control"></div>&ndash;&gt;-->
+  <!--      <div class="col-md-4">-->
+  <!--        <button class="filter-button" (click)="applyFilter()"-->
+  <!--        >Apply Filter</button>-->
+  <!--      </div>-->
+  <!--    </div>-->
+  <!--  </div>-->
+  <div class="col-sm-12 cardCustom  card-shadow mbCustom-1">
+    <div class="d-flex justify-content-between align-items-center">
+      <h6>Today's Attendance Summary</h6>
+      <button class="btn btn-link downloadBtn" (click)="downloadPageAsPDF()">
+        <img src="assets/images/download-icon.png"> Download PDF
+      </button>
+    </div>
+    <hr style="background-color: #E6EEF3; height: 1px; width: 100%;">
+    <div class="d-flex attendance-summary-container bd-highlight mb-3">
+      <div class="mng-dash-box">
+        <div class="attendance-summary-box-dark">
+          <h6>Team Members</h6>
+          <p>{{ attendanceSummary?.totalMember }}</p>
+        </div>
+      </div>
+      <div class="mng-dash-box">
+        <div class="attendance-summary-box-dark">
+          <h6>Present <img class="expand-img" (click)="openModalPresent('PRESENT')" src="assets/images/dataShowIcon.svg"
+                           alt=""></h6>
+          <p>{{ attendanceSummary?.totalPresent }}</p>
+        </div>
+      </div>
+      <div class="mng-dash-box">
+        <div class="attendance-summary-box-dark">
+          <h6>Absent <img class="expand-img" (click)="openModalAbsent('ABSENT')" src="assets/images/dataShowIcon.svg"
+                          alt=""></h6>
+          <p>{{ attendanceSummary?.totalAbsent }}</p>
+        </div>
+      </div>
+      <div class="mng-dash-box box-light">
+        <div class="attendance-summary-box-ligth">
+          <h6>Work from Office <img class="expand-img" (click)="openModalOffice('OFFICE')"
+                                    src="assets/images/dataShowIcon.svg" alt=""></h6>
+          <p>{{ attendanceSummary?.totalWorkFromOffice }}</p>
+        </div>
+      </div>
+      <div class="mng-dash-box box-light">
+        <div class="attendance-summary-box-ligth">
+          <h6>Work From Home <img class="expand-img" (click)="openModalSamlHome('HOME')"
+                                  src="assets/images/dataShowIcon.svg" alt=""></h6>
+          <p>{{ attendanceSummary?.totalWorkFromHome }}</p>
+        </div>
+      </div>
+      <div class="mng-dash-box box-light">
+        <div class="attendance-summary-box-ligth">
+          <h6>Client Meeting <img class="expand-img" (click)="openModalSamlClient('CLIENT')"
+                                  src="assets/images/dataShowIcon.svg" alt=""></h6>
+          <p>{{ attendanceSummary?.totalClientMeeting }}</p>
+        </div>
+      </div>
+      <div class="mng-dash-box box-light">
+        <div class="attendance-summary-box-ligth">
+          <h6>On Leave <img class="expand-img" class="expand-img" (click)="openModalSamlOnLeave('ON_LEAVE')"
+                            src="assets/images/dataShowIcon.svg" alt=""></h6>
+          <p>{{ attendanceSummary?.totalOnLeave }}</p>
+        </div>
+      </div>
+      <div class="mng-dash-box box-light">
+        <div class="attendance-summary-box-ligth">
+          <h6>Late <img class="expand-img" (click)="openModalSamlLate('LATE')" src="assets/images/dataShowIcon.svg"
+                        alt=""></h6>
+          <p>{{ attendanceSummary?.totalLater }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-12 cardCustom box-height-three card-shadow mbCustom-1">
+    <div class="d-flex justify-content-between bd-highlight mb-3 dataTitle">
+      <div class="p-2 bd-highlight">Daily Attendance Chart</div>
+    </div>
+    <div>
+      <ngx-area-chart [value]="monthValueForAttendance"></ngx-area-chart>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-6">
+      <div class="col-sm-12 cardCustom">
+        <div class="dataTitle">
+          <div class="p-2 bd-highlight">Average Working hours</div>
+          <div class="select-container">
+            <nb-select
+              placeholder="Search by month"
+              [(ngModel)]="month"
+              class="month-select"
+              (ngModelChange)="onDateChange(month)">
+              <nb-option
+                *ngFor="let option of options"
+                [value]="option.value"
+                [disabled]="option.value > getMonth">
+                {{ option.viewValue }} <span>{{ liveDate | date : ", yyyy" }}</span>
+              </nb-option>
+            </nb-select>
+          </div>
+        </div>
+        <div class="chart-container">
+          <ngx-half-donut-chart-work-hours [value]="month"></ngx-half-donut-chart-work-hours>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="col-sm-12 cardCustom box-height-three card-shadow mbCustom-1">
+        <div class="d-flex justify-content-between bd-highlight mb-3 dataTitle">
+          <div class="p-2 bd-highlight">Arrival Pattern
+          </div>
+
+
+        </div>
+        <div>
+
+          <ngx-stacked-chart></ngx-stacked-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-7">
+      <div class="col-sm-12 cardCustom box-height-three card-shadow mbCustom-1">
+        <div class="d-flex justify-content-between bd-highlight mb-3 dataTitle">
+          <div class="p-2 bd-highlight">Average Work Location</div>
+          <div class="p-2 bd-highlight">
+            <!--            <button class="btn btn-dataRigth"><span>{{ liveDate | date : "yyyy" }} </span> <img-->
+            <!--              src="assets/images/calendar.png"></button>-->
+
+          </div>
+        </div>
+        <div>
+          <ngx-bar-cgart-for-work-average-location></ngx-bar-cgart-for-work-average-location>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-5">
+      <div class="col-sm-12 cardCustom  card-shadow mbCustom-1">
+        <div class="d-flex justify-content-between bd-highlight mb-3 dataTitle">
+          <div class="p-2 bd-highlight">Leave Distribution</div>
+          <div class="p-2 bd-highlight">
+<!--            <button class="btn btn-dataRigth">{{ currentDate }} <img src="assets/images/calendar.png"></button>-->
+            <div class="select-container">
+              <nb-select
+                placeholder="Search by month"
+                [(ngModel)]="monthValue"
+                class="month-select">
+                <nb-option
+                  *ngFor="let option of options"
+                  [value]="option.value"
+                  [disabled]="option.value > getMonth">
+                  {{ option.viewValue }} <span>{{ liveDate | date : ", yyyy" }}</span>
+                </nb-option>
+              </nb-select>
+            </div>
+          </div>
+        </div>
+        <div>
+          <ngx-leave-chart [value]="monthValue"></ngx-leave-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" id="pdf-page-break-section">
+    <div class="col-sm-6">
+      <div class="col-sm-12 cardCustom box-height-three card-shadow mbCustom-1">
+        <div class="d-flex justify-content-between bd-highlight mb-3 dataTitle">
+          <div class="p-2 bd-highlight">Top 10 Employees by Attendance</div>
+          <div class="p-2 bd-highlight d-flex align-items-center">
+            
+            <nb-select
+              placeholder="Search by month"
+              [(ngModel)]="topEmployeesMonth"
+              class="month-select"
+              (ngModelChange)="onTopEmployeesMonthChange($event)">
+              <nb-option
+                *ngFor="let option of options"
+                [value]="option.value"
+                [disabled]="option.value > getMonth">
+                {{ option.viewValue }} <span>{{ liveDate | date : ", yyyy" }}</span>
+              </nb-option>
+            </nb-select>
+            <button class="btn btn-link downloadBtn-icon me-2" (click)="downloadTopEmployeesExcel()">
+              <img src="assets/images/download-icon.png">
+            </button>
+          </div>
+        </div>
+        <div>
+          <div class="table-container">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="tableTitleFont">Employee Name</th>
+                    <th class="tableTitleFont">Department</th>
+                    <th class="tableTitleFont text-center">Present Days</th>
+                    <th class="tableTitleFont text-center">Actual Days</th>
+                    <th class="tableTitleFont text-center">Duration (hrs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let emp of topEmployees?.slice(0, 10)">
+                    <td class="tableDataFont">{{emp.employeeName}}</td>
+                    <td class="tableDataFont">{{emp.departmentName}}</td>
+                    <td class="tableDataFont text-center">{{emp.presentDays}}</td>
+                    <td class="tableDataFont text-center">{{emp.maxAttendanceCount}}</td>
+                    <td class="tableDataFont text-center">{{(emp.duration / 3600).toFixed(2)}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="col-sm-12 cardCustom box-height-three card-shadow mbCustom-1">
+        <div class="d-flex justify-content-between bd-highlight mb-3 dataTitle">
+          <div class="p-2 bd-highlight">Bottom 10 Employees by Attendance</div>
+          <div class="p-2 bd-highlight d-flex align-items-center">
+            
+            <nb-select
+              placeholder="Search by month"
+              [(ngModel)]="bottomEmployeesMonth"
+              class="month-select"
+              (ngModelChange)="onBottomEmployeesMonthChange($event)">
+              <nb-option
+                *ngFor="let option of options"
+                [value]="option.value"
+                [disabled]="option.value > getMonth">
+                {{ option.viewValue }} <span>{{ liveDate | date : ", yyyy" }}</span>
+              </nb-option>
+            </nb-select>
+            <button class="btn btn-link downloadBtn-icon me-2" (click)="downloadBottomEmployeesExcel()">
+              <img src="assets/images/download-icon.png">
+            </button>
+          </div>
+        </div>
+        <div>
+          <div class="table-container">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th class="tableTitleFont">Employee Name</th>
+                    <th class="tableTitleFont">Department</th>
+                    <th class="tableTitleFont text-center">Present Days</th>
+                    <th class="tableTitleFont text-center">Actual Days</th>
+                    <th class="tableTitleFont text-center">Duration (hrs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let emp of bottomEmployees?.slice(0, 10)">
+                    <td class="tableDataFont">{{emp.employeeName}}</td>
+                    <td class="tableDataFont">{{emp.departmentName}}</td>
+                    <td class="tableDataFont text-center">{{emp.presentDays}}</td>
+                    <td class="tableDataFont text-center">{{emp.maxAttendanceCount}}</td>
+                    <td class="tableDataFont text-center">{{(emp.duration / 3600).toFixed(2)}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex bd-high">
+    <div class="p-2 flex-grow-1 bd-highlight body-Heading">Team Report</div>
+    <!--    <div class="p-2 bd-highlight">-->
+    <!--        <div class="input-group mb-2 mr-sm-2">-->
+    <!--          &lt;!&ndash;                  <div class="input-group-prepend">&ndash;&gt;-->
+    <!--          &lt;!&ndash;                    <div class="input-group-text">&ndash;&gt;-->
+    <!--          &lt;!&ndash;                        <img src="assets/images/search-Icon.png">&ndash;&gt;-->
+    <!--          &lt;!&ndash;                    </div>&ndash;&gt;-->
+    <!--          &lt;!&ndash;               style="background-image: url('assets/images/search-Icon.png');"    </div>&ndash;&gt;-->
+    <!--          <input icon="search" type="text" [(ngModel)]="teamName" name="teamName"-->
+    <!--                 class="form-control searchInput" placeholder="     Search...">-->
+    <!--        </div>-->
+    <!--    </div>-->
+    <!--    <div class="p-2 bd-highlight">-->
+    <!--      <button class="btn btn-link downloadBtn" (click)="getTeamReport()"> Search-->
+    <!--      </button>-->
+    <!--    </div>-->
+    <div class="p-2 bd-highlight">
+      <button class="btn btn-link downloadBtn" (click)="downloadWeeklyAttendanceReport()">
+        <img src="assets/images/download-icon.png"> Download Report
+      </button>
+    </div>
+  </div>
+  <nb-card>
+    <!--    <nb-card-header>-->
+    <!--      Smart Table-->
+    <!--    </nb-card-header>-->
+
+    <nb-card-body>
+      <ng2-smart-table [settings]="settings" [source]="source" (userRowSelect)="onUserRowSelect($event)">
+      </ng2-smart-table>
+    </nb-card-body>
+  </nb-card>
+</div>
+
+
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpen, 'fade': true}"
+     [style.display]="isModalOpen ? 'block' : 'none'">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">{{ modalTitle }}</h6>
+        <button type="button" class="close" (click)="closeModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="row modalBodyAreaa">
+          <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="p-2">
+                <div class="input-group mb-2 mr-sm-2">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text">
+                      <img src="assets/images/search-Icon.png">
+                    </div>
+                  </div>
+                  <input type="text"
+                         class="form-control searchInput"
+                         placeholder="Search by name"
+                         [(ngModel)]="modalSearchText">
+                </div>
+              </div>
+              <div class="p-2">
+                <button class="btn btn-link downloadBtn">
+                  <img src="assets/images/download-icon.png"> Download Report
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table">
+                <tr class="whiteRow">
+                  <td class="tableTitleFont">Name</td>
+                  <td class="tableTitleFont">Designation</td>
+                  <td class="tableTitleFont">Department</td>
+                  <td class="tableTitleFont">Date</td>
+                  <td class="tableTitleFont" *ngIf="!hideWorkLocationColumn">Work Location</td>
+                  <td class="tableTitleFont" *ngIf="!hideTimeColumns">In Time</td>
+                  <td class="tableTitleFont" *ngIf="!hideTimeColumns">Out Time</td>
+                  <td class="tableTitleFont" *ngIf="!hideStatusColumn">Status</td>
+                </tr>
+                <tr class="whiteRow" *ngFor="let e of filterModalAttendanceList()">
+                  <td class="tableDataFont">{{ e.employeeName }}</td>
+                  <td class="tableDataFont">{{ e.designation }}</td>
+                  <td class="tableDataFont">{{ e.departmentName }}</td>
+                  <td class="tableDataFont">{{ e.attendanceDate }}</td>
+                  <td class="tableDataFont" *ngIf="!hideWorkLocationColumn">{{ e.workLocation }}</td>
+                  <td class="tableDataFont" *ngIf="!hideTimeColumns">{{ e.inTime }}</td>
+                  <td class="tableDataFont" *ngIf="!hideTimeColumns">{{ e.outTime }}</td>
+                  <td class="tableDataFont" *ngIf="!hideStatusColumn"><b>{{ e.status }}</b></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenSamll, 'fade': true}"
+     [style.display]="isModalOpenSamll ? 'block' : 'none'">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">{{ modalTitle }}</h6>
+        <button type="button" class="close" (click)="closeModalSmall()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="row modalBodyAreaa">
+          <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="p-2">
+                <div class="input-group mb-2 mr-sm-2">
+                  <div class="input-group-prepend">
+                    <div class="input-group-text">
+                      <img src="assets/images/search-Icon.png">
+                    </div>
+                  </div>
+                  <input type="text"
+                         class="form-control searchInput"
+                         placeholder="Search by name"
+                         [(ngModel)]="modalSearchText">
+                </div>
+              </div>
+              <div class="p-2">
+                <button class="btn btn-link downloadBtn">
+                  <img src="assets/images/download-icon.png"> Download Report
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table">
+                <tr class="whiteRow">
+                  <td class="tableTitleFont">Name</td>
+                  <td class="tableTitleFont">Designation</td>
+                  <td class="tableTitleFont">Department</td>
+                  <td class="tableTitleFont">Date</td>
+                  <td class="tableTitleFont" *ngIf="!hideWorkLocationColumn">Work Location</td>
+                  <td class="tableTitleFont" *ngIf="!hideTimeColumns">In Time</td>
+                  <td class="tableTitleFont" *ngIf="!hideTimeColumns">Out Time</td>
+                  <td class="tableTitleFont" *ngIf="showClientNameColumn">Client Name</td>
+                  <td class="tableTitleFont" *ngIf="!hideStatusColumn">Status</td>
+                  <td class="tableTitleFont" *ngIf="hideLeaveTypeColumn">Leave Type</td>
+                </tr>
+                <tr class="whiteRow" *ngFor="let e of filterModalAttendanceList()">
+                  <td class="tableDataFont">
+                    {{ e.employeeName }}
+                  </td>
+                  <td class="tableDataFont">{{ e.designation }}</td>
+                  <td class="tableDataFont">{{ e.departmentName }}</td>
+                  <td class="tableDataFont">{{ e.attendanceDate }}</td>
+                  <td class="tableDataFont" *ngIf="!hideWorkLocationColumn">{{ e.workLocation }}</td>
+                  <td class="tableDataFont" *ngIf="!hideTimeColumns">{{ e.inTime }}</td>
+                  <td class="tableDataFont" *ngIf="!hideTimeColumns">{{ e.outTime }}</td>
+                  <td class="tableDataFont" *ngIf="showClientNameColumn">{{ e.clientName }}</td>
+                  <td class="tableDataFont" *ngIf="!hideStatusColumn"><b>{{ e.status }}</b></td>
+                  <td class="tableDataFont" *ngIf="hideLeaveTypeColumn">{{ e.leaveType }}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Update the team report details modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isTeamReportModalOpen, 'fade': true}"
+     [style.display]="isTeamReportModalOpen ? 'block' : 'none'">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="d-flex justify-content-between w-100">
+          <div class="d-flex align-items-center">
+            <h6 class="modal-title">Attendance Report</h6>
+          </div>
+          <button type="button" class="close" (click)="closeTeamReportModal()">
+            <span>&times;</span>
+          </button>
+        </div>
+      </div>
+      <div class="p-3 border-bottom">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <span class="font-weight-bold">Team: {{ selectedTeamName }}</span>
+          </div>
+          <div class="input-group" style="width: 300px;">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search employee..."
+              [(ngModel)]="searchText"
+              style="height: 35px; font-size: 14px;">
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+          <table class="table">
+            <tr class="whiteRow">
+              <td class="tableTitleFont">Name</td>
+              <td class="tableTitleFont">Designation</td>
+              <td class="tableTitleFont">Department</td>
+              <td class="tableTitleFont">Date</td>
+              <td class="tableTitleFont">Work Location</td>
+              <td class="tableTitleFont">In Time</td>
+              <td class="tableTitleFont">Out Time</td>
+              <td class="tableTitleFont">Status</td>
+            </tr>
+            <tr class="whiteRow" *ngFor="let item of filterTeamReportDetails()">
+              <td class="tableDataFont">{{ item.employeeName }}</td>
+              <td class="tableDataFont">{{ item.designation }}</td>
+              <td class="tableDataFont">{{ item.departmentName }}</td>
+              <td class="tableDataFont">{{ item.attDate | date:'dd-MM-yyyy' }}</td>
+              <td class="tableDataFont">{{ item.workLocatin || 'N/A' }}</td>
+              <td class="tableDataFont">{{ item.inTime === '00:00:00' ? 'Not Checked In' : (item.inTime || 'N/A') }}
+              </td>
+              <td
+                class="tableDataFont">{{ item.outTime === '00:00:00' ? 'Not Checked Out' : (item.outTime || 'N/A') }}
+              </td>
+              <td class="tableDataFont" [ngClass]="{
+                  'status-absent': item.status === 'Absent',
+                  'status-late': item.status === 'Late',
+                  'status-late-early': item.status === 'Late & Early',
+                  'status-early': item.status === 'Early',
+                  'status-on-time': item.status === 'On Time',
+                  'status-on-leave': item.status === 'On Leave'
+              }">{{ item.status }}
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

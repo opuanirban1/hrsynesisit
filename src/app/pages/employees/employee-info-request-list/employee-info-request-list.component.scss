@@ -1,0 +1,115 @@
+.add-button {
+  float: right;
+  font-weight: 500;
+  background: red;
+  border-radius: 1.25rem !important;
+}
+
+.table-top {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  gap: 10px;
+}
+
+.seleted {
+  background-color: white !important;
+}
+
+/*:host deep/ ng2-smart-table table tr {
+  //background: white!important;
+  border: none;
+  border-bottom: 1px solid #edf1f7;
+}
+
+:host deep/ ng2-smart-table table tr td {
+  border: none;
+  text-align: center;
+}
+
+
+:host deep/ ng2-smart-table thead > tr {
+  text-align: center;
+}
+
+:host deep/ ng2-smart-table thead > tr > td {
+  background-color: #fff;
+}
+
+:host deep/ ng2-smart-table thead > tr > th {
+  font-weight: bold !important;
+  background-color: #f7f9fc;
+  color: #002143;
+}*/
+
+.card-title {
+  border-bottom: 3px solid #edf1f7 !important;
+  text-align: center;
+  color: #8f9bb3;
+  text-transform: uppercase;
+}
+
+.search-icon {
+  color: #8f9bb3;
+  position: absolute;
+  top: 8.2%;
+  left: 13rem;
+  z-index: 1;
+  font-size: 1.25rem;
+}
+
+.employee-card {
+  border-radius: 1.25rem;
+}
+
+.search-input {
+  border-radius: 1.25rem !important;
+  width: 100%;
+  font-weight: 500;
+}
+
+.status-filter {
+  border-radius: 1.25rem !important;
+  font-weight: 500;
+  max-width: 120px;
+  min-width: 100px;
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .add-button {
+    float: none;
+    margin-top: 5px;
+    width: 100%;
+  }
+  .button-container {
+    justify-content: center;
+    margin-top: 10px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .status-filter {
+    width: 100%;
+    max-width: 100%;
+    min-width: 100%;
+  }
+  .table-top {
+    flex-direction: column;
+  }
+  .table-top > div:first-child {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .table-top > div:last-child {
+    width: 100%;
+  }
+  .nb-theme-default [nbInput].size-medium:not(.input-full-width) {
+    max-width: 0rem!important;
+  }
+}

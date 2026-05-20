@@ -1,0 +1,120 @@
+<div>
+  <nb-card>
+    <!-- Desktop Header -->
+    <nb-card-header class="holidayHeader">
+      <div class="row">
+        <h6 class="col-md-6">Holidays</h6>
+        <div *ngIf="userRole!=='EMPLOYEE'" class="col-md-6">
+          <button class="header-btn" type="submit" nbButton (click)="onCreatePress()">
+            <nb-icon icon="plus-circle-outline"></nb-icon>
+            Add Holiday
+          </button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="row report-filter" [formGroup]="dateForm">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>From Date:</label>
+              <input class="report-select" nbInput fullWidth placeholder="Select Date"
+                     [nbDatepicker]="fromDate" formControlName="fromDate" required />
+              <nb-datepicker #fromDate [min]="minDate" [max]="maxDate" appendToBody></nb-datepicker>
+              <div *ngIf="dateForm.get('fromDate')?.hasError('fromDateAfterToDate')" class="error-message">
+                From Date cannot be after To Date or outside the valid range.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>To Date:</label>
+              <input class="report-select" nbInput fullWidth placeholder="Select Date"
+                     [nbDatepicker]="toDate" formControlName="toDate" required />
+              <nb-datepicker #toDate [min]="minDate" [max]="maxDate" appendToBody></nb-datepicker>
+              <div *ngIf="dateForm.get('toDate')?.hasError('fromDateAfterToDate')" class="error-message">
+                To Date cannot be before From Date or outside the valid range.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 filter pt-4">
+            <button class="btn search-button" [disabled]="isSearchDisabled()" (click)="search()">Search</button>
+            <button class="btn reset-button" (click)="onResetButtonClick()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <nb-card-header *ngIf="showDnBtn">
+        <div class="pb-3" *ngIf="date">Date Wise attendance report of {{ getFormattedDate() }}</div>
+        <span class="file-btn">
+          <button (click)="downloadReport()" nbButton status="primary" appearance="outline" shape="rectangle" *ngIf="userRole!=='EMPLOYEE'" size="small" class="add-button">
+            Download Report<nb-icon icon="download-outline"></nb-icon>
+          </button>
+        </span>
+      </nb-card-header>
+    </nb-card-header>
+
+    <!-- Mobile Header -->
+    <nb-card-header class="holidayHeaderMob">
+      <div class="row">
+        <h6 class="col-md-6">Holidays</h6>
+        <div *ngIf="userRole!=='EMPLOYEE'" class="col-md-6">
+          <button class="header-btn" type="submit" nbButton (click)="onCreatePress()">
+            <nb-icon icon="plus-circle-outline"></nb-icon>
+            Add Holiday
+          </button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="row report-filter" [formGroup]="dateForm">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>From Date:</label>
+              <input class="report-select" nbInput fullWidth placeholder="Select Date"
+                     [nbDatepicker]="fromDateMobile" formControlName="fromDate" required />
+              <nb-datepicker #fromDateMobile [min]="minDate" [max]="maxDate" appendToBody></nb-datepicker>
+              <div *ngIf="dateForm.get('fromDate')?.hasError('fromDateAfterToDate')" class="error-message">
+                From Date cannot be after To Date or outside the valid range.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>To Date:</label>
+              <input class="report-select" nbInput fullWidth placeholder="Select Date"
+                     [nbDatepicker]="toDateMobile" formControlName="toDate" required />
+              <nb-datepicker #toDateMobile [min]="minDate" [max]="maxDate" appendToBody></nb-datepicker>
+              <div *ngIf="dateForm.get('toDate')?.hasError('fromDateAfterToDate')" class="error-message">
+                To Date cannot be before From Date or outside the valid range.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 filter pt-4">
+            <button class="btn search-button" [disabled]="isSearchDisabled()" (click)="search()">Search</button>
+            <button class="btn reset-button" (click)="onResetButtonClick()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </nb-card-header>
+
+    <!-- Main Content -->
+    <div class="row p-2 responsive-container">
+      <div class="col-md-6 smart-table-container">
+        <nb-card-body>
+          <ng2-smart-table class="smart-table text-center" [settings]="settings" [source]="source">
+          </ng2-smart-table>
+        </nb-card-body>
+      </div>
+      <div class="col-md-6 pt-5 holiday-calendar-container">
+        <nb-card-body>
+          <h2 class="text-center fw-bolder">Holiday Calendar</h2>
+          <ngx-holiday-yearly-calendar [holidays]="holidays"></ngx-holiday-yearly-calendar>
+        </nb-card-body>
+      </div>
+    </div>
+  </nb-card>
+</div>

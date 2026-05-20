@@ -1,0 +1,334 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card size="large" fullWidth class="form-dashboard" style="margin-bottom: unset!important;">
+      <nb-card-header class="form-dashboard-header">
+        <div class="row">
+          <div class="col-md-6">
+            Dashboard  <br>
+            <p class="live-date-text">{{liveDate}}</p>
+          </div>
+          <!--          *ngIf="countAbsent!==0"-->
+          <div class="col-md-6" *ngIf="countAbsent!==0">
+            <button class="btn btn-primary top-right-info-btn" (click)="openModal('Option')">
+              <!--              (click)="openModal('Option')"-->
+              <img src="assets/images/info-1.png">You have {{countAbsent}} missing Attendance update(s)
+            </button>
+          </div>
+        </div>
+      </nb-card-header>
+
+      <nb-route-tabset [tabs]="tabs"></nb-route-tabset>
+
+    </nb-card>
+  </div>
+</div>
+
+
+<!-- Modal with Animation -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpen, 'fade': true}"
+     [style.display]="isModalOpen ? 'block' : 'none'" (click)="closeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Request for Attendance Update</h6>
+        <button type="button" class="close" (click)="closeModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+
+        <div class="d-flex">
+          <div class="p-2 flex-fill">
+            <div class="modalUpdateRightBox modalRigthBox">
+              <div class="custom-control custom-checkbox">
+                <input
+                  type="checkbox"
+                  class="custom-control-input"
+                  id="customCheckAll"
+                  [checked]="isSelectAll"
+                  (change)="selectAll()"
+                  style="margin-top: 10px;"
+                />
+                <label class="custom-control-label" for="customCheckAll">Date</label>
+
+                <!--                <input type="checkbox" class="custom-control-input" id="customCheck" style="margin-top: 10px;">-->
+                <!--                <label class="custom-control-label" for="customCheck" (click)="selectAll()" style="margin-top: 10px;">Date</label>-->
+                <button class="btn btn-default btn-default-tow" *ngIf="isSelectAll"
+                        style="margin-left: 20px;"
+                        (click)="openModalLeaveAll('Option', selectedDates)">
+                  Leave
+                </button>
+                <button class="btn btn-default btn-default-tow" *ngIf="isSelectAll"
+                        (click)="openModalWorkFromHomeAll('Option', selectedDates)">Work from
+                  Home
+                </button>
+                <button class="btn btn-default btn-default-tow" *ngIf="isSelectAll"
+                        (click)="openModalClientMeetingAll('Option', selectedDates)">Client
+                  Meeting
+                </button>
+                <button class="btn btn-default btn-default-tow" *ngIf="isSelectAll"
+                        (click)="openModalForgotPunchAll('Option', selectedDates)">Forget to
+                  Punch
+                </button>
+                <span style="margin-left: 100px; line-height: 30px;" *ngIf="!isSelectAll">Office Location update</span>
+              </div>
+            </div>
+            <div class="modalUpdateRightBox modalRigthBox" *ngFor="let option of absentDate | slice:0:8">
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" style="margin-top: 10px;" id="{{option}}"
+                       [checked]="selectedDates.includes(option)" (change)="toggleDateSelection(option)">
+                <label class="custom-control-label" for="{{option}}"
+                       style="margin-top: 10px;">{{option | date : 'MMMM dd,yyyy'}}</label>
+                <button class="btn btn-default btn-default-tow" [disabled]="isSelectAll"
+                        style="margin-left: 20px;" (click)="openModalLeave('Option', option)">Leave
+                </button>
+                <button class="btn btn-default btn-default-tow" [disabled]="isSelectAll"
+                        (click)="openModalWorkFromHome('Option', option)">Work from Home
+                </button>
+                <button class="btn btn-default btn-default-tow" [disabled]="isSelectAll"
+                        (click)="openModalClientMeeting('Option', option)">Client Meeting
+                </button>
+                <button class="btn btn-default btn-default-tow" [disabled]="isSelectAll"
+                        (click)="openModalForgotPunch('Option', option)">Forget to Punch
+                </button>
+
+              </div>
+            </div>
+            <div class="dropdown-item see-more " *ngIf="absentDate?.length>8" (click)="showMore()">
+              See More
+            </div>
+            <!--            <div class="modalUpdateRightBox modalRigthBox">-->
+            <!--              <div class="custom-control custom-checkbox">-->
+            <!--                <input type="checkbox" class="custom-control-input" id="customCheck1" style="margin-top: 10px;">-->
+            <!--                <label class="custom-control-label" for="customCheck1" style="margin-top: 10px;">September-->
+            <!--                  1,2024</label>-->
+            <!--                <button class="btn btn-default btn-default-tow" style="margin-left: 20px;">Leave</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Work from Home</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Client Meeting</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Forget to Pnuch</button>-->
+            <!--              </div>-->
+            <!--            </div>-->
+            <!--            <div class="modalUpdateRightBox modalRigthBox">-->
+            <!--              <div class="custom-control custom-checkbox">-->
+            <!--                <input type="checkbox" class="custom-control-input" id="customCheck1" style="margin-top: 10px;">-->
+            <!--                <label class="custom-control-label" for="customCheck1" style="margin-top: 10px;">September-->
+            <!--                  1,2024</label>-->
+            <!--                <button class="btn btn-default btn-default-tow" style="margin-left: 20px;">Leave</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Work from Home</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Client Meeting</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Forget to Pnuch</button>-->
+            <!--              </div>-->
+            <!--            </div>-->
+            <!--            <div class="modalUpdateRightBox modalRigthBox">-->
+            <!--              <div class="custom-control custom-checkbox">-->
+            <!--                <input type="checkbox" class="custom-control-input" id="customCheck1" style="margin-top: 10px;">-->
+            <!--                <label class="custom-control-label" for="customCheck1" style="margin-top: 10px;">September-->
+            <!--                  1,2024</label>-->
+            <!--                <button class="btn btn-default btn-default-tow" style="margin-left: 20px;">Leave</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Work from Home</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Client Meeting</button>-->
+            <!--                <button class="btn btn-default btn-default-tow">Forget to Pnuch</button>-->
+            <!--              </div>-->
+            <!--            </div>-->
+          </div>
+          <div class="p-2 flex-fill" style="max-width: 50%;" *ngIf="isModalOpenForLeave">
+            <div class="row modalBodyAreaa">
+              <div class="col-sm-3" style="padding-right: 5px!important;padding-left: 5px!important;"
+                   *ngFor="let option of leaveTypesAndBalance | slice:0:4">
+                <div class="col-sm-12 modalBodyAreaaInnerBox" (click)="selectLeaveType(option)">
+                  <b>{{option.leaveType}}</b>
+                  <p>{{option.leaveBalance}}</p>
+                  <span><img *ngIf="option.leaveType===selectedLeaveType" src="assets/images/check-circle.png"></span>
+                </div>
+              </div>
+
+              <div class="col-sm-12">
+                <div class="otherLeavesMainDiv">
+                  <button class="col-sm-12 otherLeavesDiv" (click)="onclick()">
+                    {{othetLeveHiddenDiv ? " Other Leaves" : "Other Leaves"}}
+                    <img class="rotatatArror" style="float: right;" *ngIf="visibleCheck1"
+                         src="assets/images/select-arrow.png">
+                  </button>
+
+                  <div class="row modalBodyAreaa" style="margin-top: -1px; border: hidden!important;" *ngIf="visible">
+                    <div class="col-md-4" *ngFor="let option of leaveTypesAndBalance | slice:4:8">
+                      <div class="col-md-12 modalBodyAreaaInnerBox" (click)="selectLeaveType(option)">
+                        <b>{{option.leaveType}}</b>
+                        <p>{{option.leaveBalance}}</p>
+                        <span><img *ngIf="option.leaveType===selectedLeaveType"
+                                   src="assets/images/check-circle.png"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <form [formGroup]="saveLeaveRequestFrom">
+              <div class="row modalBodyAreaa" *ngIf="visibleLeveDurationDiv">
+                <div class="col-sm-12">Select Leave Duration</div>
+                <div class="col-sm-6" *ngIf="!isSelectAll">
+                  <div class="form-group">
+                    <label>Applicable From</label>
+                    <input type="date" formControlName="applicableFrom" class="form-control"
+                           (change)="updateDays()"
+                           [max]="saveLeaveRequestFrom.get('applicableTo').value">
+                  </div>
+                </div>
+                <div class="col-sm-6" *ngIf="!isSelectAll">
+                  <div class="form-group">
+                    <label>Applicable From To</label>
+                    <input (change)="updateDays()" type="date" formControlName="applicableTo" class="form-control"
+                           [min]="saveLeaveRequestFrom.get('applicableFrom').value">
+                  </div>
+                </div>
+                <div class="col-sm-12" *ngIf="isSelectAll">
+                  <div class="form-group">
+                    <label>Applicable Dates</label>
+                    <input type="text" value="{{saveLeaveRequestFrom.get('applicableDates').value}}" class="form-control" readonly>
+                    <input type="hidden" formControlName="applicableDates">
+                  </div>
+                </div>
+                <div class="col-sm-12" *ngIf="showAttachment()">
+                  <div class="form-group">
+                    <label>Attachment
+                      <span class="required" *ngIf="saveLeaveRequestFrom.get('leaveType').value === 2 && saveLeaveRequestFrom.get('noOfDays').value >= 4">*</span>
+                    </label>
+                    <input
+                      type="file"
+                      class="form-control"
+                      formControlName="file"
+                      (change)="onFileSelected($event)"
+                      [class.is-invalid]="saveLeaveRequestFrom.get('file').touched && saveLeaveRequestFrom.get('file').invalid">
+                    <div class="invalid-feedback"
+                         *ngIf="saveLeaveRequestFrom.get('file').touched && saveLeaveRequestFrom.get('file').invalid">
+                      <p *ngIf="saveLeaveRequestFrom.get('file').errors?.['required']">Attachment is required for sick leave</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="form-group">
+                    <label>Write Remarks</label><span class="text-danger">*</span>
+                    <textarea formControlName="remarks" class="form-control" rows="3" maxlength="255"></textarea>
+                    <small class="form-text text-muted" [class.text-danger]="saveLeaveRequestFrom.get('remarks')?.value?.length > 255">
+                      {{saveLeaveRequestFrom.get('remarks')?.value?.length || 0}} / 255 characters
+                    </small>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="col-sm-12 amountBox">
+                    Chosen amount of leave day
+                    <h6>{{noOfDay || saveLeaveRequestFrom.get('noOfDays').value}} day</h6>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-default" (click)="closeModal()">Cancel</button>
+              <button type="button" class="btn btn-secondary btn-primary-two" (click)="onSubmit()">Send Request</button>
+            </div>
+          </div>
+          <div class="p-2 flex-fill" style="max-width: 50%;" *ngIf="isModalOpenForAttendanceRequest">
+            <div class="row modalBodyAreaa">
+              <form [formGroup]="attendanceForm">
+                <div class="row modalBodyAreaa" *ngIf="!isModalOpenForgotPunch">
+                  <div class="col-sm-12" *ngIf="isModalOpenWorkFromHome">Select Work From Home Date</div>
+                  <div class="col-sm-12" *ngIf="isModalOpenClientMeeting">Select Client Meeting Date</div>
+                  <div class="col-sm-6" *ngIf="!isSelectAll">
+                    <div class="form-group">
+                      <label class="font-color">Applicable From</label>
+                      <input readonly type="date" class="form-control" formControlName="attendanceDateFrom"
+                             max="{{date | date:'yyyy-MM-dd'}}">
+                    </div>
+                  </div>
+                  <div class="col-sm-6" *ngIf="!isSelectAll">
+                    <div class="form-group">
+                      <label class="font-color">Applicable From To</label>
+                      <input readonly type="date" class="form-control" formControlName="attendanceDateTo"
+                             max="{{date | date:'yyyy-MM-dd'}}">
+                    </div>
+                  </div>
+                  <div class="col-sm-12" *ngIf="isSelectAll">
+                    <div class="form-group">
+                      <label>Attendance Dates</label>
+                      <input type="text" value="{{attendanceForm.get('attendanceDates').value}}" class="form-control" readonly>
+                      <input type="hidden" formControlName="attendanceDates">
+                    </div>
+                  </div>
+                </div>
+                <div class="row modalBodyAreaa">
+                  <div class="col-sm-12">Select Work Duration</div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="font-color">Start Time</label>
+                      <input type="text" (click)="onclickworkfromHom()" formControlName="inTime"
+                             placeholder="09:00:00"
+                             class="form-control">
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="font-color">End Time</label>
+                      <input type="text" class="form-control" formControlName="outTime" placeholder="18:00:00"
+                             (change)="updateTime()">
+                      <nb-icon class=""></nb-icon>
+                    </div>
+                  </div>
+                  <div class="col-sm-12" *ngIf="isModalOpenWorkFromHome">
+                    <div class="form-group">
+                      <label>Task List</label> <span class="text-danger">*</span>
+                      <textarea formControlName="taskList" class="form-control" rows="2"></textarea>
+                    </div>
+                  </div>
+                  <div class="col-sm-12" *ngIf="isModalOpenClientMeeting">
+                    <div class="form-group">
+                      <label>Client Name</label> <span class="text-danger">*</span>
+                      <input type="text" class="form-control" formControlName="clientName">
+                    </div>
+                  </div>
+                  <!--                    <div class="row" style="margin-left: 2px; margin-right: 2px;">-->
+                  <div class="col-sm-12">
+                    <div class="form-group">
+                      <label class="font-color">Remarks</label><span *ngIf="isModalOpenForgotPunch"
+                                                                     class="text-danger">*</span>
+                      <br>
+                      <label *ngIf="!isModalOpenForgotPunch">{{attendanceForm.value.remarks}}</label>
+                      <textarea class="form-control" rows="3" fullWidth formControlName="remarks"
+                                *ngIf="isModalOpenForgotPunch" maxlength="255"></textarea>
+                      <small class="form-text text-muted" 
+                             *ngIf="isModalOpenForgotPunch"
+                             [class.text-danger]="attendanceForm.get('remarks')?.value?.length > 255">
+                        {{attendanceForm.get('remarks')?.value?.length || 0}} / 255 characters
+                      </small>
+                    </div>
+                  </div>
+                  <div class="col-sm-12">
+                    <div class="col-sm-12 amountBox">
+                      Chosen amount of hours in a day
+                      <h6>{{duration}} Hours</h6>
+                    </div>
+                  </div>
+                </div>
+                <!--                  </div>-->
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" (click)="closeModalAttendanceRequest()">Cancel</button>
+                  <button type="button" class="btn btn-secondary btn-primary-two" [disabled]="!attendanceForm.valid"
+                          (click)="onSubmitAttendanceRequest()">
+                    Send
+                    Request
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!--      <div class="modal-footer">-->
+      <!--        <button type="button" class="btn btn-default" (click)="closeModal()">Cancel</button>-->
+      <!--        <button type="button" class="btn btn-secondary btn-primary-two">Send Request</button>-->
+      <!--      </div>-->
+    </div>
+  </div>
+</div>

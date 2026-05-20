@@ -1,0 +1,300 @@
+<div class="row">
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" #createEmployeeForm="ngForm">
+    <div class="col-lg-12">
+      <nb-card>
+        <nb-card-header *ngIf="showHeader" class="employee-header">
+          Employee Information
+          <nb-icon icon="layers-outline"></nb-icon>
+        </nb-card-header>
+        <nb-card-body>
+          <div *ngIf="previousId" class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Employee ID of previous employment</label>
+                <input disabled class="form-control" type="text" nbInput fullWidth
+                       formControlName="previousId" placeholder="Employee ID of previous employment">
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Strategic Business Unit</label>
+                <nb-select fullWidth formControlName="sbu" placeholder="Select Strategic Business Unit">
+                  <nb-option (click)="getSubSbuByID(option.id)" *ngFor="let option of sbuList"
+                             [value]="option.id">{{option.unitName}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+
+            <div *ngIf="employeeForm.value.sbu===4" class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Sub Strategic Business Unit </label>
+                <nb-select fullWidth formControlName="subSbu" placeholder="Select Sub Strategic Business Unit">
+                  <nb-option *ngFor="let option of subSbuList" [value]="option.id">{{option.name}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputFirstName" class="label">Previous Employee ID <span
+                  style="color: red;">*</span></label>
+                <input class="form-control" type="text" nbInput fullWidth formControlName="previousEmpId"
+                       placeholder="Previous Employee ID" required
+                       [ngClass]="{'is-invalid' : employeeForm.get('previousEmpId').touched && employeeForm.get('previousEmpId').invalid }">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputFirstName" class="label">Full Name <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="fullName" placeholder="Full Name" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputLastName" class="label">Contact Number <span style="color: red;">*</span></label>
+                <input class="form-control" type="text" pattern="[0-9]+" title="Only numbers are allowed" nbInput
+                       fullWidth formControlName="phoneNumber" placeholder="Contact Number" required
+                       [ngClass]="{'is-invalid' : employeeForm.get('phoneNumber').touched && employeeForm.get('phoneNumber').invalid }">
+                <div *ngIf="employeeForm.get('phoneNumber').touched && employeeForm.get('phoneNumber').hasError('minlength')" 
+                     class="error-message">
+                   Must be 11 digits
+                </div>
+                <div *ngIf="employeeForm.get('phoneNumber').touched && employeeForm.get('phoneNumber').hasError('maxlength')" 
+                     class="error-message">
+                  Must be 11 digits
+                </div>
+                <div *ngIf="employeeForm.get('phoneNumber').touched && employeeForm.get('phoneNumber').hasError('pattern')" 
+                     class="error-message">
+                  Only numbers are allowed
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputEmail" class="label">Official Email</label>
+                <input type="email" class="form-control" nbInput fullWidth formControlName="officialEmail"
+                       placeholder="Official Email"
+                       [ngClass]="{'is-invalid' : employeeForm.get('officialEmail').touched && employeeForm.get('officialEmail').invalid }">
+                <div *ngIf="employeeForm.get('officialEmail').touched && employeeForm.get('officialEmail').hasError('email')" 
+                     class="error-message">
+                  Please enter a valid email address
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Personal Email</label>
+                <input type="email" class="form-control" nbInput fullWidth formControlName="personalEmail"
+                       placeholder="Personal Email"
+                       [ngClass]="{'is-invalid' : employeeForm.get('personalEmail').touched && employeeForm.get('personalEmail').invalid }">
+                <div *ngIf="employeeForm.get('personalEmail').touched && employeeForm.get('personalEmail').hasError('email')" 
+                     class="error-message">
+                  Please enter a valid email address
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputEmail" class="label">Emergency Contact</label>
+                <input class="form-control" type="text" pattern="[0-9]+" nbInput fullWidth
+                       formControlName="emergencyContact" placeholder="Emergency Contact"
+                       [ngClass]="{'is-invalid' : employeeForm.get('emergencyContact').touched && employeeForm.get('emergencyContact').invalid }">
+                <div *ngIf="employeeForm.get('emergencyContact').touched && employeeForm.get('emergencyContact').hasError('minlength')" 
+                     class="error-message">
+                  Must be 11 digits
+                </div>
+                <div *ngIf="employeeForm.get('emergencyContact').touched && employeeForm.get('emergencyContact').hasError('maxlength')" 
+                     class="error-message">
+                  Must be 11 digits
+                </div>
+                <div *ngIf="employeeForm.get('emergencyContact').touched && employeeForm.get('emergencyContact').hasError('pattern')" 
+                     class="error-message">
+                  Only numbers are allowed
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputEmail" class="label">Nationality <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="nationality" placeholder="Nationality" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">National ID <span style="color: red;">*</span></label>
+                <input type="text" class="form-control" nbInput fullWidth formControlName="identificationNo"
+                       placeholder="National ID" required
+                       [ngClass]="{'is-invalid' : employeeForm.get('identificationNo').touched && employeeForm.get('identificationNo').invalid }">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Select Birth Date <span style="color: red;">*</span></label>
+                <input nbInput fullWidth placeholder="Birth Date" [nbDatepicker]="birthDatepicker"
+                       formControlName="birthDate" required>
+                <nb-datepicker #birthDatepicker></nb-datepicker>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Birth Place <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="birthPlace" placeholder="Birth Place" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Gender <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="gender" placeholder="Select Your Gender" required>
+                  <nb-option *ngFor="let option of genders" [value]="option">{{option}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Religion <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="religion" placeholder="Select Your Religion" required>
+                  <nb-option *ngFor="let option of religions" [value]="option">{{option}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Marital Status <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="maritalStatus" placeholder="Select Your Marital Status" required>
+                  <nb-option *ngFor="let option of maritalStatus" [value]="option">{{option}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Blood Group <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="bloodGroup" placeholder="Select Your Blood Group" required>
+                  <nb-option *ngFor="let option of bloodTypes" [value]="option">{{option}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Department <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="department" placeholder="Select Your Department"
+                           [compareWith]="compareById" (selectedChange)="onDepartmentSelect($event)">
+                  <nb-option *ngFor="let option of departments" [value]="option">{{option.longName}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Designation <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="designation" placeholder="Select Your Designation"
+                           [compareWith]="compareById">
+                  <nb-option *ngFor="let option of designations" [value]="option">{{option.longName}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Employment Type <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="employmentType" placeholder="Select Employment Type" required>
+                  <nb-option *ngFor="let option of employmentTypes" [value]="option">{{option}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Joining Date <span style="color: red;">*</span></label>
+                <input nbInput fullWidth placeholder="Select Joining Date" [nbDatepicker]="joiningDatepicker"
+                       formControlName="joiningDate" required>
+                <nb-datepicker #joiningDatepicker></nb-datepicker>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Employee Picture</label>
+                <input nbInput type="file" (change)="handlePictureInput($event.target.files)" fullWidth>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">CV/Resume</label>
+                <input nbInput type="file" (change)="handleCVInput($event.target.files)" fullWidth>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Employee Type</label>
+                <nb-select fullWidth formControlName="employeeType" placeholder="Select Employee Type">
+                  <nb-option value="Contract">Contract</nb-option>
+                  <nb-option value="permanent">Permanent</nb-option>
+                  <nb-option value="probation">Probation</nb-option>
+
+                </nb-select>
+              </div>
+            </div>
+
+            <div class="col-sm-6" style="margin-top: 1.2rem">
+
+              <button *ngIf="currentStatus" nbButton size="large" style="color: white; background: red; width: 100%"
+                      (click)="changeStatus(false)">
+                <nb-icon icon="close-circle-outline"></nb-icon>
+                Click here to DEACTIVE employee status
+              </button>
+              <button *ngIf="!currentStatus" size="large" nbButton
+                      style="color: white; background: green; width:100%"
+                      (click)="changeStatus(true)">
+                <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                Click here to ACTIVE employee status
+              </button>
+            </div>
+            <div class="col-sm-6">
+              <div *ngIf="!currentStatus" class="form-group">
+                <label class="label">Comment on Deactivation</label>
+                <nb-select fullWidth formControlName="comment" placeholder="Select Comment">
+                  <nb-option value="block">Block</nb-option>
+                  <nb-option value="rehire">Rehire</nb-option>
+                </nb-select>
+              </div>
+            </div>
+
+
+          </div>
+          <div *ngIf="employeeForm.value.employeeType==='Probation'" class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Probation Period?</label>
+                <nb-select fullWidth formControlName="probationPeriod" placeholder="Select Probation Period Status">
+                  <nb-option value="Yes">Yes</nb-option>
+                  <nb-option value="No">No</nb-option>
+                  <nb-option value="Completed">Completed</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div *ngIf="employeeForm.value.probationPeriod==='Yes'" class="form-group">
+                <label class="label">Probation Duration</label>
+                <nb-select fullWidth formControlName="probetionDuration" placeholder="Select Probation Duration">
+                  <nb-option value="3 Months">3 Months</nb-option>
+                  <nb-option value="6 Months">6 Months</nb-option>
+                </nb-select>
+              </div>
+            </div>
+          </div>
+          <div class="col-12" style="width: 100%; display: flex; justify-content: end">
+
+            <button style="background: #2d8ac7; color: white" type="submit" nbButton
+                    [disabled]="createEmployeeForm.invalid">
+              <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+              Submit
+            </button>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </form>
+</div>

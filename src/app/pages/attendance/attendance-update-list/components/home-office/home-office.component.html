@@ -1,0 +1,5 @@
+<div *ngIf="!valueChange">{{ value ? "Yes" : "No" }}</div>
+<div *ngIf="valueChange">
+  <div style="color: red; text-decoration: line-through;">{{previousValue ? "Yes" : "No" }}</div>
+  <div style="color: green">{{value ? "Yes" : "No"}}</div>
+</div>

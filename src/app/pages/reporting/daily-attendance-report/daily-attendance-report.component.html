@@ -1,0 +1,68 @@
+<div id="accordion">
+
+
+  <div class="card">
+    <div class="card-header" id="headingThree">
+      <h5 class="mb-0">
+        <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false"
+                aria-controls="collapseThree">
+          Filter
+        </button>
+      </h5>
+    </div>
+    <div aria-labelledby="headingThree" data-parent="#accordion">
+      <div class="card-body">
+        <div class="row report-filter">
+          <div class="col-md-3">
+            <!--            <div>-->
+            <input nbInput fullWidth placeholder="Attendance Date" [nbDatepicker]="dateOfFromDatepicker"
+                   [(ngModel)]="attendanceDate" required>
+            <nb-datepicker #dateOfFromDatepicker></nb-datepicker>
+            <!--              <nb-select class="report-select" placeholder="Select Name" [(ngModel)]="selectedValue">-->
+            <!--                <nb-option *ngFor="let option of option" [value]="option.value" [disabled]="option.value > getMonth">-->
+            <!--                  {{ option.viewValue }}-->
+            <!--                </nb-option>-->
+            <!--              </nb-select>-->
+            <!--            </div>-->
+          </div>
+          <div class="col-md-3">
+            <nb-select class="report-select" placeholder="Select Status" [(ngModel)]="status">-->
+              <nb-option *ngFor="let option of option" [value]="option.value">
+                {{ option.viewValue }}
+              </nb-option>
+            </nb-select>
+          </div>
+          <div class="col-md-3">
+
+          </div>
+          <div class="col-md-3">
+            <button class="btn apply-button" [disabled]="isApplyDisabled()" (click)="applySearchConfig()">Apply
+            </button>
+            <button class="btn reset-button " (click)="onResetButtonClick()"
+            >Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nb-card>
+  <nb-card-header>
+    Daily attendance report of {{attendanceDate === null ? date : attendanceDate| date: 'dd-MM-yyyy'}}
+
+    <span style="float: right" class="file-btn" *ngIf="userRole=='SUPER_ADMIN' || userRole=='ADMIN'">
+                        <button (click)="downloadDailyPrevAttendanceReport()" nbButton
+                                status="primary" appearance="outline"
+                                shape="rectangle" size="small" class="add-button ">Daily Report <nb-icon
+                          icon="download-outline"></nb-icon></button>
+                    </span>
+
+  </nb-card-header>
+
+  <nb-card-body>
+    <ng2-smart-table [settings]="settings" [source]="dailyAttendanceList">
+    </ng2-smart-table>
+  </nb-card-body>
+</nb-card>

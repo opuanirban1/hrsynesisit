@@ -1,0 +1,975 @@
+.body-Heading{
+    font-family: Poppins;
+    color: #424242;
+    font-size: 2rem;
+}
+
+.input-group-prepend{
+    background-color: #FFF;
+}
+.input-group-text{
+    background-color: #FFF;
+    border-right: none;
+}
+
+.searchInput{
+    border-left: none;
+}
+.downloadBtn{
+    padding: 4px 12px;
+    gap: 10px;
+    border-radius: 4px;
+    border: 1px ;
+    background-color: #FFF;
+    color: #86929E;
+}
+
+.calendarBtn{
+    padding: 4px 12px;
+    gap: 10px;
+    border-radius: 4px;
+    border: 1px ;
+    background-color: #e9dddd;
+    color: #86929E;
+}
+
+.borderBottom{
+    border-bottom: solid 1px #e9dddd;
+}
+
+.downloadBtnList{
+    padding: 4px 12px;  
+    gap: 10px;
+    border-radius: 4px;
+    border: 1px ;
+    background-color: #FFF;
+    color: #86929E;
+    border: solid 1px #86929E;
+}
+
+.inputCustomWidth1{
+    width: 30%;
+}
+.cardCustom{
+    border-radius: 4px;
+    position: relative;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    padding-top: 10px;
+}
+
+
+.tableTitleFont{
+    font-family: Poppins;
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: left;
+    color: #9E9E9E;
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.whiteRow{
+    background-color: #FFF;
+    border-radius: 8px;
+    border: solid 6px #edf1f7;
+}
+
+.ligthFontColor{
+    color: #9E9E9E;
+}
+
+.rejectedFontColor{
+    color: #8B2708;
+}
+
+.approvedFontColor{
+    color: #088B5C;
+
+}
+
+.darkFontColor{
+    color: #424242; 
+}
+
+.plr-0{
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.tableDataFont{
+    color: #424242;
+    font-family: Poppins;
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: left;
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.lateColor{
+    color: #D1C12B;
+
+}
+
+.earlyColor{
+    color: #9E9E9E;
+}
+.imgRadious {
+    border-radius: 4px;
+}
+
+.ditailsTitle{
+    font-family: Poppins;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 29.05px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+}
+
+.ditailsTitle span{
+    color: #424242; 
+    font-weight: bold;
+}
+
+.profileBox {
+    background-color: #6FB1E1;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .profileImg{
+    background-color: #6FB1E1;
+    border: none;
+  }
+.profileBoxHeight{
+    min-height: 149px;
+}
+  .whiteBox{
+    background-color: #FFF;
+    border-radius: 8px;
+  }
+
+  
+
+.whiteBox h2{
+  font-family: Poppins;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+.form-group span{
+  color: red;
+} 
+.P-2{
+    padding: 10px;
+}
+.mb-30{
+  margin-bottom: 30px;
+}
+.mt-10{
+  margin-top: 10px;
+}
+.pb-2{
+  padding: 30px 30px 30px 30px;
+}
+.mt-20{
+  margin-top: 20px;
+}
+.mb-20{
+  margin-bottom: 20px;
+}
+.rowsidePadding{
+  padding: 0 15px;
+}
+.txt-centter{
+  text-align: center;
+}
+.txt-left{
+  text-align: left;
+}
+.txt-right{
+  text-align: right;
+}
+  .tesxtStyle{
+    font-family: Poppins;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .tesxtStyleInfoTable{
+    font-family: Poppins;
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+  .tesxtStyleInfoTable span{
+    font-size: 1.6rem;
+  }
+  .txtLigthtColor{
+    color: #969696;
+  }
+.ligthBGcColor{
+    background-color: #efefef;
+}
+  .txtEnd{
+    text-align: end;
+  }
+  .hrLine{
+    background-color: #DEE0E3; 
+  }
+  .hrLine2{
+    background-color: #DEE0E3; 
+    margin:-10px 14px -10px 14px;
+  }
+
+  .hrLine3{
+    background-color: #DEE0E3; 
+    margin:2px 14px -10px 14px;
+  }
+
+  .innerTitle{
+  font-family: Poppins;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #424242;
+  }
+
+  .modal-footer {
+    border: none;
+  }
+
+  .modal{
+    background: rgba(0,0,0,0.8);
+  }
+  
+  
+  .modal-title{
+    //styleName: JP-S-h2;
+  font-family: Poppins;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  }
+
+  .txtDarkColor{
+    color: #3D3D3D;
+  }
+  .proName{
+    font-family: Poppins;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #3D3D3D;
+ }
+.infoTable{
+    padding: 6px;
+ }
+
+ .tabBtnCustom{
+    font-family: Poppins;
+    color: #49454F;
+    font-size: 1.1rem;
+    font-weight: 400;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background-color: #FFF;
+    border: none;
+    margin-right: 10px;
+   }
+  
+   .tabBtnCustom:hover{
+    background-color: #08558B;
+    color: #FFF;
+    transition: 0.3s;
+   }
+.remarksBg{
+    background-color: #E5E5E5;
+    border-radius: 8px;
+    border: solid 6px #edf1f7;
+}
+
+.paiChartDivHeight{
+    min-height: 400px;
+}
+.paiChartDivHeight hr{
+    background-color: #E5E5E5;
+    margin-top: 10px;
+}
+.availableTxt{
+    color: #54505A;
+}
+.availableTxt h2{
+    font-weight: 900;
+    font-size: 4rem; 
+    margin-top: 20px;
+}
+
+.availableTxt b{
+    font-weight: 700;
+    font-size: 1.2rem; 
+}
+
+.boxDiv{
+    padding:10px;
+    border: solid 1px #E5E5E5;
+    font-size: 1rem;
+}
+
+.boxDiv2{
+    padding:10px;
+    border: solid 1px #E5E5E5;
+    font-size: 1rem;
+    height: 60px;
+    border-radius: 4px;
+}
+
+.boxDiv3{
+    padding:10px;
+    border: solid 1px #E5E5E5;
+    font-size: 1rem;
+    height: 30px;
+    border-radius: 4px;
+}
+
+
+.btn-primary-two {
+    background-color: #085587;
+    color: #FFF;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+
+ @media (min-width: 1400px) {
+    .profileBoxHeight2{
+     min-height: 154px;
+    }
+   }
+
+/* ==================== RESPONSIVE MODAL STYLES ==================== */
+
+/* Base modal responsive styles */
+.modal-dialog {
+  max-width: 90vw;
+  max-height: 90vh;
+  margin: 1rem auto;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 2rem);
+}
+
+.modal-content {
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.modal-header {
+  flex-shrink: 0;
+  border: none;
+  padding: 1rem 1.5rem;
+  
+  .modal-title {
+    font-family: Poppins;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #000000;
+    margin: 0;
+  }
+  
+  .close {
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #000;
+    opacity: 0.5;
+    
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+  max-height: calc(90vh - 120px); // Account for header and footer
+  
+  /* Custom scrollbar for better UX */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+    
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+}
+
+.modal-footer {
+  flex-shrink: 0;
+  border: none;
+  padding: 1rem 1.5rem;
+  background-color: #f8f9fa;
+  
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    margin-left: 0.5rem;
+    
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+  
+  .btn-default {
+    background-color: #fff;
+    border: 1px solid #DEE0E3;
+    color: #666;
+    
+    &:hover {
+      background-color: #f8f9fa;
+      border-color: #adb5bd;
+    }
+  }
+  
+  .btn-danger {
+    background-color: #085587;
+    border-color: #085587;
+    color: #fff;
+    
+    &:hover {
+      background-color: #064a6b;
+      border-color: #064a6b;
+    }
+  }
+}
+
+/* Responsive grid adjustments */
+.modal-body .row {
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+
+.modal-body .col-sm-3,
+.modal-body .col-sm-4,
+.modal-body .col-sm-6,
+.modal-body .col-sm-12 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Box styling adjustments */
+.boxDiv2 {
+  padding: 0.75rem;
+  border: solid 1px #E5E5E5;
+  font-size: 0.9rem;
+  min-height: 60px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    border-color: #085587;
+    background-color: #f8f9fa;
+  }
+  
+  b {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  
+  p {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.85rem;
+    color: #666;
+  }
+}
+
+/* Form controls */
+.form-control {
+  border-radius: 6px;
+  border: 1px solid #DEE0E3;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  
+  &:focus {
+    border-color: #085587;
+    box-shadow: 0 0 0 0.2rem rgba(8, 85, 135, 0.25);
+  }
+}
+
+/* ==================== RESPONSIVE MEDIA QUERIES ==================== */
+
+/* Extra Large Desktop (≥1800px) */
+@media (min-width: 1800px) {
+  .modal-dialog {
+    max-width: 800px;
+    margin: 2rem auto;
+  }
+  
+  .modal-body {
+    padding: 1.5rem 2rem;
+  }
+  
+  .modal-header {
+    padding: 1.5rem 2rem;
+    
+    .modal-title {
+      font-size: 1.4rem;
+    }
+  }
+  
+  .modal-footer {
+    padding: 1.5rem 2rem;
+  }
+  
+  .boxDiv2 {
+    padding: 1rem;
+    min-height: 70px;
+    
+    b {
+      font-size: 1rem;
+    }
+    
+    p {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* Large Desktop (1400–1799px) */
+@media (max-width: 1799px) and (min-width: 1400px) {
+  .modal-dialog {
+    max-width: 750px;
+    margin: 1.5rem auto;
+  }
+  
+  .modal-body {
+    padding: 1.25rem 1.75rem;
+  }
+  
+  .modal-header {
+    padding: 1.25rem 1.75rem;
+    
+    .modal-title {
+      font-size: 1.3rem;
+    }
+  }
+  
+  .modal-footer {
+    padding: 1.25rem 1.75rem;
+  }
+}
+
+/* Desktop (1200–1399px) */
+@media (max-width: 1399px) and (min-width: 1200px) {
+  .modal-dialog {
+    max-width: 700px;
+    margin: 1.25rem auto;
+  }
+  
+  .modal-body {
+    padding: 1rem 1.5rem;
+  }
+  
+  .modal-header {
+    padding: 1rem 1.5rem;
+    
+    .modal-title {
+      font-size: 1.2rem;
+    }
+  }
+  
+  .modal-footer {
+    padding: 1rem 1.5rem;
+  }
+}
+
+/* Tablet Landscape (992–1199px) */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .modal-dialog {
+    max-width: 85vw;
+    margin: 1rem auto;
+  }
+  
+  .modal-body {
+    padding: 0.875rem 1.25rem;
+    max-height: calc(90vh - 100px);
+  }
+  
+  .modal-header {
+    padding: 0.875rem 1.25rem;
+    
+    .modal-title {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .modal-footer {
+    padding: 0.875rem 1.25rem;
+    
+    .btn {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+    }
+  }
+  
+  .boxDiv2 {
+    padding: 0.6rem;
+    min-height: 55px;
+    font-size: 0.85rem;
+    
+    b {
+      font-size: 0.9rem;
+    }
+    
+    p {
+      font-size: 0.8rem;
+    }
+  }
+  
+  .form-control {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Tablet Portrait (768–991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+  .modal-dialog {
+    max-width: 90vw;
+    margin: 0.75rem auto;
+  }
+  
+  .modal-body {
+    padding: 0.75rem 1rem;
+    max-height: calc(90vh - 90px);
+  }
+  
+  .modal-header {
+    padding: 0.75rem 1rem;
+    
+    .modal-title {
+      font-size: 1rem;
+    }
+  }
+  
+  .modal-footer {
+    padding: 0.75rem 1rem;
+    
+    .btn {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+  }
+  
+  /* Stack columns vertically */
+  .modal-body .col-sm-3,
+  .modal-body .col-sm-4 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  
+  .modal-body .col-sm-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .boxDiv2 {
+    padding: 0.5rem;
+    min-height: 50px;
+    font-size: 0.8rem;
+    
+    b {
+      font-size: 0.85rem;
+    }
+    
+    p {
+      font-size: 0.75rem;
+    }
+  }
+  
+  .form-control {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile Landscape (576–767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+  .modal-dialog {
+    max-width: 95vw;
+    margin: 0.5rem auto;
+  }
+  
+  .modal-content {
+    border-radius: 8px !important;
+  }
+  
+  .modal-body {
+    padding: 0.6rem 0.75rem;
+    max-height: calc(90vh - 80px);
+  }
+  
+  .modal-header {
+    padding: 0.6rem 0.75rem;
+    
+    .modal-title {
+      font-size: 0.95rem;
+    }
+  }
+  
+  .modal-footer {
+    padding: 0.6rem 0.75rem;
+    
+    .btn {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+    }
+  }
+  
+  /* Stack all columns vertically */
+  .modal-body .col-sm-3,
+  .modal-body .col-sm-4,
+  .modal-body .col-sm-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .boxDiv2 {
+    padding: 0.4rem;
+    min-height: 45px;
+    font-size: 0.75rem;
+    
+    b {
+      font-size: 0.8rem;
+    }
+    
+    p {
+      font-size: 0.7rem;
+    }
+  }
+  
+  .form-control {
+    padding: 0.3rem 0.4rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Mobile Portrait (≤575px) */
+@media (max-width: 575px) {
+  .modal-dialog {
+    max-width: 98vw;
+    margin: 0.25rem auto;
+  }
+  
+  .modal-content {
+    border-radius: 6px !important;
+  }
+  
+  .modal-body {
+    padding: 0.5rem 0.6rem;
+    max-height: calc(90vh - 70px);
+  }
+  
+  .modal-header {
+    padding: 0.5rem 0.6rem;
+    
+    .modal-title {
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+    
+    .close {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .modal-footer {
+    padding: 0.5rem 0.6rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    
+    .btn {
+      width: 100%;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      margin-left: 0;
+    }
+  }
+  
+  /* Stack all columns vertically with reduced spacing */
+  .modal-body .col-sm-3,
+  .modal-body .col-sm-4,
+  .modal-body .col-sm-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 0.4rem;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+  
+  .boxDiv2 {
+    padding: 0.35rem;
+    min-height: 40px;
+    font-size: 0.7rem;
+    
+    b {
+      font-size: 0.75rem;
+    }
+    
+    p {
+      font-size: 0.65rem;
+    }
+  }
+  
+  .form-control {
+    padding: 0.25rem 0.35rem;
+    font-size: 0.7rem;
+  }
+  
+  /* Adjust row spacing */
+  .modal-body .row {
+    margin-left: -0.25rem;
+    margin-right: -0.25rem;
+  }
+}
+
+/* Extra Small Mobile (≤400px) */
+@media (max-width: 400px) {
+  .modal-dialog {
+    max-width: 99vw;
+    margin: 0.1rem auto;
+  }
+  
+  .modal-body {
+    padding: 0.4rem 0.5rem;
+    max-height: calc(90vh - 60px);
+  }
+  
+  .modal-header {
+    padding: 0.4rem 0.5rem;
+    
+    .modal-title {
+      font-size: 0.85rem;
+    }
+    
+    .close {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .modal-footer {
+    padding: 0.4rem 0.5rem;
+    
+    .btn {
+      padding: 0.35rem 0.5rem;
+      font-size: 0.75rem;
+    }
+  }
+  
+  .boxDiv2 {
+    padding: 0.3rem;
+    min-height: 35px;
+    font-size: 0.65rem;
+    
+    b {
+      font-size: 0.7rem;
+    }
+    
+    p {
+      font-size: 0.6rem;
+    }
+  }
+  
+  .form-control {
+    padding: 0.2rem 0.3rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* High zoom level support (150% and above) */
+@media (min-resolution: 150dpi) {
+  .modal-dialog {
+    max-width: 85vw;
+    max-height: 85vh;
+  }
+  
+  .modal-body {
+    max-height: calc(85vh - 100px);
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 600px) {
+  .modal-dialog {
+    max-height: 95vh;
+    margin: 0.25rem auto;
+  }
+  
+  .modal-body {
+    max-height: calc(95vh - 80px);
+    padding: 0.5rem 1rem;
+  }
+  
+  .modal-header {
+    padding: 0.5rem 1rem;
+  }
+  
+  .modal-footer {
+    padding: 0.5rem 1rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

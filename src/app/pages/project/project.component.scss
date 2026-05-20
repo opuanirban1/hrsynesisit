@@ -1,0 +1,65 @@
+.check-box {
+  height: 20px;
+  width: 20px;
+  margin-left: 10px;
+}
+
+//.span {
+//  color: #9096a3;
+//  font-size: 1.1rem;
+//}
+
+.label {
+  //color: #9096a3;
+  //font-size: 1.1rem;
+  margin-bottom: 1.0rem;
+}
+
+.submit-row {
+  margin-top: 1.0rem;
+  margin-left: 0rem;
+  //margin-right: -1.0rem;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-btn {
+  float: right;
+  cursor: pointer;
+}
+
+.active {
+  color: green;
+  font-weight: bold
+}
+
+.non-active {
+  color: blue;
+  font-weight: bold
+}
+
+.project-name {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.project-name :hover {
+  font-weight: bold;
+  color: blue;
+}
+
+.header-btn {
+  background: #2d8ac7 !important;
+  color: white !important;
+  float: right
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .header-btn {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+}

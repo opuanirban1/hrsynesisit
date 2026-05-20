@@ -1,0 +1,53 @@
+//.file-btn {
+//  margin-left: 5%;
+//  margin-top: 5%;
+//  position: relative;
+//  float: left;
+//}
+
+.file-btn {
+  //border: solid;
+  display: flex;
+  margin-top: 12%;
+  position: relative;
+  justify-content: flex-end;
+}
+
+.file-btn-download {
+  //border: solid;
+  margin-left: -8%;
+  display: flex;
+  margin-top: 12%;
+  position: relative;
+  justify-content: flex-start;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.7%;
+}
+
+.fixed-column {
+  width: 10%;
+}
+
+.department-col {
+  width: 17rem;
+}
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .file-btn-download {
+    //border: solid;
+    margin-left: 0%;
+    margin-top: 0;
+  }
+  .file-btn {
+    justify-content: normal;
+    margin-top: 0%;
+  }
+  .add-button{
+    float: none !important;
+    margin-top: 5px;
+    width: 100%;
+  }
+}

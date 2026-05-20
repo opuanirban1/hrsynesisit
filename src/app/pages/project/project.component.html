@@ -1,0 +1,350 @@
+<form [formGroup]="projectForm" [hidden]="hideCreateProject || projectForm.get('id').value">
+  <div class="row">
+    <div class="col-md-12">
+      <nb-card>
+        <nb-card-header>
+          <div class="row">
+            <h6 class="col-md-6">Create Project</h6>
+            <div class="col-md-6 text-right">
+              <nb-icon class="close-btn" icon="close-circle-outline" (click)="onClickClose()"></nb-icon>
+            </div>
+          </div>
+        </nb-card-header>
+        <nb-card-body>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Project ID</label>
+                <input (input)="getProjectByID($event.target.value)" class="form-control" type="number" nbInput
+                       fullWidth
+                       formControlName="id"
+                       placeholder="Enter Project ID for update"
+                       required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Project Name <span style="color: red;">*</span></label>
+                <input class="form-control" type="text" nbInput fullWidth formControlName="name"
+                       placeholder="Enter Project Name" required>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Current Status <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="onGoing" placeholder="Select Current Status" required>
+                  <nb-option [value]="true">On Going</nb-option>
+                  <nb-option [value]="false">Finished</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Starting Date <span style="color: red;">*</span></label>
+                <input nbInput fullWidth placeholder="Enter Starting Date" [nbDatepicker]="startDatepicker"
+                       formControlName="startDate" required>
+                <nb-datepicker #startDatepicker></nb-datepicker>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Ending Date</label>
+                <input nbInput fullWidth placeholder="Enter Probable Ending Date" [nbDatepicker]="toDatepicker"
+                       formControlName="endDate">
+                <nb-datepicker #toDatepicker></nb-datepicker>
+              </div>
+            </div>
+          </div>
+          <div class="row submit-row">
+            <div class="col-sm-12">
+              <button type="submit" nbButton status="success" (click)="onSubmit()">
+                <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                Submit
+              </button>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+</form>
+
+<nb-card [hidden]="!showProjectDetails">
+  <nb-card-header>
+    <div class="row">
+      <h6 class="col-md-6">Project Details: {{selectedProjectDetails?.name}}</h6>
+      <div class="col-md-6 text-right">
+        <nb-icon class="close-btn" icon="close-circle-outline" (click)="closeProjectDetails()"></nb-icon>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="container-fluid">
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <strong>Project Name:</strong> {{selectedProjectDetails?.name}}
+        </div>
+        <div class="col-md-6">
+          <strong>Status:</strong> 
+          <span *ngIf="selectedProjectDetails?.onGoing" class="active">Active</span>
+          <span *ngIf="!selectedProjectDetails?.onGoing" class="non-active">Completed</span>
+        </div>
+      </div>
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <strong>Start Date:</strong> {{selectedProjectDetails?.startDate}}
+        </div>
+        <div class="col-md-6">
+          <strong>End Date:</strong> {{selectedProjectDetails?.endDate || 'N/A'}}
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-12">
+          <h6>Project Members</h6>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div style="max-height: 25rem; overflow-y: auto;">
+            <table class="table table-bordered table-hover">
+              <thead>
+              <tr>
+                <th style="width: 10%;" scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Designation</th>
+                <th scope="col">Department</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngIf="projectMembers.length === 0">
+                <td colspan="4" class="text-center">No members assigned to this project yet.</td>
+              </tr>
+              <tr *ngFor="let item of projectMembers; let i = index">
+                <td>{{item.id}}</td>
+                <td class="project-name">{{item.fullName}}</td>
+                <td>{{item.designation?.longName}}</td>
+                <td>{{item.department?.longName}}</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+
+<div>
+  <nb-card>
+    <nb-card-header>
+      <div class="row">
+        <h6 class="col-md-6">Project List</h6>
+        <div class="col-md-6 text-right">
+          <button type="button" nbButton status="success" (click)="onCreatePress()">
+            <nb-icon icon="plus-circle-outline"></nb-icon>
+            Create
+          </button>
+        </div>
+      </div>
+    </nb-card-header>
+    <nb-card-body>
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12">
+            <div style="max-height: 25rem; overflow-y: auto;">
+              <table class="table table-bordered table-hover">
+                <thead>
+                <tr>
+                  <th style="width: 5%;" scope="col">Serial No</th>
+                  <th scope="col" style="text-align: left">Project Name</th>
+                  <th scope="col">Start Date</th>
+                  <th scope="col">End Date</th>
+                  <th scope="col">Current Status</th>
+                  <th style="width: 10%;" scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let item of source; let i = index">
+                  <td>{{i + 1}}</td>
+                  <td class="project-name" style="text-align: left; cursor: pointer" 
+                      (click)="showProjectDetailsAndMembers(item)">{{item.name}}</td>
+                  <td>{{item.startDate}}</td>
+                  <td>{{item.endDate}}</td>
+                  <td>
+                    <div *ngIf="item.onGoing" class="active">Active</div>
+                    <div *ngIf="!item.onGoing" class="non-active">Completed</div>
+                  </td>
+                  <td>
+                    <button type="button" nbButton status="primary" size="small" 
+                            (click)="editProject(item)">
+                      <nb-icon icon="edit-outline"></nb-icon>
+                    </button>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</div>
+
+<form [formGroup]="projectForm" [hidden]="hideCreateProject || !projectForm.get('id').value">
+  <div class="row">
+    <div class="col-md-12">
+      <nb-card>
+        <nb-card-header>
+          <div class="row">
+            <h6 class="col-md-6">Update Project</h6>
+            <div class="col-md-6 text-right">
+              <nb-icon class="close-btn" icon="close-circle-outline" (click)="onClickClose()"></nb-icon>
+            </div>
+          </div>
+        </nb-card-header>
+        <nb-card-body>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Project ID</label>
+                <input (input)="getProjectByID($event.target.value)" class="form-control" type="number" nbInput
+                       fullWidth
+                       formControlName="id"
+                       placeholder="Enter Project ID for update"
+                       [readonly]="projectForm.get('id').value && projectForm.get('id').value !== ''"
+                       required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Project Name <span style="color: red;">*</span></label>
+                <input class="form-control" type="text" nbInput fullWidth formControlName="name"
+                       placeholder="Enter Project Name" required>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Current Status <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="onGoing" placeholder="Select Current Status" required>
+                  <nb-option [value]="true">On Going</nb-option>
+                  <nb-option [value]="false">Finished</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Starting Date <span style="color: red;">*</span></label>
+                <input nbInput fullWidth placeholder="Enter Starting Date" [nbDatepicker]="startDatepickerUpdate"
+                       formControlName="startDate" required>
+                <nb-datepicker #startDatepickerUpdate></nb-datepicker>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="label">Ending Date</label>
+                <input nbInput fullWidth placeholder="Enter Probable Ending Date" [nbDatepicker]="toDatepickerUpdate"
+                       formControlName="endDate">
+                <nb-datepicker #toDatepickerUpdate></nb-datepicker>
+              </div>
+            </div>
+          </div>
+          <div class="row submit-row">
+            <div class="col-sm-12">
+              <button type="submit" nbButton status="success" (click)="onSubmit()">
+                <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+                Submit
+              </button>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+</form>
+
+<nb-card [hidden]="hideCreateProject || !selectedProjectId">
+  <nb-card-header>
+    <div class="row">
+      <h6 class="col-md-6">Manage Members</h6>
+      <div class="col-md-6 text-right">
+        <nb-icon class="close-btn" icon="close-circle-outline" (click)="onMemberPanelClose()"></nb-icon>
+      </div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="container-fluid">
+      <div class="row mb-3">
+        <div class="col-md-8">
+          <div class="form-group">
+            <input #employeeInput
+                   [(ngModel)]="employeeSearchText"
+                   nbInput
+                   type="text"
+                   (input)="onEmployeeSearchChange()"
+                   (focus)="loadEmployees()"
+                   placeholder="Search Employee by Name or ID"
+                   [nbAutocomplete]="auto"
+                   fullWidth/>
+            <nb-autocomplete #auto (selectedChange)="onEmployeeSelectionChange($event)">
+              <nb-option *ngFor="let employee of filteredEmployeeOptions | async"
+                         [value]="employee.name"
+                         (click)="storeEmployeeNameAndID(employee)">
+                {{employee.name}} (ID: {{employee.id}})
+              </nb-option>
+            </nb-autocomplete>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <button type="button" nbButton status="success" (click)="addMemberToProject()">
+            <nb-icon icon="plus-circle-outline"></nb-icon>
+            Add Member
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div style="max-height: 25rem; overflow-y: auto;">
+            <table class="table table-bordered table-hover">
+              <thead>
+              <tr>
+                <th style="width: 10%;" scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Designation</th>
+                <th scope="col">Department</th>
+                <th style="width: 10%;" scope="col">Actions</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngIf="projectMembers.length === 0">
+                <td colspan="5" class="text-center">No members assigned to this project yet.</td>
+              </tr>
+              <tr *ngFor="let item of projectMembers; let i = index">
+                <td>{{item.id}}</td>
+                <td class="project-name">{{item.fullName}}</td>
+                <td>{{item.designation?.longName}}</td>
+                <td>{{item.department?.longName}}</td>
+                <td>
+                  <button type="button" nbButton status="danger" size="small" 
+                          (click)="removeMemberFromProject(item.id, item.fullName)">
+                    <nb-icon icon="trash-2-outline"></nb-icon>
+                  </button>
+                </td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
+

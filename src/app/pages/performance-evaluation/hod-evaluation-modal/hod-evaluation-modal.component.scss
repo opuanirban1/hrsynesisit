@@ -1,0 +1,485 @@
+.hod-evaluation-modal {
+  max-width: 95vw;
+  width: 900px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .modal-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .close-button {
+      margin-left: auto;
+    }
+  }
+
+  .hod-modal-body {
+    overflow-y: auto;
+    flex: 1;
+    padding: 1rem 1.5rem;
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+  }
+
+  .hod-summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hod-section {
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+
+    &:nth-of-type(1) {
+      background: #f8f9fa;
+    }
+    &:nth-of-type(2) {
+      background: #e9ecef;
+    }
+    &:nth-of-type(3) {
+      background: #dee2e6;
+    }
+    &:nth-of-type(4) {
+      background: #ced4da;
+    }
+    &:nth-of-type(5) {
+      background: #e2e6ea;
+    }
+
+    .section-title {
+      margin: 0 0 0.75rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-basic-color);
+    }
+
+    .hod-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-hint-color);
+
+      nb-icon {
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem 1.5rem;
+
+    .info-item {
+      label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--text-hint-color);
+        margin-bottom: 0.25rem;
+      }
+      span {
+        font-weight: 500;
+      }
+    }
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    margin-bottom: 0.75rem;
+    border-radius: 6px;
+    border: 2px solid #2d3748;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .hod-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    // ── Header ──
+    thead tr th {
+      padding: 0.6rem 0.85rem;
+      background: #2d3748;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      text-align: left;
+      vertical-align: middle;
+      border-right: 1px solid #4a5568;
+      border-bottom: 2px solid #1a202c;
+      white-space: nowrap;
+
+      &:last-child { border-right: none; }
+    }
+
+    // ── Body cells ──
+    tbody td {
+      padding: 0.55rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+      border-right: 1px solid #dee2e6;
+      border-bottom: 1px solid #dee2e6;
+      background: #ffffff;
+
+      &:last-child { border-right: none; }
+    }
+
+    // ── Zebra rows ──
+    tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    // ── Hover ──
+    tbody tr:hover td {
+      background: #eef2ff;
+      transition: background 0.15s ease;
+    }
+
+    // ── Rowspan cells keep their background ──
+    .kra-first-row td:first-child,
+    .kra-first-row td:nth-child(2) {
+      font-weight: 500;
+      background: #f0f4f8;
+    }
+
+    .kpi-desc {
+      font-weight: 500;
+    }
+    .kpi-target {
+      font-size: 0.78rem;
+      color: #718096;
+      margin-top: 0.25rem;
+    }
+
+    .text-center { text-align: center; }
+
+    textarea {
+      min-width: 150px;
+      font-size: 0.85rem;
+      background: #fff;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+    }
+
+    // Read-only supervisor remarks column
+    .remarks-readonly-cell {
+      background: #f0f7ff !important;
+      color: #2d5a8e;
+      font-size: 0.83rem;
+      font-style: italic;
+      min-width: 160px;
+      border-left: 3px solid #90c2f7;
+    }
+
+    .no-remark {
+      color: #a0aec0;
+      font-style: normal;
+    }
+  }
+
+  .kra-table {
+    th:last-child, td:last-child {
+      min-width: 180px;
+    }
+  }
+
+  .score-summary {
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+
+    .summary-card {
+      padding: 1rem;
+      border: 1px solid var(--border-basic-color-3);
+      border-radius: 0.5rem;
+      background: var(--background-basic-color-1);
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--text-hint-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .summary-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      &.highlight {
+        grid-column: 1 / -1;
+        background: var(--background-basic-color-2);
+        border: 2px solid #0095ff;
+
+        .summary-value {
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: #0095ff;
+        }
+      }
+    }
+  }
+
+  // Rating code + label inside a summary card
+  .rating-code, .grade-code {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a2138;
+    margin-right: 0.35rem;
+  }
+
+  .rating-label-sm {
+    font-size: 0.78rem;
+    color: #64748b;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .summary-final-panel {
+    padding: 1.25rem 1.25rem;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .final-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .final-score {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .final-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .chip-functional {
+      background: rgba(56, 189, 248, 0.12);
+      color: #0369a1;
+    }
+
+    .chip-behavioral {
+      background: rgba(129, 140, 248, 0.12);
+      color: #3730a3;
+    }
+
+    .final-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .final-note {
+      margin-top: 2px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  }
+
+  .hod-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    margin-top: 0.5rem;
+    border-radius: 8px;
+    background: #f1f3f5;
+    border: none;
+
+    .hod-approval-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-hint-color);
+
+      nb-icon {
+        flex-shrink: 0;
+      }
+    }
+
+    .hod-action-buttons {
+      display: flex;
+      gap: 0.75rem;
+    }
+  }
+}
+
+// ── Rating Reference Tables ───────────────────────────────
+.rating-ref-wrap {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.rating-ref-table {
+  flex: 1 1 260px;
+  min-width: 0;
+  border-radius: 6px;
+  border: 2px solid #2d3748;
+  overflow: hidden;
+
+  .ref-table-title {
+    padding: 0.45rem 0.75rem;
+    background: #2d3748;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+
+    th {
+      background: #4a5568;
+      color: #e2e8f0;
+      padding: 0.35rem 0.65rem;
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid #2d3748;
+    }
+
+    td {
+      padding: 0.38rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+      color: #374151;
+      background: #fff;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    // Highlight the active row (current employee's rating)
+    tr.ref-row-active td {
+      background: #fef9c3;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .ref-code {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      text-align: center;
+      width: 40px;
+    }
+
+    .ref-code-grade {
+      color: #3b0764;
+    }
+  }
+}
+
+// ── DEPICT Behavioral Assessment Band reference table ──────
+.behavioral-score-ref {
+  margin: 1rem 0 0 0;
+  border-radius: 6px;
+  border: 2px solid #2d3748;
+  overflow: hidden;
+
+  .behavioral-ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    thead tr th {
+      padding: 0.55rem 1rem;
+      background: #2d3748;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: left;
+      border-right: 1px solid #4a5568;
+
+      &:last-child { border-right: none; }
+    }
+
+    tbody td {
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: middle;
+      background: #fff;
+
+      &:last-child { border-right: none; }
+    }
+
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .score-level-cell {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      white-space: nowrap;
+      width: 100px;
+      text-align: center;
+      border-right: 2px solid #cbd5e0 !important;
+    }
+  }
+}
+

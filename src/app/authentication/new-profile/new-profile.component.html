@@ -1,0 +1,712 @@
+<div class="row">
+  <div class="img-container">
+    <div class="col-sm-12 profileBox profileBoxHeight">
+      <label class="img-design">
+        <img [src]="employeeProfilePicture" class="pp-image" alt="Employee Image">
+      </label>
+
+      <input id="fileInput" type='file' accept="image/*" (change)="fileChangeEvent($event)"
+             hidden>
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+      <div class="custom-modal" *ngIf="isModalOpen">
+        <div class="custom-modal-content">
+          <span class="close-modal" (click)="closeModalAndConfirm()"><nb-icon icon="checkmark-outline"></nb-icon></span>
+          <span class="close-modal" (click)="closeModal()"><nb-icon icon="close-outline"></nb-icon></span>
+          <image-cropper
+            [imageChangedEvent]="imageChangedEvent"
+            [maintainAspectRatio]="true"
+            [containWithinAspectRatio]="containWithinAspectRatio"
+            [aspectRatio]="aspectRatio"
+            [onlyScaleDown]="true"
+            [roundCropper]="false"
+            [alignImage]="'center'"
+            [style.display]="showCropper ? null : 'none'"
+            imageAltText="Alternative image text"
+            format="png"
+            (imageCropped)="imageCropped($event)"
+            (imageLoaded)="imageLoaded()"
+            (cropperReady)="cropperReady($event)"
+            (loadImageFailed)="loadImageFailed()"
+          ></image-cropper>
+        </div>
+      </div>
+
+      <button for="fileInput" class="btn btn-light btn-xs button-img-upload" *ngIf="!pictureUpload">
+        <label for="fileInput" style="margin-bottom: 3px">Change Photo
+          <nb-icon icon="cloud-upload-outline"></nb-icon>
+        </label>
+      </button>
+      <button class="btn btn-light btn-xs button-img-upload" *ngIf="pictureUpload">
+        <label for="fileInput" style="margin-bottom: 3px">Upload Photo
+          <nb-icon icon="cloud-upload-outline"></nb-icon>
+        </label>
+      </button>
+    </div>
+  </div>
+  <div class="col-sm-5 whiteBox tesxtStyle ">
+    <table class="infoTable">
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left td-style w-25">Name</td>
+        <td class="proName txt-left">{{ employeeDetails?.fullName }}</td>
+      </tr>
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left">ID</td>
+        <td class="txtDarkColor txt-left">{{ employeeDetails?.id }}</td>
+      </tr>
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left">Designation</td>
+        <td class="txtDarkColor txt-left">{{ employeeDetails?.designation }}</td>
+      </tr>
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left">Official Email</td>
+        <td class="txtDarkColor txt-left">{{ employeeDetails?.officialEmail == null ? 'N/A' : employeeDetails?.officialEmail}}</td>
+      </tr>
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left">Department</td>
+        <td class="txt-left ">{{ employeeDetails?.department }}</td>
+      </tr>
+    </table>
+
+  </div>
+  <div class="col-sm-4 whiteBox tesxtStyle custom-gap">
+    <table class="infoTable">
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left w-75 ">Joining Date</td>
+        <td class="txtDarkColor txt-left ">{{ employeeDetails?.joiningDate }}</td>
+      </tr>
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left">Employment Type</td>
+        <td class="txtDarkColor txt-left ">{{ employeeDetails?.employmentType }}</td>
+      </tr>
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left">Work Location</td>
+        <td
+          class="txtDarkColor txt-left ">{{ employeeDetails?.workLocation == null ? 'N/A' : employeeDetails?.workLocation }}
+        </td>
+      </tr>
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left">Line Manager</td>
+        <td
+          class="txtDarkColor txt-left ">{{ employeeSupervisor?.fullName == null ? 'N/A' : employeeSupervisor?.fullName }}
+        </td>
+      </tr>
+      <tr>
+        <td class="txtLigthtColor infoTable txt-left">Team</td>
+        <td class="txtDarkColor txt-left ">N/A</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="row mt-20">
+  <div class="col-sm-12 tabBtnContainer">
+    <button [ngClass]="visiblePersonalEducationalInformationDiv==true?'tabBtnCustomHover':'tabBtnCustom'"
+            (click)="tabPersonalEducationalInformationDiv()">Personal & Educational
+      Information
+    </button>
+    <button [ngClass]="visibleWorkExperience==true?'tabBtnCustomHover':'tabBtnCustom'" (click)="tabWorkExperience()">
+      Work Experience
+    </button>
+    <button [ngClass]="visibleTrainingCertification==true?'tabBtnCustomHover':'tabBtnCustom'"
+            (click)="tabWorkTrainingCertification()">Training & Certification
+    </button>
+    <button [ngClass]="visibleBank==true?'tabBtnCustomHover':'tabBtnCustom'" (click)="tabBank()">Bank</button>
+    <button [ngClass]="visibleFamilyNominee==true?'tabBtnCustomHover':'tabBtnCustom'" (click)="tabFamilyNominee()">
+      Family & Nominee
+    </button>
+  </div>
+</div>
+
+<div class="row mt-20 rowsidePadding">
+  <div class="col-sm-12  whiteBox pb-2" *ngIf="visiblePersonalEducationalInformationDiv">
+    <h6 class="header">
+      Personal Information
+      <button nbButton (click)="isPersonalRowCollapsed = !isPersonalRowCollapsed" status="primary" shape="round"
+              size="large">
+        <nb-icon
+          [icon]="isPersonalRowCollapsed ? 'arrow-circle-down-outline' : 'arrow-circle-up-outline'"
+          pack="eva">
+        </nb-icon>
+      </button>
+    </h6>
+    <div class="row pb-5" [@collapseExpand]="isPersonalRowCollapsed ? 'collapsed' : 'expanded'">
+      <div class="col-sm-12">
+        <hr class="hrLine">
+      </div>
+      <div class="col mt-20" *ngIf="personalDetailsDiv">
+        <div class="col col-sm-12 table-responsive tabRow">
+          <table class="table infoTableBorderNone tesxtStyleInfoTable">
+            <tr>
+              <td><img class="icoImgBG" src="assets/images/address-book 1.png"><span>Personal Details</span></td>
+            </tr>
+          </table>
+          <div *ngIf="employeeDetails; else noData">
+            <table class="table infoTableBorderNone tesxtStyleInfoTable">
+              <tr>
+                <td class="txtLigthtColor">Employee Name</td>
+                <td class="txtDarkColor">{{ employeeDetails?.fullName }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Father’s Name</td>
+                <td class="txtDarkColor">{{ employeeDetails?.fatherName }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Mother's Name</td>
+                <td class="txtDarkColor">{{ employeeDetails?.motherName }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Date of birth</td>
+                <td class="txtDarkColor">{{ employeeDetails?.birthDate }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Birth place</td>
+                <td class="txtDarkColor">{{ employeeDetails?.birthPlace }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Blood Group</td>
+                <td class="txtDarkColor">{{ employeeDetails?.bloodGroup }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Gender</td>
+                <td class="txtDarkColor">{{ employeeDetails?.gender }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Religion</td>
+                <td class="txtDarkColor">{{ employeeDetails?.religion }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Nationality</td>
+                <td class="txtDarkColor">{{ employeeDetails?.nationality }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Marital Status</td>
+                <td class="txtDarkColor">{{ employeeDetails?.maritalStatus }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Digital Signature</td>
+                <td class="txtDarkColor">
+                  <img *ngIf="employeeDetails?.digitalSignature" [src]="employeeDetails?.digitalSignature"
+                       class="signature-img">
+                </td>
+              </tr>
+            </table>
+          </div>
+          <ng-template #noData>
+            <div class="text-center text-muted text-danger">
+              <p>No Data Found!!!</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+      <div class="col" *ngIf="contactverificationDiv">
+        <div class="col-sm-12 mt-20 table-responsive tabRow" *ngIf="contactDetailsDiv">
+          <table class="table infoTableBorderNone tesxtStyleInfoTable">
+            <tr>
+              <td><img class="icoImgBG" src="assets/images/VectorContact.png"><span>Contact Details</span></td>
+            </tr>
+          </table>
+          <div
+            *ngIf="fmemployeeDetails?.phoneNumber || fmemployeeDetails?.personalEmail || employeeAddress; else noData">
+            <table class="table infoTableBorderNone tesxtStyleInfoTable">
+              <tr>
+                <td class="txtLigthtColor mn-wth">Phone Number</td>
+                <td class="txtDarkColor">{{ employeeDetails?.phoneNumber }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Personal E-mail</td>
+                <td class="txtDarkColor">{{ employeeDetails?.personalEmail }}</td>
+              </tr>
+              <tr *ngFor="let add of employeeAddress">
+                <td class="txtLigthtColor mn-width">{{ add.type }} Address</td>
+                <td class="txtDarkColor">{{ add.district }}, {{ add.thana }}, {{ add.postCode }}, {{ add.address }}</td>
+              </tr>
+
+            </table>
+          </div>
+          <ng-template #noData>
+            <div class="text-center text-muted">
+              <p class="text-danger">No Data Found!!!</p>
+            </div>
+          </ng-template>
+        </div>
+        <div class="col-sm-12 mt-20 table-responsive tabRow">
+          <table class="table infoTableBorderNone tesxtStyleInfoTable">
+            <tr>
+              <td><img class="icoImgBG" src="assets/images/address-book-icon.png"><span>Verification</span></td>
+            </tr>
+          </table>
+          <div
+            *ngIf="employeeDetails?.nidNumber || employeeDetails?.passportNumber || employeeDetails?.tin; else noData">
+            <table class="table infoTableBorderNone tesxtStyleInfoTable col-md-6">
+              <tr>
+                <td class="txtLigthtColor td-style mn-width">NID</td>
+                <td class="txtDarkColor">{{ employeeDetails?.nidNumber }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Passport</td>
+                <td class="txtDarkColor">{{ employeeDetails?.passportNumber }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">E-Tin</td>
+                <td class="txtDarkColor">{{ employeeDetails?.tin }}</td>
+              </tr>
+            </table>
+          </div>
+          <ng-template #noData>
+            <div class="text-center text-muted text-danger">
+              <p>No Data Found!!!</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+    <h6 class="header">
+      Education Information
+      <button nbButton (click)="isEducationRowCollapsed = !isEducationRowCollapsed" status="primary" shape="round"
+              size="large">
+        <nb-icon
+          [icon]="isEducationRowCollapsed ? 'arrow-circle-down-outline' : 'arrow-circle-up-outline'"
+          pack="eva">
+        </nb-icon>
+      </button>
+    </h6>
+    <div class="row mt-20 mb-20" [@collapseExpand]="isEducationRowCollapsed ? 'collapsed' : 'expanded'">
+      <div class="col-sm-12">
+        <hr class="hrLine">
+      </div>
+      <div class="col mt-20">
+        <div class="col-sm-12 table-responsive tabRow">
+          <table class="table infoTableBorderNone tesxtStyleInfoTable">
+            <tr>
+              <td><img class="icoImgBG" src="assets/images/VectorED.png"><span>Education Information</span></td>
+            </tr>
+          </table>
+          <div *ngIf="employeeEdu && employeeEdu.length > 0; else noData">
+            <table class="table infoTableBorderNone tesxtStyleInfoTable" *ngFor="let e of employeeEdu">
+              <tr>
+                <td class="txtLigthtColor width-35">Level Of Education</td>
+                <td class="txtDarkColor" colspan="2">{{ e.level }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Institution Name</td>
+                <td class="txtDarkColor" colspan="2">{{ e.institute }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Subject/Major/Concentration</td>
+                <td class="txtDarkColor" colspan="2">{{ e.subject }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Degree title</td>
+                <td class="txtDarkColor" colspan="2">{{ e.degree }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Result Type</td>
+                <td class="txtDarkColor" colspan="2">{{ e.resultType }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Current Result</td>
+                <td class="txtDarkColor" colspan="2">{{ e.result }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Starting Year</td>
+                <td class="txtDarkColor" colspan="2">{{ e.startingYear }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Passing Year</td>
+                <td class="txtDarkColor" colspan="2">{{ e.passingYear }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Duration</td>
+                <td class="txtDarkColor" colspan="2">{{ e.duration }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Achievements</td>
+                <td class="txtDarkColor" colspan="2">{{ e.achievement }}</td>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <hr class="hrLine">
+                </td>
+              </tr>
+            </table>
+          </div>
+          <ng-template #noData>
+            <div class="text-center text-muted text-danger">
+              <p>No Data Found!!!</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-12 whiteBox pb-2" *ngIf="visibleWorkExperience">
+    <h6 class="header">
+      Work Experience Information
+      <button nbButton (click)="isWorkRowCollapsed = !isWorkRowCollapsed" status="primary" shape="round" size="large">
+        <nb-icon
+          [icon]="isWorkRowCollapsed ? 'arrow-circle-down-outline' : 'arrow-circle-up-outline'"
+          pack="eva">
+        </nb-icon>
+      </button>
+    </h6>
+
+    <div class="row col-md-12 mb-20" *ngIf="workExperinceDetailsDiv"
+         [@collapseExpand]="isWorkRowCollapsed ? 'collapsed' : 'expanded'">
+      <div class="col-sm-12">
+        <hr class="hrLine">
+      </div>
+      <div class="col mt-20">
+        <div class="col-sm-12 table-responsive tabRow mb-30" *ngIf="employeeExp">
+          <table class="table infoTableBorderNone tesxtStyleInfoTable">
+            <tr>
+              <td><img class="icoImgBG" src="assets/images/workIcon.png"><span>Work Experience Information</span></td>
+            </tr>
+          </table>
+          <div *ngIf="employeeExp && employeeExp.length > 0; else noData">
+            <table class="table infoTableBorderNone tesxtStyleInfoTable" *ngFor="let ex of employeeExp">
+              <tr>
+                <td class="txtLigthtColor w-25">Designation</td>
+                <td class="txtDarkColor">{{ ex.designation }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Organization Name</td>
+                <td class="txtDarkColor" colspan="2">{{ ex.organization }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Department</td>
+                <td class="txtDarkColor" colspan="2">{{ ex.department }}</td>
+              </tr>
+              <!-- <tr>
+                            <td class="txtLigthtColor">Job Type</td>
+                            <td class="txtDarkColor" colspan="2">{{ex.}}</td>
+                        </tr> -->
+              <tr>
+                <td class="txtLigthtColor ">Date of Joining</td>
+                <td class="txtDarkColor" colspan="2">{{ ex.joiningDate }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Date of Departure</td>
+                <td class="txtDarkColor" colspan="2">{{ ex.departureDate }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Duration</td>
+                <td class="txtDarkColor" colspan="2">{{ ex.totalDuration }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">Office Address</td>
+                <td class="txtDarkColor" colspan="2">{{ ex.address }}</td>
+              </tr>
+              <!-- <tr>
+                            <td class="txtLigthtColor">Office Website Link</td>
+                            <td class="txtDarkColor" colspan="2">{{ex.}}</td>
+                        </tr> -->
+              <tr>
+                <td class="txtLigthtColor">Responsibilities</td>
+                <td class="txtDarkColor" colspan="2">
+                  <ul>
+                    <li *ngFor="let responsibility of ex.responsibilities">
+                      {{ responsibility }}
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <hr class="hrLine">
+                </td>
+              </tr>
+            </table>
+          </div>
+          <ng-template #noData>
+            <div class="text-center text-muted text-danger">
+              <p>No Data Found!!!</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-12 p-0" *ngIf="visibleTrainingCertification">
+    <div class="col-sm-12 whiteBox pb-2">
+      <h6 class="header">
+        Training & Certification Information
+        <button nbButton (click)="isTrainingRowCollapsed = !isTrainingRowCollapsed" status="primary" shape="round"
+                size="large">
+          <nb-icon
+            [icon]="isTrainingRowCollapsed ? 'arrow-circle-down-outline' : 'arrow-circle-up-outline'"
+            pack="eva">
+          </nb-icon>
+        </button>
+      </h6>
+      <div class="row mb-20" [@collapseExpand]="isTrainingRowCollapsed ? 'collapsed' : 'expanded'">
+        <div class="col-sm-12">
+          <hr class="hrLine">
+        </div>
+        <div class="col mt-20">
+          <div class="col-sm-12 table-responsive tabRow mb-30">
+            <table class="table infoTableBorderNone tesxtStyleInfoTable">
+              <tr>
+                <td><img class="icoImgBG" src="assets/images/tainingIcon.png"><span>Training & Certification
+                    Information</span></td>
+              </tr>
+            </table>
+            <div *ngIf="employeeTrain && employeeTrain.length > 0; else noData">
+              <table class="table infoTableBorderNone tesxtStyleInfoTable col-md-12" *ngFor="let tr of employeeTrain">
+                <tr>
+                  <td class="txtLigthtColor width-30">Training Title</td>
+                  <td class="txtDarkColor">{{ tr.trainingTitle }}</td>
+                </tr>
+                <tr>
+                  <td class="txtLigthtColor ">Institute Name</td>
+                  <td class="txtDarkColor" colspan="2">{{ tr.institute }}</td>
+                </tr>
+                <tr>
+                  <td class="txtLigthtColor ">Certfication Number</td>
+                  <td class="txtDarkColor" colspan="2">{{ tr.certificationNumber }}</td>
+                </tr>
+                <tr>
+                  <td class="txtLigthtColor ">Year of held</td>
+                  <td class="txtDarkColor" colspan="2">{{ tr.yearOfHeld }}</td>
+                </tr>
+                <tr>
+                  <td class="txtLigthtColor">Duration</td>
+                  <td class="txtDarkColor" colspan="2">{{ tr.duration }}</td>
+                </tr>
+                <!-- <tr>
+                                <td class="txtLigthtColor">Certificate</td>
+                                <td class="txtDarkColor" colspan="2"><img src="assets/images/certificateIcon.png"></td>
+                            </tr> -->
+                <tr>
+                  <td colspan="2">
+                    <hr class="hrLine">
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <ng-template #noData>
+              <div class="text-center text-muted text-danger">
+                <p>No Data Found!!!</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="tabrow  mb-30 ol-sm-12 whiteBox pb-2" *ngIf="certificateDetailsMainDiv">
+             <div class="col-sm-12 mt-20 mb-20" *ngIf="certificateDetailsDiv">
+                <div class="col mt-20">
+                    <div class="col-sm-12 table-responsive tabRow mb-30" >
+                        <table class="table infoTableBorderNone tesxtStyleInfoTable">
+                            <tr>
+                                <td><img class="icoImgBG" src="assets/images/certificateIcon.png"><span>Certificate Information</span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><hr class="hrLine"></td>
+                            </tr>
+                        </table>
+                        <table class="table infoTableBorderNone tesxtStyleInfoTable" *ngFor="let tr of employeeTrain">
+                            <tr>
+                                <td style="width: 30%;" class="txtLigthtColor">Certification Title</td>
+                                <td class="txtDarkColor">Professional Certificate on Social media marketing</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Institute Name</td>
+                                <td class="txtDarkColor" colspan="2">Google professional training</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Certfication Number</td>
+                                <td class="txtDarkColor" colspan="2">122345678</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Year of held</td>
+                                <td class="txtDarkColor" colspan="2">2020</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Duration</td>
+                                <td class="txtDarkColor" colspan="2">2 years</td>
+                            </tr>
+                            <tr>
+                                <td class="txtLigthtColor">Certificate</td>
+                                <td class="txtDarkColor" colspan="2"><img src="assets/images/certificateIcon.png"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+  </div>
+
+  <div class="col-sm-12  whiteBox pb-2" *ngIf="visibleBank">
+    <h6 class="header">
+      Work Experience Information
+      <button nbButton (click)="isBankRowCollapsed = !isBankRowCollapsed" status="primary" shape="round" size="large">
+        <nb-icon
+          [icon]="isBankRowCollapsed ? 'arrow-circle-down-outline' : 'arrow-circle-up-outline'"
+          pack="eva">
+        </nb-icon>
+      </button>
+    </h6>
+    <div class="row mb-20" *ngIf="bankInfoDetailsDiv" [@collapseExpand]="isBankRowCollapsed ? 'collapsed' : 'expanded'">
+      <div class="col-sm-12">
+        <hr class="hrLine">
+      </div>
+      <div class="col mt-20">
+        <div class="col-sm-12 table-responsive tabRow mb-30">
+          <table class="table infoTableBorderNone tesxtStyleInfoTable">
+            <tr>
+              <td><img class="icoImgBG" src="assets/images/bankIcon.png"><span>Bank Informatoin</span></td>
+            </tr>
+          </table>
+          <div *ngIf="employeeBank && employeeBank.length > 0; else noData">
+            <table class="table infoTableBorderNone tesxtStyleInfoTable" *ngFor="let bn of employeeBank">
+              <tr>
+                <td class="txtLigthtColor width-30">Bank Name</td>
+                <td class="txtDarkColor">{{ bn?.bankName }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Branch Name</td>
+                <td class="txtDarkColor" colspan="2">{{ bn?.branchName }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Account Number</td>
+                <td class="txtDarkColor" colspan="2">{{ bn?.accountNumber }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Account Name</td>
+                <td class="txtDarkColor" colspan="2">{{ bn?.accountName }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Routing Number</td>
+                <td class="txtDarkColor" colspan="2">{{ bn?.routingNumber }}</td>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <hr class="hrLine">
+                </td>
+              </tr>
+            </table>
+          </div>
+          <ng-template #noData>
+            <div class="text-center text-muted text-danger">
+              <p>No Data Found!!!</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-12  whiteBox pb-2" *ngIf="visibleFamilyNominee">
+    <h6 class="header">
+      Family & Nominee Information
+      <button nbButton (click)="isFamAndNomRowCollapsed = !isFamAndNomRowCollapsed" status="primary" shape="round"
+              size="large">
+        <nb-icon
+          [icon]="isFamAndNomRowCollapsed ? 'arrow-circle-down-outline' : 'arrow-circle-up-outline'"
+          pack="eva">
+        </nb-icon>
+      </button>
+    </h6>
+    <div class="col-sm-12">
+      <hr class="hrLine">
+    </div>
+    <div class="row mb-20 col-sm-12" *ngIf="familyAndnomineeInfoDetailsDiv"
+         [@collapseExpand]="isFamAndNomRowCollapsed ? 'collapsed' : 'expanded'">
+
+      <div class="col mt-20">
+        <div class=" table-responsive tabRow mb-30">
+          <table class="table infoTableBorderNone tesxtStyleInfoTable">
+            <tr>
+              <td><img class="icoImgBG" src="assets/images/familyIcon.png"><span>Family & Nominee Information</span>
+              </td>
+            </tr>
+          </table>
+
+          <div
+            *ngIf="employeeNom && employeeNom.length > 0 && employeeFamily && employeeFamily.length > 0; else noData">
+            <h6 class="header">Family Information</h6>
+
+            <table class="table col-md-12 infoTableBorderNone tesxtStyleInfoTable" *ngFor="let fm of employeeFamily">
+              <tr>
+                <td class="txtLigthtColor w-25">Name</td>
+                <td class="txtDarkColor">{{ fm?.nomineeName }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Phone Number</td>
+                <td class="txtDarkColor" colspan="2">{{ fm?.nomineePhoneNumber }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor ">NID Number</td>
+                <td class="txtDarkColor" colspan="2">{{ fm?.nomineeNidNumber }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Date of Birth</td>
+                <td class="txtDarkColor" colspan="2">{{ fm?.birthDate }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Relation</td>
+                <td class="txtDarkColor" colspan="2">{{ fm?.relationWithNominee }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Present Address</td>
+                <td class="txtDarkColor" colspan="2">{{ fm?.presentAddress }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Permanent Address</td>
+                <td class="txtDarkColor" colspan="2">{{ fm?.permanentAddress }}</td>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <hr class="hrLine">
+                </td>
+              </tr>
+            </table>
+
+            <h6 class="header">Nominee Information</h6>
+            <table class="table infoTableBorderNone tesxtStyleInfoTable" *ngFor="let nm of employeeNom">
+              <tr>
+                <td class="txtLigthtColor w-25">Nominee Name</td>
+                <td class="txtDarkColor">{{ nm?.nomineeName }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Phone Number</td>
+                <td class="txtDarkColor" colspan="2">{{ nm?.nomineePhoneNumber }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">NID Number</td>
+                <td class="txtDarkColor" colspan="2">{{ nm?.nomineeNidNumber }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Date of Birth</td>
+                <td class="txtDarkColor" colspan="2">{{ nm?.birthDate }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Relation</td>
+                <td class="txtDarkColor" colspan="2">{{ nm?.relationWithNominee }}</td>
+              </tr>
+              <tr>
+                <td class="txtLigthtColor">Present Address</td>
+                <td class="txtDarkColor" colspan="2">{{ nm?.presentAddress }}</td>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <hr class="hrLine">
+                </td>
+              </tr>
+
+            </table>
+          </div>
+          <ng-template #noData>
+            <div class="text-center text-muted text-danger">
+              <p>No Data Found!!!</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

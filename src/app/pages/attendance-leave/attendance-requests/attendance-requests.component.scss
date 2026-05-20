@@ -1,0 +1,974 @@
+.body-Heading {
+  font-family: Poppins;
+  color: #424242;
+  font-size: 1.6rem;
+}
+
+.input-group-prepend {
+  background-color: #FFF;
+}
+
+.input-group-text {
+  background-color: #FFF;
+  border-right: none;
+}
+
+.searchInput {
+  padding: 10px 10px 10px 10px;
+  border: none;
+  border-radius: 5px;
+  float: right;
+}
+.width{
+  width: 200px;
+}
+.downloadBtn {
+  padding: 4px 12px;
+  gap: 10px;
+  border-radius: 4px;
+  border: 1px;
+  background-color: #FFF;
+  color: #86929E;
+}
+
+.calendarBtn {
+  padding: 4px 12px;
+  gap: 10px;
+  border-radius: 4px;
+  border: 1px;
+  background-color: #e9dddd;
+  color: #86929E;
+}
+
+.borderBottom {
+  border-bottom: solid 1px #e9dddd;
+}
+
+.downloadBtnList {
+  padding: 4px 12px;
+  gap: 10px;
+  border-radius: 4px;
+  border: 1px;
+  background-color: #FFF;
+  color: #86929E;
+  border: solid 1px #86929E;
+}
+
+.inputCustomWidth1 {
+  width: 30%;
+}
+
+.cardCustom {
+  border-radius: 4px;
+  position: relative;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  padding-top: 10px;
+}
+
+.modal {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.modal-dialog {
+  max-height: 90vh;
+
+  .modal-content {
+    max-height: 90vh;
+
+    .modal-body {
+      overflow-y: auto;
+      max-height: calc(90vh - 120px); // Adjust for header/footer height
+      padding-right: 15px; // Prevent content shift when scrollbar appears
+    }
+  }
+}
+
+@media (min-width: 576px) {
+  .modal-dialog {
+    max-width: 667px;
+    padding-top: 30px;
+    margin: 1.75rem auto;
+  }
+}
+
+.tableTitleFont {
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  color: #9E9E9E;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.headerHeight {
+  height: 66px;
+}
+
+.bodyHeight {
+  height: 56px;
+}
+
+.whiteRow {
+  background-color: #FFFFFF;
+  border: solid 3px #EFF7F8;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+
+.whiteRow td:first-child {
+  border-top-left-radius: 15px; /* Top-left corner */
+  border-bottom-left-radius: 15px; /* Bottom-left corner */
+}
+
+.whiteRow td:last-child {
+  border-top-right-radius: 15px; /* Top-right corner */
+  border-bottom-right-radius: 15px; /* Bottom-right corner */
+}
+
+.ligthFontColor {
+  color: #9E9E9E;
+}
+
+.rejectedFontColor {
+  color: #8B2708;
+}
+
+.approvedFontColor {
+  color: #088B5C;
+
+}
+
+.darkFontColor {
+  color: #424242;
+}
+
+.plr-0 {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.tableDataFont {
+  color: #424242;
+  //font-family: Poppins;
+  font-size: 1rem;
+  //font-weight: 400;
+  //text-align: left;
+  padding: 10px;
+  align-content: center
+  //vertical-align: middle;
+}
+
+.lateColor {
+  color: #D1C12B;
+
+}
+
+.earlyColor {
+  color: #9E9E9E;
+}
+
+.imgRadious {
+  margin-left: 3%;
+}
+
+.checkbox-design {
+  margin-top: 10px;
+  margin-left: 1%;
+}
+
+.ditailsTitle {
+  font-family: Poppins;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 29.05px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+.ditailsTitle span {
+  color: #424242;
+  font-weight: bold;
+}
+
+.profileBox {
+  background-color: #6FB1E1;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.profileImg {
+  background-color: #6FB1E1;
+  border: none;
+}
+
+.profileBoxHeight {
+  min-height: 149px;
+}
+
+.whiteBox {
+  background-color: #FFF;
+  border-radius: 8px;
+}
+
+
+.whiteBox h2 {
+  font-family: Poppins;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+.form-group span {
+  color: red;
+}
+
+.P-2 {
+  padding: 10px;
+}
+
+.mb-30 {
+  margin-bottom: 30px;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}
+
+.pb-2 {
+  padding: 30px 30px 30px 30px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.rowsidePadding {
+  padding: 0 15px;
+}
+
+.txt-centter {
+  text-align: center;
+}
+
+.txt-left {
+  text-align: left;
+}
+
+.txt-right {
+  text-align: right;
+}
+
+.tesxtStyle {
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.tesxtStyleInfoTable {
+  font-family: Poppins;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.tesxtStyleInfoTable span {
+  font-size: 1.6rem;
+}
+
+.txtLigthtColor {
+  color: #969696;
+}
+
+.ligthBGcColor {
+  background-color: #efefef;
+}
+
+.txtEnd {
+  text-align: end;
+}
+
+.hrLine {
+  background-color: #DEE0E3;
+}
+
+.hrLine2 {
+  background-color: #DEE0E3;
+  margin: -10px 14px -10px 14px;
+}
+
+.hrLine3 {
+  background-color: #DEE0E3;
+  margin: 2px 14px -10px 14px;
+}
+
+.innerTitle {
+  font-family: Poppins;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #424242;
+}
+
+.modal-footer {
+  border: none;
+}
+
+.modal {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+
+.modal-title {
+  //styleName: JP-S-h2;
+  font-family: Poppins;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+.txtDarkColor {
+  color: #3D3D3D;
+}
+
+.proName {
+  font-family: Poppins;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #3D3D3D;
+}
+
+.infoTable {
+  padding: 6px;
+}
+
+.tabBtnCustom {
+  font-family: Poppins;
+  color: #49454F;
+  font-size: 1.1rem;
+  font-weight: 400;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background-color: #FFF;
+  border: none;
+  margin-right: 10px;
+}
+
+.tabBtnCustom:hover {
+  background-color: #08558B;
+  color: #FFF;
+  transition: 0.3s;
+}
+
+.remarksBg {
+  background-color: #E5E5E5;
+  border-radius: 8px;
+  border: solid 6px #edf1f7;
+}
+
+.paiChartDivHeight {
+  min-height: 400px;
+}
+
+.paiChartDivHeight hr {
+  background-color: #E5E5E5;
+  margin-top: 10px;
+}
+
+.availableTxt {
+  color: #54505A;
+}
+
+.availableTxt h2 {
+  font-weight: 900;
+  font-size: 4rem;
+  margin-top: 20px;
+}
+
+.availableTxt b {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.boxDiv {
+  padding: 10px;
+  border: solid 1px #E5E5E5;
+  font-size: 1rem;
+}
+
+@media (min-width: 1400px) {
+  .profileBoxHeight2 {
+    min-height: 154px;
+  }
+}
+
+/* ===========================================
+   RESPONSIVE MEDIA QUERIES
+   =========================================== */
+
+/* For large desktops (≥1600px) */
+@media (min-width: 1600px) {
+  .container {
+    max-width: 95%;
+  }
+  
+  .body-Heading {
+    font-size: 1.8rem;
+  }
+  
+  .tableTitleFont {
+    font-size: 1.1rem;
+    padding: 12px;
+  }
+  
+  .tableDataFont {
+    font-size: 1.1rem;
+    padding: 12px;
+  }
+  
+  .searchInput {
+    width: 250px;
+  }
+  
+  .width {
+    width: 220px;
+  }
+}
+
+/* For tablets (768px - 1199px) */
+@media (max-width: 1199px) {
+  .container {
+    padding: 0 10px;
+  }
+  
+  .body-Heading {
+    font-size: 1.4rem;
+  }
+  
+  .d-flex.bd-highlight {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .p-2.bd-highlight {
+    flex: 1 1 auto;
+    min-width: 200px;
+  }
+  
+  .searchInput {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .width {
+    width: 180px;
+  }
+  
+  .tableTitleFont {
+    font-size: 0.95rem;
+    padding: 8px;
+  }
+  
+  .tableDataFont {
+    font-size: 0.95rem;
+    padding: 8px;
+  }
+  
+  .modal-dialog {
+    max-width: 80%;
+    margin: 1rem auto;
+  }
+  
+  .modal-title {
+    font-size: 1.1rem;
+  }
+  
+  .tabBtnCustom {
+    font-size: 1rem;
+    padding: 12px 16px;
+  }
+}
+
+/* For small tablets (≤991px) */
+@media (max-width: 991px) {
+  .container {
+    padding: 0 8px;
+  }
+  
+  .body-Heading {
+    font-size: 1.3rem;
+  }
+  
+  .d-flex.bd-highlight {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .p-2.bd-highlight {
+    margin-bottom: 10px;
+    width: 100%;
+  }
+  
+  .p-2.bd-highlight:first-child {
+    order: 1;
+  }
+  
+  .p-2.bd-highlight:nth-child(2) {
+    order: 2;
+  }
+  
+  .p-2.bd-highlight:last-child {
+    order: 3;
+  }
+  
+  .searchInput {
+    width: 100%;
+    max-width: none;
+  }
+  
+  .width {
+    width: 100%;
+  }
+  
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .tableTitleFont {
+    font-size: 0.9rem;
+    padding: 6px;
+    white-space: nowrap;
+  }
+  
+  .tableDataFont {
+    font-size: 0.9rem;
+    padding: 6px;
+  }
+  
+  .whiteRow {
+    padding-bottom: 12px;
+    padding-top: 12px;
+  }
+  
+  .headerHeight {
+    height: 50px;
+  }
+  
+  .bodyHeight {
+    height: 45px;
+  }
+  
+  .modal-dialog {
+    max-width: 90%;
+    margin: 0.5rem auto;
+  }
+  
+  .modal-content {
+    max-height: 95vh;
+  }
+  
+  .modal-body {
+    max-height: calc(95vh - 100px);
+  }
+  
+  .tabBtnCustom {
+    font-size: 0.95rem;
+    padding: 10px 14px;
+    margin-right: 8px;
+  }
+  
+  .ditailsTitle {
+    font-size: 1.3rem;
+  }
+  
+  .innerTitle {
+    font-size: 1.2rem;
+  }
+}
+
+/* For mobile phones (≤767px) */
+@media (max-width: 767px) {
+  .container {
+    padding: 0 5px;
+  }
+  
+  .body-Heading {
+    font-size: 1.2rem;
+  }
+  
+  .form-check-label {
+    font-size: 1.1rem !important;
+    margin-left: 5px !important;
+  }
+  
+  .form-check-input {
+    margin-top: 8px !important;
+  }
+  
+  .d-flex.bd-highlight {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .p-2.bd-highlight {
+    padding: 8px !important;
+    margin-bottom: 8px;
+  }
+  
+  .searchInput {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+  }
+  
+  .width {
+    width: 100%;
+  }
+  
+  .nb-select {
+    width: 100%;
+  }
+  
+  .table-responsive {
+    overflow-x: auto;
+    border: none;
+  }
+  
+  .table {
+    min-width: 600px;
+  }
+  
+  .tableTitleFont {
+    font-size: 0.85rem;
+    padding: 4px;
+    white-space: nowrap;
+  }
+  
+  .tableDataFont {
+    font-size: 0.9rem;
+    padding: 4px;
+  }
+  
+  .whiteRow {
+    padding-bottom: 8px;
+    padding-top: 8px;
+  }
+  
+  .headerHeight {
+    height: 40px;
+  }
+  
+  .bodyHeight {
+    height: 35px;
+  }
+  
+  .checkbox-design {
+    margin-top: 8px;
+    margin-left: 0;
+  }
+  
+  .imgRadious {
+    margin-left: 2%;
+  }
+  
+  .tb-button {
+    padding: 8px !important;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  
+  .modal-dialog {
+    max-width: 95%;
+    margin: 0.25rem auto;
+    padding: 0 5px;
+  }
+  
+  .modal-content {
+    max-height: 98vh;
+  }
+  
+  .modal-body {
+    max-height: calc(98vh - 80px);
+    padding: 15px;
+  }
+  
+  .modal-title {
+    font-size: 1rem;
+  }
+  
+  .modal-header {
+    padding: 10px 15px;
+  }
+  
+  .modal-footer {
+    padding: 10px 15px;
+  }
+  
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .form-control {
+    font-size: 0.9rem;
+  }
+  
+  .tabBtnCustom {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  
+  .ditailsTitle {
+    font-size: 1.2rem;
+  }
+  
+  .innerTitle {
+    font-size: 1.1rem;
+  }
+  
+  .tesxtStyle {
+    font-size: 0.9rem;
+  }
+  
+  .tesxtStyleInfoTable {
+    font-size: 1rem;
+  }
+  
+  .tesxtStyleInfoTable span {
+    font-size: 1.3rem;
+  }
+  
+  .proName {
+    font-size: 1rem;
+  }
+  
+  .availableTxt h2 {
+    font-size: 3rem;
+  }
+  
+  .availableTxt b {
+    font-size: 1.1rem;
+  }
+  
+  .boxDiv {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+  
+  .infoTable {
+    padding: 4px;
+  }
+  
+  .remarksBg {
+    padding: 10px;
+  }
+  
+  .paiChartDivHeight {
+    min-height: 300px;
+  }
+}
+
+/* For very small phones (≤480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 3px;
+  }
+  
+  .body-Heading {
+    font-size: 1.1rem;
+  }
+  
+  .form-check-label {
+    font-size: 1rem !important;
+    margin-left: 3px !important;
+  }
+  
+  .form-check-input {
+    margin-top: 6px !important;
+  }
+  
+  .p-2.bd-highlight {
+    padding: 6px !important;
+    margin-bottom: 6px;
+  }
+  
+  .searchInput {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .table {
+    min-width: 500px;
+  }
+  
+  .tableTitleFont {
+    font-size: 0.8rem;
+    padding: 3px;
+  }
+  
+  .tableDataFont {
+    font-size: 0.85rem;
+    padding: 3px;
+  }
+  
+  .whiteRow {
+    padding-bottom: 6px;
+    padding-top: 6px;
+  }
+  
+  .headerHeight {
+    height: 35px;
+  }
+  
+  .bodyHeight {
+    height: 30px;
+  }
+  
+  .tb-button {
+    padding: 6px !important;
+    min-width: 32px;
+    min-height: 32px;
+  }
+  
+  .modal-dialog {
+    max-width: 98%;
+    margin: 0.1rem auto;
+    padding: 0 3px;
+  }
+  
+  .modal-content {
+    max-height: 99vh;
+  }
+  
+  .modal-body {
+    max-height: calc(99vh - 70px);
+    padding: 10px;
+  }
+  
+  .modal-title {
+    font-size: 0.95rem;
+  }
+  
+  .modal-header {
+    padding: 8px 10px;
+  }
+  
+  .modal-footer {
+    padding: 8px 10px;
+  }
+  
+  .btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  
+  .form-control {
+    font-size: 0.85rem;
+  }
+  
+  .tabBtnCustom {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  
+  .ditailsTitle {
+    font-size: 1.1rem;
+  }
+  
+  .innerTitle {
+    font-size: 1rem;
+  }
+  
+  .tesxtStyle {
+    font-size: 0.85rem;
+  }
+  
+  .tesxtStyleInfoTable {
+    font-size: 0.95rem;
+  }
+  
+  .tesxtStyleInfoTable span {
+    font-size: 1.2rem;
+  }
+  
+  .proName {
+    font-size: 0.95rem;
+  }
+  
+  .availableTxt h2 {
+    font-size: 2.5rem;
+  }
+  
+  .availableTxt b {
+    font-size: 1rem;
+  }
+  
+  .boxDiv {
+    font-size: 0.85rem;
+    padding: 6px;
+  }
+  
+  .infoTable {
+    padding: 3px;
+  }
+  
+  .remarksBg {
+    padding: 8px;
+  }
+  
+  .paiChartDivHeight {
+    min-height: 250px;
+  }
+  
+  .checkbox-design {
+    margin-top: 6px;
+  }
+  
+  .imgRadious {
+    margin-left: 1%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

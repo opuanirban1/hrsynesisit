@@ -1,0 +1,127 @@
+<nb-card>
+  <nb-card-header>
+    Add Evaluation
+  </nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="evaluationForm">
+      <div class="row" fullWidth>
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label class="label">ID</label>
+            <input (input)="onIdInput($event.target.value)" nbInput fullWidth placeholder="Enter ID of Employee"
+                   formControlName="empId" required>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label class="label">Name</label>
+            <input disabled nbInput fullWidth placeholder="Employee's Name"
+                   formControlName="name" required>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label class="label">Designation</label>
+            <input disabled nbInput fullWidth placeholder="Employee's Designation"
+                   formControlName="designation" required>
+          </div>
+        </div>
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label class="label">Year</label>
+            <input [max]="date.getFullYear()" min="2020" type="number" nbInput fullWidth placeholder="Enter Year"
+                   formControlName="year" required>
+          </div>
+        </div>
+      </div>
+
+      <nb-card>
+        <nb-card-header>
+          <div class="row" fullWidth>
+            <div class="col-sm-6">
+              Attach Evaluation Documents
+            </div>
+            <div class="col-sm-6" style="display: flex; justify-content: end">
+              <button [hidden]="evaluationForm.get('empId').invalid || evaluationForm.get('empId').value.length<5"
+                      size="small"
+                      style="background: #3f4fda; color: white;" nbButton
+                      (click)="addSkills()">
+                <nb-icon icon="plus-circle-outline"></nb-icon>
+                Add
+              </button>
+            </div>
+          </div>
+        </nb-card-header>
+        <nb-card-body>
+          <div class="row" fullWidth>
+            <div formArrayName="attachments">
+              <div *ngFor="let skill of skills.controls; let i=index">
+                <div [formGroupName]="i">
+                  <div class="row inline-form">
+                    <div class="col-sm-2">
+                      <div class="form-group">
+                        <label class="label">Evaluator's ID</label>
+                        <input (input)=" onIdInputForEvaluation($event.target.value,i)" nbInput fullWidth
+                               placeholder="Enter Evaluator's ID"
+                               formControlName="id" required>
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <div class="form-group">
+                        <label class="label">Name</label>
+                        <input disabled nbInput fullWidth placeholder="Name"
+                               formControlName="name" required>
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <div class="form-group">
+                        <label class="label">Designation</label>
+                        <input disabled nbInput fullWidth placeholder="Designation"
+                               formControlName="designation" required>
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <div class="form-group">
+                        <label class="label">Department</label>
+                        <input disabled nbInput fullWidth placeholder="Department"
+                               formControlName="department" required>
+                      </div>
+                    </div>
+                    <div class="col-sm-2">
+                      <div class="form-group">
+                        <label class="label">File</label>
+                        <input nbInput type="file" formControlName="file"
+                               (change)="handleFileInput($event.target.files,i)" [required]="true" fullWidth>
+                      </div>
+                    </div>
+                    <div [hidden]="this.evaluationForm.get(['attachments', i]).value.submitted" class="col-sm-2">
+                      <button [hidden]="this.evaluationForm.get(['attachments', i]).invalid" type="submit"
+                              size="small"
+                              (click)="submitSkill(i)"
+                              nbButton
+                              style="background:#00d68f; color: white; margin-right: 2px; border-radius: 50%">
+                        <nb-icon icon="checkmark-outline"></nb-icon>
+                        <!--                        Confirm-->
+                      </button>
+
+                      <button size="small" nbButton
+                              style="background:#e83232; color: white; border-radius: 50%;"
+                              (click)="removeSkill(i)">
+                        <nb-icon icon="minus-outline"></nb-icon>
+                      </button>
+
+                    </div>
+                  </div>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </nb-card-body>
+      </nb-card>
+
+    </form>
+  </nb-card-body>
+</nb-card>

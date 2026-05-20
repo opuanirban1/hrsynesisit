@@ -1,0 +1,12 @@
+.input-design {
+  width: 200px;
+  margin-right: 5px
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .input-design {
+    width: 200px;
+    margin-right: 0px;
+    margin-bottom: 5px;
+  }
+}

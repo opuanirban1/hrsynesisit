@@ -1,0 +1,202 @@
+.form-dashboard {
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.info-header-dashboard {
+  text-align: center;
+  color: #8f9bb3;
+}
+
+.top-right-info-btn {
+  float: right;
+  font-family: Poppins;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 27px;
+  text-align: left;
+  text-underline-position: from-font;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
+  color: #FF1E1E;
+  background: #FFEDED;
+  border: solid 1px #FF1E1E;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.top-right-info-btn img {
+  margin-right: 10px;
+}
+
+.modal {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.modal-title {
+  font-family: Poppins;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: left;
+  text-underline-position: from-font;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
+}
+
+.hrLine {
+  background-color: #DEE0E3;
+  margin: -10px 14px -10px 14px;
+}
+
+.hrLine2 {
+  background-color: #DEE0E3;
+  margin: 2px 14px -10px 14px;
+}
+
+.modal-header {
+  border: none;
+}
+
+.modal-footer {
+  border: none;
+}
+
+.modal-dialog {
+  max-width: -webkit-max-content;
+  max-width: -moz-max-content;
+  max-width: max-content;
+  margin: 1.75rem auto;
+}
+
+.btn-default-tow {
+  border-radius: 5px;
+  border: 1px solid #08558B;
+  color: #08558B;
+  font-size: 1.1rem;
+  font-family: Poppins;
+  margin-right: 10px;
+}
+
+.btn-primary-two {
+  background-color: #085587;
+  color: #FFF;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.modalBodyAreaa {
+  border: solid 1px #DEE0E3;
+  margin-left: 1px;
+  margin-right: 1px;
+  margin-top: 10px;
+  border-radius: 5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.modalBodyAreaaInnerBox {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  padding-top: 10px;
+  font-size: 1rem;
+  height: 60px;
+}
+
+.modalBodyAreaaInnerBox b {
+  font-weight: 700;
+}
+
+.modalBodyAreaaInnerBox p {
+  margin-top: 10px;
+}
+
+.modalBodyAreaaInnerBox span {
+  float: right;
+  margin-top: -50px;
+}
+
+.rotatatArror {
+  margin-top: 6px;
+}
+
+.otherLeavesMainDiv {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.otherLeavesDiv {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  padding: 10px 10px;
+  background-color: #FFF;
+  text-align: left;
+}
+
+.otherLeavesDiv :hover {
+  border: solid 1px #DEE0E3 !important;
+}
+
+button:focus {
+  outline: none;
+  outline: 0px auto -webkit-focus-ring-color;
+}
+
+.otherLeavesDiv :hover {
+  rotate: 3.1416rad;
+  display: block;
+  cursor: pointer;
+}
+
+.hide {
+  display: none;
+}
+
+.otherLeavesDiv:hover + .hide {
+  display: block;
+  color: red;
+}
+
+.form-group label {
+  margin-top: 16px;
+  font-family: Poppins;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  text-align: left;
+  text-underline-position: from-font;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
+}
+
+.amountBox {
+  text-align: center;
+  opacity: 0px;
+  background-color: rgba(8, 85, 139, 0.1019607843);
+  border: 1px solid #08558B;
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+  text-underline-position: from-font;
+  -webkit-text-decoration-skip-ink: none;
+          text-decoration-skip-ink: none;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.modalRigthBox {
+  border: solid 1px #DEE0E3;
+  border-radius: 4px;
+  margin-top: 10px;
+  padding: 10px;
+}
+
+@media (min-width: 576px) {
+  .modal-dialog {
+    max-width: 600;
+    margin: 1.75rem auto;
+  }
+}
+/*# sourceMappingURL=dashboard-new.component.css.map */

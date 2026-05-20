@@ -1,0 +1,403 @@
+.input-container {
+  margin-bottom: 5px !important;
+}
+
+.alert-message {
+  color: #f50606 !important;
+  margin-bottom: unset;
+  margin-top: 5px;
+}
+
+.p-style {
+  margin-top: 30%;
+  font-size: medium;
+  color: green;
+  font-weight: bold;
+  margin-right: 2%;
+}
+
+.verify-continue, .btn-submit {
+  background-color: white;
+  color: #2d8ac7;
+  border: 2px solid #2d8ac7;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  margin-top: 50px;
+  font-size: medium;
+  height: 50px;
+}
+
+.reject-continue {
+  background-color: white;
+  color: #9c1111;
+  border: 2px solid #9c1111;
+  transition-duration: 0.2s;
+  padding: 10px 30px 10px 30px;
+  margin-right: 5px;
+  margin-top: 50px;
+  font-size: medium;
+  height: 50px;
+}
+
+.reject-continue:hover {
+  color: white;
+  background-color: #9c1111;
+  border: 2px solid #9c1111;
+  transition-duration: 0.2s;
+}
+
+.verify-continue:hover, .btn-submit:hover {
+  color: white;
+  background-color: #2d8ac7;
+  border: 2px solid #2d8ac7;
+  transition-duration: 0.2s;
+}
+
+.verify-continue:disabled, .btn-submit:disabled, .reject-continue:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.red-solid-border {
+  background-color: white;
+  color: #9c1111;
+  border: 2px solid #9c1111;
+}
+
+.slip-box {
+  background-color: #FFF9F2;
+  border: 4px dashed #F79522;
+  border-radius: 12px;
+  text-align: center;
+  padding: 5px 0 0 0;
+  margin-top: 5px;
+}
+
+.bank-slip-box {
+  border: solid 1px #302D2D;
+  border-radius: 12px;
+  margin-top: 10px;
+  padding: 5px;
+}
+
+.progress-div {
+  width: 100%;
+  height: 2px;
+  background-color: #F79522;
+}
+
+.custom-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+}
+
+.custom-modal-content {
+  background-color: #fefefe;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.custom-modal-content-reject {
+  background-color: #fefefe;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.close-modal {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.section-title {
+  color: #2d8ac7;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  border-bottom: 1px solid #e8e8e8;
+  padding-bottom: 5px;
+}
+
+/* ============================================
+   RESPONSIVE MEDIA QUERIES
+   ============================================ */
+
+/* Large Desktop (1200px and below) - Slightly reduce padding and input width */
+@media screen and (max-width: 1200px) {
+  .input-container {
+    margin-bottom: 4px !important;
+  }
+  
+  .verify-continue, .btn-submit, .reject-continue {
+    padding: 8px 25px;
+    margin-top: 40px;
+  }
+  
+  .custom-modal-content {
+    width: 280px;
+    padding: 18px;
+  }
+  
+  .custom-modal-content-reject {
+    width: 380px;
+    padding: 18px;
+  }
+}
+
+/* Desktop/Tablet (992px and below) - Stack .col-md-6 elements vertically */
+@media screen and (max-width: 992px) {
+  .input-container {
+    margin-bottom: 8px !important;
+  }
+  
+  .input-container .col-md-6 {
+    width: 100% !important;
+    margin-bottom: 15px;
+  }
+  
+  .verify-continue, .btn-submit, .reject-continue {
+    margin-top: 25px;
+    margin-right: 8px;
+  }
+  
+  .p-style {
+    margin-top: 20%;
+    margin-right: 0;
+    text-align: center;
+  }
+  
+  .custom-modal-content {
+    width: 320px;
+    padding: 20px;
+  }
+  
+  .custom-modal-content-reject {
+    width: 420px;
+    padding: 20px;
+  }
+}
+
+/* Tablet (768px and below) - Full-width inputs with comfortable spacing */
+@media screen and (max-width: 768px) {
+  .input-container {
+    margin-bottom: 12px !important;
+  }
+  
+  .input-container .col-md-6 {
+    width: 100% !important;
+    margin-bottom: 20px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  
+  .input-container .col-md-12 {
+    width: 100% !important;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  
+  .form-control, nb-select {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  
+  .verify-continue, .btn-submit, .reject-continue {
+    margin-top: 20px;
+    margin-right: 10px;
+    width: auto;
+    min-width: 120px;
+  }
+  
+  .p-style {
+    margin-top: 15%;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  
+  .section-title {
+    font-size: 1.1rem;
+    margin-top: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .custom-modal-content {
+    width: 90%;
+    max-width: 350px;
+    padding: 15px;
+  }
+  
+  .custom-modal-content-reject {
+    width: 90%;
+    max-width: 450px;
+    padding: 15px;
+  }
+}
+
+/* Mobile Large (576px and below) - Stack buttons vertically and center-align */
+@media screen and (max-width: 576px) {
+  .input-container {
+    margin-bottom: 15px !important;
+  }
+  
+  .input-container .col-md-6 {
+    margin-bottom: 25px;
+  }
+  
+  .form-control, nb-select {
+    margin-bottom: 10px;
+  }
+  
+  .verify-continue, .btn-submit, .reject-continue {
+    width: 100%;
+    margin-right: 0;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    padding: 12px 20px;
+    display: block;
+    text-align: center;
+  }
+  
+  .input-container .col-md-12[style*="justify-content: end"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  .p-style {
+    margin-top: 10%;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0 10px;
+  }
+  
+  .section-title {
+    font-size: 1rem;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .alert-message {
+    font-size: 0.85rem;
+    margin-top: 8px;
+  }
+  
+  .custom-modal-content {
+    width: 90%;
+    max-width: 300px;
+    padding: 12px;
+  }
+  
+  .custom-modal-content-reject {
+    width: 90%;
+    max-width: 400px;
+    padding: 12px;
+  }
+  
+  .close-modal {
+    font-size: 24px;
+  }
+}
+
+/* Mobile Small (400px and below) - Decrease font sizes and adjust margins */
+@media screen and (max-width: 400px) {
+  .input-container {
+    margin-bottom: 12px !important;
+  }
+  
+  .input-container .col-md-6 {
+    margin-bottom: 20px;
+  }
+  
+  label {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+  }
+  
+  .form-control, nb-select {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+  
+  .verify-continue, .btn-submit, .reject-continue {
+    font-size: 0.9rem;
+    padding: 10px 15px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    height: 45px;
+  }
+  
+  .p-style {
+    margin-top: 8%;
+    font-size: 0.8rem;
+    padding: 0 5px;
+  }
+  
+  .section-title {
+    font-size: 0.95rem;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    padding-bottom: 3px;
+  }
+  
+  .alert-message {
+    font-size: 0.8rem;
+    margin-top: 6px;
+  }
+  
+  .custom-modal-content {
+    width: 95%;
+    max-width: 280px;
+    padding: 10px;
+  }
+  
+  .custom-modal-content-reject {
+    width: 95%;
+    max-width: 350px;
+    padding: 10px;
+  }
+  
+  .close-modal {
+    font-size: 20px;
+  }
+  
+  .text-danger {
+    font-size: 0.8rem;
+  }
+  
+  /* Ensure no horizontal scroll */
+  nb-card-body {
+    padding: 15px 10px;
+  }
+  
+  .input-container .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

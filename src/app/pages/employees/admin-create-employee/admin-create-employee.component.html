@@ -1,0 +1,195 @@
+<form [formGroup]="createEmployeeForm">
+
+  <nb-card>
+    <nb-card-header class="employee-header">
+      Employee Information
+    </nb-card-header>
+    <nb-card-body>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Employee Name</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="employeeName"
+                 placeholder="Enter Employee Name" required>
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['employeeName']?.invalid && createEmployeeForm.controls['employeeName']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['employeeName'].errors['required']">Employee
+              Name is
+              required!
+            </p>
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['employeeName'].errors['maxlength']">Employee
+              Name max length is {{createEmployeeForm.controls['employeeName'].errors['maxlength']?.requiredLength}}!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Office Email</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="officeEmail"
+                 placeholder="Enter Office Email" required>
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['officeEmail']?.invalid && createEmployeeForm.controls['officeEmail']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['officeEmail'].errors['required']">Office
+              Email is
+              required!
+            </p>
+            <p class="alert-message" *ngIf="createEmployeeForm.get('officeEmail')?.errors?.['invalidDomain']">Invalid
+              Office email
+              account!</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Job Grade</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="jobGrade" placeholder="Select Job Grade" required>
+            <nb-option [value]="'Grade 1'">{{'Grade 1'}}</nb-option>
+            <nb-option [value]="'Grade 2'">{{'Grade 2'}}</nb-option>
+            <nb-option [value]="'Grade 3'">{{'Grade 3'}}</nb-option>
+            <nb-option [value]="'Grade 4'">{{'Grade 4'}}</nb-option>
+            <nb-option [value]="'Grade 5'">{{'Grade 5'}}</nb-option>
+            <nb-option [value]="'Grade 6'">{{'Grade 6'}}</nb-option>
+            <nb-option [value]="'Grade 7'">{{'Grade 7'}}</nb-option>
+            <nb-option [value]="'Grade 8'">{{'Grade 8'}}</nb-option>
+            <nb-option [value]="'Grade 9'">{{'Grade 9'}}</nb-option>
+            <nb-option [value]="'Grade 10'">{{'Grade 10'}}</nb-option>
+            <nb-option [value]="'Grade 11'">{{'Grade 11'}}</nb-option>
+            <nb-option [value]="'Grade 12'">{{'Grade 12'}}</nb-option>
+            <nb-option [value]="'Grade 13'">{{'Grade 13'}}</nb-option>
+          </nb-select>
+<!--          <input class="form-control" formControlName="jobGrade"-->
+<!--                 placeholder="Enter Job Grade" required>-->
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['jobGrade']?.invalid && createEmployeeForm.controls['jobGrade']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['jobGrade'].errors['required']">Job Grade is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Date Of Joining</label>
+          <span class="text-danger">*</span>
+          <input nbInput fullWidth placeholder="Date Of Joining" [nbDatepicker]="dateOfJoiningDatepicker"
+                 formControlName="dateOfJoining" required>
+          <nb-datepicker #dateOfJoiningDatepicker></nb-datepicker>
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['dateOfJoining']?.invalid && createEmployeeForm.controls['dateOfJoining']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['dateOfJoining'].errors['required']">Date Of
+              Joining is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Employment Type</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="employmentType" placeholder="Select Employment Type" required>
+            <nb-option *ngFor="let option of employmentTypes" [value]="option">{{option}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['employmentType']?.invalid && createEmployeeForm.controls['employmentType']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['employmentType'].errors['required']">
+              Employment Type is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Department</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="department" placeholder="Select Your Department"
+                     (selectedChange)="onDepartmentSelect($event)" [selected]="departments[selectedDepartment]">
+            <nb-option *ngFor="let option of departments" [value]="option">{{option.longName}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['department']?.invalid && createEmployeeForm.controls['department']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['department'].errors['required']">Department
+              is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Employee Type</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="employeeType" placeholder="Select Employee Type" required>
+            <nb-option *ngFor="let option of employeeTypes" [value]="option">{{option}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['employeeType']?.invalid && createEmployeeForm.controls['employeeType']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['employeeType'].errors['required']">Employee
+              Type is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Designation</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="designation" placeholder="Select Your Designation"
+                     [disabled]="designation"
+                     [(selected)]="designations[selectedDesignation]">
+            <nb-option *ngFor="let option of designations" [value]="option">{{option.longName}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['designation']?.invalid && createEmployeeForm.controls['designation']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['designation'].errors['required']">
+              Designation is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container" >
+        <div class="col-md-6">
+          <label class="label">Line Manager</label>
+          <span class="text-danger">*</span>
+          <input formControlName="supervisorId" #autoInput
+                 nbInput type="text"
+                 (input)="onChange($event.target.value)" placeholder="Enter Employee Name"
+                 [nbAutocomplete]="auto"
+                 fullWidth
+                 required/>
+          <nb-autocomplete #auto (selectedChange)="onSelectionChange($event)">
+            <nb-option *ngFor="let option of filteredOptions$ | async" [value]="option.name"
+                       (click)="storeNameAndID(option)">
+              {{ option.name }}
+            </nb-option>
+          </nb-autocomplete>
+        </div>
+        <div class="col-sm-6">
+            <label  class="label">Gender <span style="color: red;">*</span></label>
+            <nb-select fullWidth formControlName="gender" placeholder="Select Gender" required>
+              <nb-option *ngFor="let option of genders" [value]="option">{{option}}</nb-option>
+            </nb-select>
+          <div class="alert-message"
+               *ngIf="createEmployeeForm.controls['gender']?.invalid && createEmployeeForm.controls['gender']?.touched">
+            <p class="alert-message" [hidden]="!createEmployeeForm.controls['gender'].errors['required']">
+              Gender is
+              required!
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row input-container">
+        <div class="col-md-12">
+          <button class="btn-submit" type="submit" (click)="onSubmit()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Submit
+          </button>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+
+</form>
+

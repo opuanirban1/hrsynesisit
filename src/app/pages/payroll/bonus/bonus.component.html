@@ -1,0 +1,59 @@
+<div class="row">
+  <div class="col-12">
+    <form [formGroup]="bonusForm">
+      <nb-card class="card">
+        <nb-card-header>Festival Bonus</nb-card-header>
+        <nb-card-body>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Festival: </label>
+                <nb-select formControlName="festival" fullWidth placeholder="Select Festival">
+                  <nb-option value="Eid-ul-Fitr">Eid-ul-Fitr</nb-option>
+                  <nb-option value="Eid-ul-Adha">Eid-ul-Adha</nb-option>
+                </nb-select>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Date: </label>
+                <input nbInput fullWidth placeholder="Select Date" [nbDatepicker]="cutOffDate"
+                       formControlName="cutOffDate" required>
+                <nb-datepicker #cutOffDate></nb-datepicker>
+              </div>
+            </div>
+
+            <div class="col-md-4 btn-row">
+              <div class="row">
+                <div class="col-md-6">
+                <span class="file-btn">
+                <button (click)="processBonus()" nbButton status="primary" appearance="outline" shape="rectangle"
+                        size="medium" class="add-button"><nb-icon
+                  icon="repeat-outline"></nb-icon>Process</button>
+                </span>
+                </div>
+
+                <div class="col-md-6">
+                <span class="file-btn">
+                <button (click)="onClickDownload()" nbButton status="success"
+                        appearance="outline" shape="rectangle"
+                        size="medium" class="add-button"><nb-icon
+                  icon="download-outline"></nb-icon>Download</button>
+                </span>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </nb-card-body>
+        <nb-card-body>
+          <ng2-smart-table [settings]="settings" [source]="bonusList">
+          </ng2-smart-table>
+        </nb-card-body>
+      </nb-card>
+    </form>
+  </div>
+</div>
+

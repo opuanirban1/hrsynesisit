@@ -1,0 +1,315 @@
+<form [formGroup]="leaveApplicationForm">
+  <div class="row">
+    <div class="col-lg-6">
+      <nb-card>
+        <nb-card-body>
+          <div style="padding: 3%">
+            <div class="form-group row">
+              <label for="employeeId" class="label col-form-label">Employee Id</label>
+              <input [hidden]="disableId" type="text" id="employeeId" formControlName="employeeId"
+                     (focusout)="getEmployeeInfo()" nbInput fullWidth placeholder="Employee Id">
+
+              <input [hidden]="!disableId" type="text" id="employeeId" formControlName="employeeId" nbInput disabled
+                     fullWidth placeholder="Employee Id">
+
+            </div>
+
+            <div class="form-group row">
+              <label for="employeeName" class="label col-form-label">Employee Name</label>
+              <input type="text" id="employeeName" formControlName="employeeName" nbInput fullWidth
+                     placeholder="Employee Name" disabled>
+            </div>
+
+            <div class="form-group row">
+              <label for="designation" class="label col-form-label">Designation</label>
+              <input type="text" id="designation" formControlName="designation" nbInput fullWidth
+                     placeholder="Designation" disabled>
+            </div>
+
+            <div class="form-group row">
+              <label for="department" class="label col-form-label">Department</label>
+              <input type="text" id="department" formControlName="department" nbInput fullWidth placeholder="Department"
+                     disabled>
+            </div>
+
+            <div class="form-group row">
+              <label for="gender" class="label col-form-label">Gender</label>
+              <input type="text" id="gender" nbInput fullWidth formControlName="gender" placeholder="Gender" disabled>
+            </div>
+
+            <div class="form-group row">
+              <label for="email" class="label col-form-label">Email</label>
+              <input type="text" id="email" nbInput fullWidth formControlName="email" placeholder="Email" disabled>
+            </div>
+          </div>
+
+        </nb-card-body>
+      </nb-card>
+    </div>
+
+    <div class="col-lg-6">
+      <nb-card>
+        <nb-card-body>
+
+
+          <div class="form-group row">
+            <div class="col-md-2">
+              <label for="casual" class="label col-form-label">Casual</label>
+              <input type="text" id="casual" nbInput fullWidth formControlName="casualLeave" placeholder="Casual"
+                     disabled>
+            </div>
+            <div class="col-md-2">
+              <label for="sick" class="label col-form-label">Sick</label>
+              <input type="text" id="sick" nbInput fullWidth formControlName="sickLeave" placeholder="Sick" disabled>
+            </div>
+            <div class="col-md-2">
+              <label for="earned" class="label col-form-label">Earned</label>
+              <div class="input-with-icon">
+                <input type="text" id="earned" nbInput fullWidth formControlName="earnedLeave" placeholder="Earned"
+                       disabled>
+                <nb-icon icon="list-outline" class="info-icon" (click)="openEarnedDetailsModal()"
+                         nbTooltip="View Details"></nb-icon>
+              </div>
+            </div>
+            <div *ngIf="isMale===false" class="col-md-2">
+              <label for="maternal" class="label col-form-label">Maternal</label>
+              <input type="text" id="maternal" nbInput fullWidth formControlName="maternalLeave" placeholder="Maternal"
+                     disabled>
+            </div>
+            <div *ngIf="isMale===true" class="col-md-2">
+              <label for="paternal" class="label col-form-label">Paternal</label>
+              <input type="text" id="paternal" nbInput fullWidth formControlName="paternalLeave" placeholder="Paternal"
+                     disabled>
+            </div>
+            <div class="col-md-2">
+              <label for="matrimonial" class="label col-form-label">Matrimonial</label>
+              <input type="text" id="matrimonial" nbInput fullWidth formControlName="matrimonialLeave"
+                     placeholder="Matrimonial" disabled>
+            </div>
+
+            <div class="col-md-2">
+              <label for="matrimonial" class="label col-form-label">Alternative</label>
+              <div class="input-with-icon">
+                <input type="text" id="alternativeLeave" nbInput fullWidth formControlName="alternativeLeave"
+                       placeholder="Alternative" disabled>
+                <nb-icon icon="list-outline" class="info-icon" (click)="openAlternativeDetailsModal()"
+                         nbTooltip="View Details"></nb-icon>
+              </div>
+            </div>
+          </div>
+          <div style="padding: 3%">
+            <div class="form-group row">
+              <label for="leaveType" class="label col-form-label">Leave Type</label>
+              <nb-select selected="1" fullWidth id="leaveType" formControlName="leaveType"
+                         placeholder="Select Leave Type">
+                <nb-option *ngFor="let e of leaveTypes" [value]="e.id"> {{ e.leaveType }}</nb-option>
+              </nb-select>
+              <div class="alert-message"
+                   *ngIf="leaveApplicationForm.controls['leaveType']?.invalid && leaveApplicationForm.controls['leaveType']?.touched">
+                <p [hidden]="!leaveApplicationForm.controls['leaveType'].errors['required']">LeaveType is
+                  required
+                </p>
+              </div>
+            </div>
+
+            <div *ngIf="leaveApplicationForm.value.leaveType===1">
+              <!--              <div class="form-group row">-->
+              <!--                <label for="leaveType" class="label col-form-label">Casual Leave Type</label>-->
+              <!--                <nb-select selected="1" fullWidth id="casualLeaveType" formControlName="casualLeaveType"-->
+              <!--                           placeholder="Select Casual Leave Type">-->
+              <!--                  <nb-option *ngFor="let e of casualLeave" [value]="e.value"> {{ e.name }} </nb-option>-->
+              <!--                </nb-select>-->
+              <!--              </div>-->
+
+
+              <!--              <div *ngIf="leaveApplicationForm.value.casualLeaveType==='half'">-->
+              <!--                <div class="form-group row">-->
+              <!--                  <label for="casualLeaveHalfTime" class="label col-form-label">Leave Time</label>-->
+              <!--                  <nb-select selected="1" fullWidth id="casualLeaveHalfTime" formControlName="casualLeaveHalfTime"-->
+              <!--                             placeholder="Select Leave Time">-->
+              <!--                    <nb-option *ngFor="let e of casualLeaveTime" [value]="e.value"> {{ e.name }} </nb-option>-->
+              <!--                  </nb-select>-->
+              <!--                </div>-->
+
+              <!--                <div class="form-group row">-->
+              <!--                  <label for="casualLeaveDate" class="label col-form-label">Casual Leave Date</label>-->
+              <!--                  <input type="text" nbInput fullWidth placeholder="Casual Leave Date" formControlName="casualLeaveDate"-->
+              <!--                         id="casualLeaveDate" [nbDatepicker]="casualLeaveDate">-->
+              <!--                  <nb-datepicker #casualLeaveDate></nb-datepicker>-->
+              <!--                </div>-->
+
+              <!--              </div>-->
+            </div>
+
+            <div *ngIf="leaveApplicationForm.value.casualLeaveType!=='half'">
+              <div class="form-group row">
+                <label for="applicableFrom" class="label col-form-label">Applicable From</label>
+                <input type="text" nbInput fullWidth placeholder="Applicable From" formControlName="applicableFrom"
+                       id="applicableFrom" [nbDatepicker]="formpickerFrom">
+                <div class="alert-message"
+                     *ngIf="leaveApplicationForm.controls['applicableFrom']?.invalid && leaveApplicationForm.controls['applicableFrom']?.touched">
+                  <p [hidden]="!leaveApplicationForm.controls['applicableFrom'].errors['required']"> From date is
+                    required
+                  </p>
+                </div>
+                <nb-datepicker #formpickerFrom></nb-datepicker>
+
+              </div>
+
+              <div class="form-group row">
+                <label for="applicableTo" class="label col-form-label">Applicable To</label>
+                <input type="text" nbInput fullWidth formControlName="applicableTo" placeholder="Applicable To"
+                       id="applicableTo" [nbDatepicker]="formpickerTo">
+                <div class="alert-message"
+                     *ngIf="leaveApplicationForm.controls['applicableTo']?.invalid && leaveApplicationForm.controls['applicableTo']?.touched">
+                  <p [hidden]="!leaveApplicationForm.controls['applicableTo'].errors['required']"> To date is
+                    required
+                  </p>
+                </div>
+                <nb-datepicker [min]="leaveApplicationForm.value.applicableFrom" #formpickerTo
+                               (dateChange)="updateDays($event)"></nb-datepicker>
+              </div>
+              <div class="form-group row" *ngIf="leaveApplicationForm.get('leaveType').value===2">
+                <label class="label col-form-label">Attachment
+                  <span class="required" *ngIf="leaveApplicationForm.get('noOfDays').value>=2">*</span>
+                </label>
+                <input type="file" formControlName="file" (change)="onFileSelected($event)" nbInput fullWidth
+                       [class.is-invalid]="leaveApplicationForm.get('file').touched && leaveApplicationForm.get('file').invalid"/>
+                <div class="alert-message"
+                     *ngIf="leaveApplicationForm.get('file').touched && leaveApplicationForm.get('file').invalid">
+                  <p *ngIf="leaveApplicationForm.get('file').errors?.['required']">Attachment is required for sick
+                    leave</p>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="noOfDays" class="label col-form-label">No of days</label>
+                <input type="text" id="noOfDays" nbInput fullWidth formControlName="noOfDays" placeholder="No of days"
+                       disabled>
+              </div>
+              <div class="form-group row">
+                <label for="remarks" class="label col-form-label">Write Remarks <span class="required">*</span></label>
+                <textarea
+                  id="remarks"
+                  nbInput
+                  fullWidth
+                  formControlName="remarks"
+                  placeholder="Enter your remarks"
+                  rows="3"
+                  [class.is-invalid]="leaveApplicationForm.get('remarks').touched && leaveApplicationForm.get('remarks').invalid"
+                ></textarea>
+                <div class="alert-message"
+                     *ngIf="leaveApplicationForm.get('remarks').touched && leaveApplicationForm.get('remarks').invalid">
+                  <p *ngIf="leaveApplicationForm.get('remarks').errors?.['required']">Remarks are required</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style=" display: flex; justify-content: end; margin-top: 0" class="col-lg-12">
+            <button *ngIf="leaveApplicationForm.value.casualLeaveType!=='half'" nbButton status="success"
+                    [disabled]="!leaveApplicationForm.valid" size="medium"
+                    appearance="outline" (click)="onSubmit()">
+              <!-- <nb-icon icon="checkmark-outline"></nb-icon>-->
+              Submit
+            </button>
+            <button *ngIf="leaveApplicationForm.value.casualLeaveType==='half'"
+                    [disabled]="!leaveApplicationForm.value.casualLeaveDate" nbButton status="success" size="medium"
+                    appearance="outline" (click)="onSubmit()">
+              <!-- <nb-icon icon="checkmark-outline"></nb-icon>-->
+              Submit
+            </button>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </div>
+</form>
+
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isAlternativeModalOpen, 'fade': true}"
+     [style.display]="isAlternativeModalOpen ? 'block' : 'none'" (click)="closeAlternativeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Alternative Leave Balance Details</h6>
+        <button type="button" class="close" (click)="closeAlternativeModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="alternative-details">
+          <table class="table">
+            <thead>
+            <tr>
+              <th>Date</th>
+              <th>Leave Added</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let detail of alternativeLeaveDetails">
+              <td>{{ detail.workOnOffDay | date:'mediumDate' }}</td>
+              <td>{{ detail.leaveBalance }}</td>
+            </tr>
+            </tbody>
+          </table>
+          <div *ngIf="alternativeLeaveDetails?.length === 0" class="no-records">
+            No records found
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="w-100">
+          <p class="note-text">* Details shown are from January 1, 2025 onwards</p>
+        </div>
+        <button type="button" class="btn btn-default" (click)="closeAlternativeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isEarnedModalOpen, 'fade': true}"
+     [style.display]="isEarnedModalOpen ? 'block' : 'none'" (click)="closeEarnedModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Earned Leave Balance Details</h6>
+        <button type="button" class="close" (click)="closeEarnedModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="alternative-details">
+          <table class="table">
+            <thead>
+            <tr>
+              <th>Year</th>
+              <th>Earned leave count</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let detail of earnedLeaveDetails">
+              <td>{{ detail.leaveYear }}</td>
+              <td>{{ detail.leaveCount }}<span class="note-text-black" *ngIf="detail.leaveYear !== currentYear"> (forwarded)</span></td>
+            </tr>        
+            </tbody>
+            <tfoot>
+              <tr>
+                <td><strong>Available Earn Leave</strong></td>
+                <td><strong>{{ getTotalLeaveCount() }}</strong></td>
+              </tr>
+            </tfoot>
+          </table>
+          <div *ngIf="earnedLeaveDetails?.length === 0" class="no-records">
+            No records found
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="w-100">
+          <p class="note-text">* Details shown are from January 1, 2024 onwards</p>
+        </div>
+        <button type="button" class="btn btn-default" (click)="closeEarnedModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

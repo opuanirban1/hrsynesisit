@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="view.component.scss">
+<button nbButton *ngIf="rowData.updateBy"
+        status="primary" appearance="outline"
+        shape="rectangle" size="small" class="add-button " (click)="getNotification()">view</button>
+<div class="custom-modal" *ngIf="isModalOpen">
+  <div class="custom-modal-content">
+    <span class="close-modal" (click)="closeModal()">&times;</span>
+    <h6>Notification</h6>
+    <p>{{notification?.subject}}.</p>
+    <h6>Details</h6>
+    <p>{{notification?.massage}} by {{notification?.updateByName}}.</p>
+  </div>
+</div>

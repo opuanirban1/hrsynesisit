@@ -1,0 +1,48 @@
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.leave-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+
+  th, td {
+    border: 1px solid #d0d0d0;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  thead tr:first-child th {
+    background-color: #f0f0f0;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  thead tr:last-child th {
+    background-color: #f8f8f8;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .group-header {
+    border-bottom: 2px solid #b0b0b0;
+  }
+
+  .sl-col {
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #fafafa;
+  }
+
+  tbody tr:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+nb-spinner {
+  display: inline-block;
+}

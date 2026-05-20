@@ -1,0 +1,323 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card class="card">
+      <nb-card-header class="card-title d-flex justify-content-between align-items-center">
+        <div>
+          SB Attendance
+        </div>
+        <div>
+          <button nbButton status="warning" (click)="openProfilesModal()" *ngIf="hasEditPermission()" class="mr-2">
+            Call Center Profiles
+          </button>
+          <button nbButton status="info" (click)="navigateToHistory()" *ngIf="hasHRRole()" class="hr-only-button">
+            Attendance History
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="row mb-4">
+          <!-- <div class="col-md-2">
+            <input
+              nbInput
+              placeholder="Call Center ID"
+              [(ngModel)]="employeeId"
+              type="number"
+              class="form-control">
+          </div> -->
+          <div class="col-md-2">
+            <input
+              nbInput
+              placeholder="User ID"
+              [(ngModel)]="userUniqueId"
+              type="text"
+              class="form-control">
+          </div>
+          <div class="col-md-2">
+            <input
+              nbInput
+              placeholder="From Date"
+              [nbDatepicker]="fromDatepicker"
+              [(ngModel)]="fromDate"
+              class="form-control">
+            <nb-datepicker #fromDatepicker></nb-datepicker>
+          </div>
+          <div class="col-md-2">
+            <input
+              nbInput
+              placeholder="To Date"
+              [nbDatepicker]="toDatepicker"
+              [(ngModel)]="toDate"
+              class="form-control">
+            <nb-datepicker #toDatepicker></nb-datepicker>
+          </div>
+          <div class="col-md-2">
+            <nb-select placeholder="Select Shift" [(ngModel)]="selectedShift" class="form-control">
+              <nb-option [value]="''">All Shifts</nb-option>
+              <nb-option *ngFor="let shift of shifts" [value]="shift">{{ shift }}</nb-option>
+            </nb-select>
+          </div>
+          <!--<div class="col-md-2">
+             <nb-select placeholder="Select Month" [(ngModel)]="selectedMonth" class="form-control">
+              <nb-option [value]="''">All Months</nb-option>
+              <nb-option *ngFor="let month of months" [value]="month">{{ month }}</nb-option>
+            </nb-select>
+          </div>-->
+
+          <div class="col-md-1">
+            <button nbButton status="primary" (click)="loadCallCenterAttendance()">
+              Search
+            </button>
+          </div>
+          <div class="col-md-2">
+            <button nbButton status="success" (click)="downloadExcel()">
+                Download Excel
+              </button>
+          </div>
+          <div class="col-md-1">
+            <button nbButton
+                    status="secondary"
+                    (click)="openAddModal()"
+                    *ngIf="hasEditPermission()">
+              Add
+            </button>
+          </div>
+        </div>
+        <ng2-smart-table [settings]="settings" [source]="source">
+        </ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': modalData.length > 0, 'fade': true}"
+     [style.display]="modalData.length > 0 ? 'block' : 'none'" (click)="closeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Attendance Details</h6>
+        <button type="button" class="close-btn" (click)="closeModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>In Time</th>
+                <th>Out Time</th>
+                <th>Duration</th>
+                <th>Shift</th>
+                <th>Tag</th>
+                <th>Name</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of modalData">
+                <td>{{item.attendanceDate}}</td>
+                <td>
+                  <input type="time"
+                         class="form-control"
+                         [(ngModel)]="item.inTime"
+                         step="1">
+                </td>
+                <td>
+                  <input type="time"
+                         class="form-control"
+                         [(ngModel)]="item.outTime"
+                         step="1">
+                </td>
+                <td>{{item.duration}}</td>
+                <td>
+                  <select class="form-control" [(ngModel)]="item.status">
+                    <option *ngFor="let shift of modalShifts" [value]="shift">
+                      {{shift}}
+                    </option>
+                  </select>
+                </td>
+                <td>{{item.tag}}</td>
+                <td>{{item.userName}}</td>
+                <td>
+                  <button type="button"
+                          class="btn btn-primary"
+                          (click)="editAttendance(item)"
+                          *ngIf="hasEditPermission()">
+                    Submit
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': showAddModal, 'fade': true}"
+     [style.display]="showAddModal ? 'block' : 'none'" (click)="closeAddModal()">
+  <div class="modal-dialog modal-lg" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Add Attendance</h6>
+        <button type="button" class="close-btn" (click)="closeAddModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-header">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Date</th>
+                <th>In Time</th>
+                <th>Out Time</th>
+                <th>Shift</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="row align-items-center mt-2">
+          <div class="col">
+            <div class="name-search-container">
+              <input type="text"
+                     class="form-control"
+                     [(ngModel)]="searchTerm"
+                     (input)="filterUsers()"
+                     placeholder="Search user...">
+              <div class="dropdown-menu" [class.show]="filteredUsers.length > 0 && showDropdown">
+                <a class="dropdown-item"
+                   *ngFor="let user of filteredUsers"
+                   (click)="selectUser(user)">
+                  {{user.userName}}
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <input type="date"
+                   class="form-control"
+                   [(ngModel)]="newAttendance.attDate">
+          </div>
+          <div class="col">
+            <input type="time"
+                   class="form-control"
+                   [(ngModel)]="newAttendance.inTime"
+                   step="1">
+          </div>
+          <div class="col">
+            <input type="time"
+                   class="form-control"
+                   [(ngModel)]="newAttendance.outTime"
+                   step="1">
+          </div>
+          <div class="col">
+            <select class="form-control" [(ngModel)]="newAttendance.shift">
+              <option value="">Select Shift</option>
+              <option *ngFor="let shift of shifts" [value]="shift">
+                {{shift}}
+              </option>
+            </select>
+          </div>
+          <div class="col d-flex align-items-end">
+            <button type="button" class="btn btn-primary w-100" (click)="saveAttendance()">Submit</button>
+          </div>
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeAddModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add this after your existing modals -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': showConfirmModal, 'fade': true}"
+     [style.display]="showConfirmModal ? 'block' : 'none'" (click)="closeConfirmModal()">
+  <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Confirm Attendance Entry</h6>
+        <button type="button" class="close-btn" (click)="closeConfirmModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warning">
+          <i class="fas fa-exclamation-triangle mr-2"></i>
+          <strong>Important Notice:</strong>
+        </div>
+        <p>Please review the following attendance information carefully:</p>
+        <ul class="confirmation-details">
+          <li><strong>Name:</strong> {{newAttendance.userName}}</li>
+          <li><strong>Date:</strong> {{newAttendance.attDate}}</li>
+          <li><strong>In Time:</strong> {{newAttendance.inTime}}</li>
+          <li><strong>Out Time:</strong> {{newAttendance.outTime}}</li>
+          <li><strong>Shift:</strong> {{newAttendance.shift}}</li>
+        </ul>
+        <div class="alert alert-info">
+          <p><i class="fas fa-info-circle mr-2"></i> Please note:</p>
+          <ul>
+            <li>This is sensitive attendance data</li>
+            <li>All actions will be recorded in the system</li>
+            <li>This action cannot be undone</li>
+          </ul>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" id="confirmCheck" [(ngModel)]="confirmChecked">
+          <label class="form-check-label" for="confirmCheck">
+            I confirm that I have reviewed the information and it is correct
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeConfirmModal()">Cancel</button>
+        <button type="button"
+                class="btn btn-primary"
+                [disabled]="!confirmChecked"
+                (click)="proceedWithSave()">
+          Confirm & Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add this at the bottom of the file -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': showProfilesModal, 'fade': true}"
+     [style.display]="showProfilesModal ? 'block' : 'none'" (click)="closeProfilesModal()">
+  <div class="modal-dialog modal-lg" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Call Center Profiles</h6>
+        <button type="button" class="close-btn" (click)="closeProfilesModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ng2-smart-table
+          [settings]="profilesTableSettings"
+          [source]="profilesSource">
+        </ng2-smart-table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeProfilesModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

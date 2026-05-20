@@ -1,0 +1,152 @@
+<!-- <div class="row" [hidden]="hideDepartmentForm">
+    <form [formGroup]="departmentForm" (ngSubmit)="onSubmit()" #deptForm="ngForm">
+    <div class="col-lg-12">
+      <nb-card>
+        <nb-card-body>
+          <nb-icon class="close-btn" icon="close-circle-outline" (click)="onClick()"></nb-icon>
+            <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label for="inputWebsite" class="label">Department Name <span style="color: red;">*</span></label>
+                    <input type="text" nbInput fullWidth formControlName="longName" placeholder="Department Name" [required]="true">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label for="inputWebsite" class="label">Short Name <span style="color: red;">*</span></label>
+                    <input type="text" nbInput fullWidth formControlName="shortName" placeholder="Short Name" [required]="true">
+                  </div>
+                </div>
+            </div>
+            <button type="submit" nbButton [disabled]="departmentForm.invalid">Submit</button>
+        </nb-card-body>
+      </nb-card>
+    </div>
+    </form>
+  </div> -->
+<!--<div class="row" [hidden]="true">-->
+<!--  <div class="col-lg-12">-->
+<!--    <form [formGroup]="departmentForm" (ngSubmit)="onDepartmentSubmit()" #deptForm="ngForm">-->
+
+
+<!--      <nb-card>-->
+<!--        <nb-card-header class="info-header">-->
+<!--          Add Department-->
+<!--          <span class="file-btn">-->
+<!--              <nb-icon class="close-btn" icon="close-circle-outline" (click)="onDepartmentClick()"></nb-icon>-->
+<!--            </span>-->
+<!--        </nb-card-header>-->
+<!--        <nb-card-body>-->
+
+<!--          <div class="row">-->
+
+<!--            <div class="col-sm-6">-->
+<!--              <div class="form-group">-->
+<!--                <label for="inputWebsite" class="label">Department Name <span style="color: red;">*</span></label>-->
+<!--                <input type="text" nbInput fullWidth formControlName="longName" placeholder="Department Name"-->
+<!--                       [required]="true">-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="col-sm-6">-->
+<!--              <div class="form-group">-->
+<!--                <label for="inputWebsite" class="label">Short Name <span style="color: red;">*</span></label>-->
+<!--                <input type="text" nbInput fullWidth formControlName="shortName" placeholder="Short Name"-->
+<!--                       [required]="true">-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <button type="submit" nbButton [disabled]="departmentForm.invalid">Submit</button>-->
+<!--        </nb-card-body>-->
+<!--      </nb-card>-->
+
+<!--    </form>-->
+<!--  </div>-->
+
+
+<!--</div>-->
+<!--<div class="row">-->
+<!--  <div class="col-lg-12">-->
+<!--    <nb-card class="card">-->
+<!--      <nb-card-header class="info-header">-->
+<!--        Department Information-->
+<!--        <span class="file-btn"><button (click)="onDepartmentClick()" nbButton status="primary" appearance="outline"-->
+<!--                                       shape="rectangle" size="medium" class="add-button">Add Department <nb-icon-->
+<!--          icon="plus-circle-outline"></nb-icon></button>-->
+<!--          </span>-->
+<!--      </nb-card-header>-->
+<!--      <nb-card-body>-->
+<!--        <ng2-smart-table-->
+<!--          [settings]="departmentSettings"-->
+<!--          [source]="departmentSource"-->
+<!--          (editConfirm)="onEditDepartment($event)"-->
+<!--          (deleteConfirm)="onDepartmentDeleteConfirm($event)">-->
+<!--        </ng2-smart-table>-->
+<!--      </nb-card-body>-->
+<!--    </nb-card>-->
+<!--  </div>-->
+<!--</div>-->
+
+<div class="row-md-12" [hidden]="hideDesignationForm">
+  <form [formGroup]="designationForm" (ngSubmit)="onDesignationSubmit()" #desForm="ngForm">
+    <div class="col-lg-12">
+      <nb-card>
+        <nb-card-header class="info-header">
+          Add Designation
+          <span class="file-btn">
+              <nb-icon class="close-btn" icon="close-circle-outline" (click)="onDesignationClick()"></nb-icon>
+            </span>
+        </nb-card-header>
+        <nb-card-body>
+
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Designation Name <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="longName" placeholder="Desgination Name"
+                       [required]="true">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Short Name <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="shortName" placeholder="Short Name"
+                       [required]="true">
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Department <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="department" placeholder="Select Department" [required]="true">
+                  <nb-option *ngFor="let option of departments" [value]="option">{{option.longName}}</nb-option>
+                </nb-select>
+              </div>
+            </div>
+          </div>
+          <button type="submit" nbButton [disabled]="designationForm.invalid">Submit</button>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </form>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card class="card">
+      <nb-card-header class="info-header">
+        Designation Information
+        <span class="file-btn"><button (click)="onDesignationClick()" nbButton status="primary" appearance="outline"
+                                       shape="rectangle" size="medium" class="add-button">Add Desgination <nb-icon
+          icon="plus-circle-outline"></nb-icon></button>
+          </span>
+      </nb-card-header>
+      <nb-card-body>
+        <ng2-smart-table
+          [settings]="designationSettings"
+          [source]="designationSource"
+          (editConfirm)="onEditDesignation($event)"
+          (deleteConfirm)="onDesignationDeleteConfirm($event)">
+        </ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

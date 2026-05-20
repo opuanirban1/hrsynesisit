@@ -1,0 +1,74 @@
+<nb-card>
+  <nb-card-header class="card-header">
+    <div class="row">
+      <h6 class="col-md-6">Add Policy</h6>
+      <div class="col-md-6">
+        <button class="header-btn" nbButton (click)="redirectToList()">
+          <nb-icon icon="arrow-back-outline"></nb-icon>
+          Go Back
+        </button>
+      </div>
+
+
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="policyForm">
+      <div class="row" fullWidth>
+        <div class="col-sm-8">
+          <div class="form-group">
+            <label class="label">Category <span class="text-danger">*</span></label>
+            <input nbInput fullWidth type="text" formControlName="category" placeholder="Enter Policy Header">
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label class="label">Policy Type <span class="text-danger">*</span></label>
+            <nb-select fullWidth formControlName="policyType" placeholder="Select Policy Type">
+              <nb-option *ngFor="let type of policyTypes" [value]="type">{{type}}</nb-option>
+            </nb-select>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-8">
+          <div class="form-group">
+            <label class="label">Attachment <span class="text-danger">*</span></label>
+            <input type="file" (input)="onFileInput($event.target.files)" nbInput fullWidth
+              placeholder="Insert attachment Here" />
+            <div *ngIf="!isFileSelected && fileName" class="file-name pl-3">
+              <strong>{{ fileName }}</strong>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-sm-4">
+          <div class="form-group">
+            <label>Applicable Date:</label>
+            <input class="report-select" nbInput fullWidth placeholder="Select Date" [nbDatepicker]="fromDate"
+              formControlName="fromDate" />
+            <nb-datepicker #fromDate></nb-datepicker>
+          </div>
+        </div>
+        <div [hidden]="isSubmitButtonHidden" class="col-sm-4" style="width: 100%; display: flex; justify-content: end">
+          <button *ngIf="!isEditMode" style="background:#00d68f; color: white; margin-top: 3rem;" type="submit" nbButton
+            (click)="OnSubmit()">
+            <nb-icon icon="plus-circle-outline"></nb-icon>
+            Add
+          </button>
+        </div>
+
+      </div>
+      <div class="row">
+        <div *ngIf="isEditMode" class="col-sm-12 editDiv">
+          <button class="editBtn" type="submit" nbButton
+          [disabled]="!(policyForm.dirty || file) || !policyForm.valid"
+          (click)="editSubmit()">
+          <nb-icon icon="plus-circle-outline"></nb-icon>
+          Update
+        </button>
+        </div>
+      </div>
+    </form>
+  </nb-card-body>
+</nb-card>

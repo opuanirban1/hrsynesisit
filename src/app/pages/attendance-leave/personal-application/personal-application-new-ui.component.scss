@@ -1,0 +1,1063 @@
+.plr-0 {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.cardCustom {
+  border-radius: 4px;
+  position: relative;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  padding-top: 10px;
+}
+
+.availableTxt {
+  font-size: 18px;
+
+  b {
+    font-size: 15px;
+  }
+}
+
+.boxDiv {
+  background: #FFFFFF;
+  border: 1px solid #E8E8E8;
+  border-radius: 5px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.body-Heading{
+  font-family: Poppins;
+  color: #424242;
+  font-size: 2rem;
+}
+
+.ligthBGcColor {
+  background: #F5F5F5;
+}
+
+.downloadBtn {
+  padding: 4px 12px;
+  gap: 10px;
+  border-radius: 4px;
+  border: 1px ;
+  background-color: #FFF;
+  color: #86929E;
+}
+.mt-10{
+  margin-top: 10px;
+}
+.P-2{
+  padding: 10px;
+}
+
+// .table {
+//   margin-top: 20px;
+// }
+.info-icon {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: #3366ff;
+}
+.margin{
+  margin-bottom: 10px;
+}
+.margin-top{
+  margin-top:0.5%;
+}
+.whiteRow {
+  background-color: #FFFFFF;
+  border: solid 3px #EFF7F8;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+
+.whiteRow td:first-child {
+  border-top-left-radius: 15px; /* Top-left corner */
+  border-bottom-left-radius: 15px; /* Bottom-left corner */
+}
+
+.whiteRow td:last-child {
+  border-top-right-radius: 15px; /* Top-right corner */
+  border-bottom-right-radius: 15px; /* Bottom-right corner */
+}
+
+.row-spacing tr {
+  margin-bottom: 10px;
+}
+
+.tableTitleFont {
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  color: #9E9E9E;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.tableDataFont {
+  color: #424242;
+  font-size: 1rem;
+  padding: 10px;
+  align-content: center;
+}
+
+.remarks-column {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.remarks-column i {
+  display: inline-block;
+  margin: 0 auto;
+}
+
+.attachment-column {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.attachment-column i {
+  display: inline-block;
+  margin: 0 auto;
+}
+
+.ligthFontColor {
+  color: #9E9E9E;
+}
+
+.rejectedFontColor {
+  color: #8B2708;
+}
+
+.approvedFontColor {
+  color: #088B5C;
+}
+
+.modal {
+  background: rgba(0,0,0,0.8);
+}
+
+.modal-title{
+  //styleName: JP-S-h2;
+  font-family: Poppins;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+.modal-footer {
+  border: none;
+}
+
+
+.modalBodyAreaa {
+  border: solid 1px #DEE0E3;
+  margin-left: 1px;
+  margin-right: 1px;
+  margin-top: 24px;
+  border-radius: 8px;
+  padding: 10px 5px;
+  font-weight: 400;
+  box-sizing: border-box;
+  
+  .row {
+    margin-left: -3px;
+    margin-right: -3px;
+  }
+  
+  [class*="col-"] {
+    box-sizing: border-box;
+  }
+}
+
+.modalBodyAreaaInnerBox {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  padding: 8px;
+  font-size: 1rem;
+  height: 100px;
+  min-height: 100px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+
+  b {
+    font-weight: 700;
+  }
+
+  p {
+    margin-top: 10px;
+  }
+
+  span {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    
+    img {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+  }
+}
+
+.otherLeavesMainDiv {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.otherLeavesDiv {
+  border: solid 1px #DEE0E3;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: #FFF;
+  text-align: left;
+  width: 100%;
+
+  &:hover {
+    border: solid 1px #DEE0E3 !important;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.form-group {
+  label {
+    margin-top: 16px;
+    font-family: Poppins;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    text-align: left;
+    color: #9E9E9E;
+  }
+
+  .form-control {
+    border: 1px solid #DEE0E3;
+    border-radius: 5px;
+    padding: 8px 12px;
+
+    &.is-invalid {
+      border-color: #dc3545;
+    }
+  }
+
+  textarea {
+    resize: none;
+  }
+}
+
+.amountBox {
+  width: 100%;
+  text-align: center;
+  background-color: #08558B1A;
+  border: 1px solid #08558B;
+  font-family: Poppins;
+  font-size: 1rem;
+  font-weight: 400;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-radius: 5px;
+
+  h6 {
+    margin-top: 5px;
+    margin-bottom: 0;
+    font-weight: bold;
+  }
+}
+
+.btn {
+  font-family: Poppins;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 5px;
+
+  &.btn-default {
+    background-color: #fff;
+    border: 1px solid #DEE0E3;
+    color: #666;
+
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+
+  &.btn-primary-two {
+    background-color: #085587;
+    border: none;
+    color: #fff;
+
+    &:hover {
+      background-color: darken(#085587, 5%);
+    }
+
+    &:disabled {
+      background-color: lighten(#085587, 20%);
+      cursor: not-allowed;
+    }
+  }
+}
+
+.invalid-feedback {
+  display: none;
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 4px;
+
+  &.show {
+    display: block;
+  }
+}
+
+.required {
+  color: #dc3545;
+  margin-left: 2px;
+}
+
+.rotatatArror {
+  margin-top: 6px;
+}
+
+@media (min-width: 576px) {
+  .modal-dialog {
+    max-width: 1200px;
+    padding-top: 30px;
+    margin: 1.75rem auto;
+  }
+}
+
+.hrLine {
+  background-color: #DEE0E3;
+  margin: -10px 14px -10px 14px;
+}
+
+.hrLine2 {
+  background-color: #DEE0E3;
+  margin: 2px 14px -10px 14px;
+}
+
+.btn-primary-two {
+  background-color: #085587;
+    color: #FFF;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.custom-table {
+  width: 100%;
+  background: white;
+  border-spacing: 0;
+  border-collapse: separate;
+  border-radius: 8px;
+  overflow: hidden;
+
+  thead {
+    background: #fff;
+
+    th {
+      padding: 16px;
+      font-weight: 500;
+      color: #333;
+      border-bottom: 1px solid #eee;
+
+      i {
+        margin-left: 4px;
+        font-size: 12px;
+        color: #999;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      &:hover {
+        background-color: #f8f9fa;
+      }
+
+      td {
+        padding: 16px;
+        color: #666;
+        border-bottom: 1px solid #eee;
+      }
+    }
+  }
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 14px;
+
+  &.pending {
+    color: #FFA412;
+    background-color: rgba(255, 164, 18, 0.1);
+  }
+
+  &.approved {
+    color: #00C853;
+    background-color: rgba(0, 200, 83, 0.1);
+  }
+
+  &.rejected {
+    color: #FF0000;
+    background-color: rgba(255, 0, 0, 0.1);
+  }
+}
+
+.btn-more {
+  background: none;
+  border: none;
+  color: #666;
+  padding: 4px 8px;
+  cursor: pointer;
+
+  &:hover {
+    color: #333;
+  }
+
+  i {
+    font-size: 16px;
+  }
+}
+
+// Add this to your index.html or import Font Awesome in your project
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+.required {
+  color: red;
+}
+
+.modal-dialog {
+  max-height: 90vh;
+
+  .modal-content {
+    max-height: 90vh;
+
+    .modal-body {
+      //overflow-y: auto;
+      max-height: calc(90vh - 120px); // Adjust for header/footer height
+      padding-right: 15px; // Prevent content shift when scrollbar appears
+    }
+  }
+}
+
+// Fix modal overflow issue - ensures body scrolls and footer stays visible
+@media (min-width: 1px) {
+  .modal-dialog {
+    .modal-content {
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+
+      .modal-body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        max-height: calc(90vh - 120px);
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+
+      .modal-footer {
+        flex-shrink: 0;
+        margin-top: auto;
+      }
+    }
+  }
+}
+
+.dropdown-container {
+  position: relative;
+
+  .three-dots {
+    color: #666;
+    font-size: 20px;
+    line-height: 1;
+    padding: 0 5px;
+    cursor: pointer;
+
+    &:hover {
+      color: #333;
+    }
+  }
+
+  .dropdown-actions {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    min-width: 150px;
+    z-index: 1000;
+
+    .action-item {
+      padding: 8px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      color: #333;
+
+      i {
+        margin-right: 8px;
+        font-size: 14px;
+      }
+
+      &:hover {
+        background-color: #f5f5f5;
+      }
+
+      &.delete {
+        color: #dc3545;
+      }
+    }
+  }
+}
+
+.headerHeight{
+  height: 66px;
+}
+
+.bodyHeight{
+  height: 56px;
+}
+
+// ============================================
+// RESPONSIVE MODAL MEDIA QUERIES
+// ============================================
+
+// Large desktops (≥1400px) - Keep consistent width
+@media (min-width: 1400px) {
+  .modal-dialog {
+    max-width: 1200px;
+  }
+
+  .modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+
+    .modal-body {
+      overflow-y: auto;
+      overflow-x: hidden;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .modal-footer {
+      flex-shrink: 0;
+      margin-top: auto;
+    }
+  }
+}
+
+// Laptops and mid-screens (1200-1399px) - Consistent width
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .modal-dialog {
+    max-width: 1200px;
+    margin: 1.75rem auto;
+  }
+
+  .modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+
+    .modal-body {
+      overflow-y: auto;
+      overflow-x: hidden;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .modal-footer {
+      flex-shrink: 0;
+      margin-top: auto;
+    }
+  }
+}
+
+// Fix for 125% browser zoom - handles reduced effective viewport width
+// At 125% zoom, 1920px becomes ~1536px, 1600px becomes ~1280px, etc.
+@media (min-width: 1280px) and (max-width: 1600px) {
+  .modal-dialog {
+    max-width: 1200px;
+    margin: 1.75rem auto;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(90vh - 120px);
+    padding: 15px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .modal-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+
+  .modalBodyAreaa {
+    .col-sm-3 {
+      width: 25% !important;
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+      flex: 0 0 25% !important;
+    }
+
+    .col-sm-6 {
+      width: 50% !important;
+      flex: 0 0 50% !important;
+    }
+
+    .col-sm-3 {
+      width: 25% !important;
+      flex: 0 0 25% !important;
+    }
+
+    // Ensure Other Leaves section uses same layout
+    .otherLeavesMainDiv .modalBodyAreaa .col-sm-3 {
+      width: 25% !important;
+      flex: 0 0 25% !important;
+      padding-right: 3px !important;
+      padding-left: 3px !important;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+
+    .modalBodyAreaa .col-sm-3 {
+      box-sizing: border-box;
+    }
+  }
+
+  .modalBodyAreaaInnerBox {
+    height: auto;
+    min-height: 100px;
+    padding: 8px;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .otherLeavesDiv {
+    box-sizing: border-box;
+  }
+}
+
+// Tablets (768-1199px) - Responsive width with vertical scrolling
+@media (min-width: 768px) and (max-width: 1199px) {
+  .modal-dialog {
+    max-width: 95%;
+    margin: 1rem auto;
+  }
+
+  .modal-content {
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(85vh - 120px);
+    padding: 15px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .modal-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+
+  // Stack columns vertically
+  .modalBodyAreaa {
+    .col-sm-3,
+    .col-sm-6,
+    .col-sm-12 {
+      width: 100% !important;
+      margin-bottom: 10px;
+    }
+  }
+
+  // Adjust form layout for tablets
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  // Make leave type boxes stack vertically
+  .modalBodyAreaaInnerBox {
+    margin-bottom: 10px;
+  }
+
+  // Adjust other leaves section
+  .otherLeavesMainDiv {
+    margin-top: 15px;
+  }
+
+  .modalBodyAreaa {
+    .col-sm-3 {
+      width: 100% !important;
+      margin-bottom: 10px;
+    }
+
+    // Ensure Other Leaves section also stacks properly
+    .otherLeavesMainDiv .modalBodyAreaa .col-sm-3 {
+      width: 100% !important;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+// Mobiles (≤767px) - Almost full width with smooth scrolling
+@media (max-width: 767px) {
+  .modal-dialog {
+    max-width: 98%;
+    margin: 0.5rem auto;
+    padding: 0 10px;
+  }
+
+  .modal-content {
+    max-height: 95vh;
+    border-radius: 8px !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-header {
+    padding: 10px 15px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+
+    .modal-title {
+      font-size: 1rem;
+      line-height: 24px;
+    }
+  }
+
+  .modal-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(95vh - 100px);
+    padding: 10px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .modal-footer {
+    padding: 10px 15px;
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+
+  // Stack all columns vertically
+  .modalBodyAreaa {
+    .col-sm-3,
+    .col-sm-6,
+    .col-sm-12 {
+      width: 100% !important;
+      margin-bottom: 10px;
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+    }
+  }
+
+  // Adjust form elements for mobile
+  .form-group {
+    margin-bottom: 12px;
+
+    label {
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .form-control {
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+
+    textarea {
+      font-size: 14px;
+    }
+  }
+
+  // Adjust leave type boxes
+  .modalBodyAreaaInnerBox {
+    padding: 8px;
+    height: auto;
+    min-height: 100px;
+    margin-bottom: 8px;
+    position: relative;
+
+    b {
+      font-size: 14px;
+    }
+
+    p {
+      font-size: 13px;
+      margin-top: 5px;
+    }
+  }
+
+  // Adjust other leaves section
+  .otherLeavesDiv {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .otherLeavesMainDiv {
+    margin-top: 8px;
+  }
+
+  // Adjust amount box
+  .amountBox {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 14px;
+
+    h6 {
+      font-size: 16px;
+      margin-top: 3px;
+    }
+  }
+
+  // Adjust buttons
+  .btn {
+    font-size: 13px;
+    padding: 6px 12px;
+
+    &.btn-primary-two {
+      padding: 8px 14px;
+    }
+  }
+
+  // Adjust modal spacing
+  .hrLine,
+  .hrLine2 {
+    margin: 5px 10px;
+  }
+}
+
+// Extra small screens (≤400px) - Minimal padding and single column
+@media (max-width: 400px) {
+  .modal-dialog {
+    max-width: 95%;
+    margin: 0.25rem auto;
+    padding: 0 5px;
+  }
+
+  .modal-content {
+    max-height: 98vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-header {
+    padding: 8px 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    flex-shrink: 0;
+
+    .modal-title {
+      font-size: 0.9rem;
+      line-height: 20px;
+    }
+  }
+
+  .modal-body {
+    padding: 8px;
+    max-height: calc(98vh - 80px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .modal-footer {
+    padding: 8px 10px;
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+
+  // Further reduce font sizes
+  .form-group {
+    label {
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .form-control {
+      padding: 5px 8px;
+      font-size: 13px;
+    }
+  }
+
+  .modalBodyAreaaInnerBox {
+    padding: 6px;
+    min-height: 100px;
+    position: relative;
+
+    b {
+      font-size: 13px;
+    }
+
+    p {
+      font-size: 12px;
+      margin-top: 3px;
+    }
+  }
+
+  .amountBox {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 13px;
+
+    h6 {
+      font-size: 14px;
+    }
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 5px 10px;
+
+    &.btn-primary-two {
+      padding: 6px 12px;
+    }
+  }
+
+  .otherLeavesDiv {
+    padding: 6px;
+    font-size: 13px;
+  }
+
+  // Ensure all content fits in single column
+  .modalBodyAreaa {
+    .col-sm-3,
+    .col-sm-6,
+    .col-sm-12 {
+      width: 100% !important;
+      margin-bottom: 5px;
+      padding-left: 2px !important;
+      padding-right: 2px !important;
+    }
+
+    // Ensure Other Leaves section also stacks properly on mobile
+    .otherLeavesMainDiv .modalBodyAreaa .col-sm-3 {
+      width: 100% !important;
+      margin-bottom: 5px;
+      padding-left: 2px !important;
+      padding-right: 2px !important;
+    }
+  }
+}
+
+
+   @media screen and (max-width: 767px) {
+    .availableTxt {
+      font-size: 16px;
+      text-align: center;
+      b {
+        font-size: 14px;
+      }
+    }
+  
+    .cardCustom {
+      padding: 10px;
+    }
+  
+    .margin,
+    .margin-top {
+      margin: 5px 0;
+    }
+  
+    .body-Heading {
+      font-size: 1.3rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+  
+    .downloadBtn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+  
+    .boxDiv {
+      padding: 8px;
+      margin: 6px 0;
+      text-align: center;
+    }
+  
+    .col-sm-2,
+    .col-md-2 {
+      width: 50%;
+      float: left;
+    }
+  
+    .table-responsive {
+      overflow-x: auto;
+    }
+  
+    .table {
+      font-size: 13px;
+      width: 100%;
+      display: block;
+    }
+  
+    .tableTitleFont,
+    .tableDataFont {
+      font-size: 13px;
+      padding: 8px;
+    }
+  
+    .modal-dialog {
+      width: 95%;
+      margin: 0.5rem auto;
+    }
+  
+    .btn-primary-two,
+    .btn-default {
+      width: 100%;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+  }
+  

@@ -1,0 +1,42 @@
+<!--<div class="notification-icon" (click)="toggleDropdown()">-->
+<!--    <i class="fa fa-bell" aria-hidden="true">-->
+<!--        <span class="badge" *ngIf="count > 0">{{ count }}</span>-->
+<!--    </i>-->
+
+<!--</div>-->
+
+<!--<div class="dropdown-menu" [class.show]="dropdownVisible">-->
+<!--    <div class="dropdown-item" [style.background-color]="colour(notification.seen)" *ngFor="let notification of notificationList" (click)="getNotification(notification.id)">-->
+<!--        {{ notification.subject }}-->
+<!--    </div>-->
+<!--    <div class="dropdown-footer" *ngIf="5 < size">-->
+<!--        <div class="dropdown-item see-more " (click)="showMore()">-->
+<!--            See More-->
+<!--        </div>-->
+<!--        <div class="dropdown-item close-button " (click)="closeDropdown()">-->
+<!--            Close-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<div *ngIf="notificationVisible">-->
+<!--    <p>{{notification?.massage}}</p>-->
+<!--</div>-->
+
+<nb-card>
+
+    <nb-card-header>
+    </nb-card-header>
+
+    <nb-card-body>
+        <ng2-smart-table [settings]="settings" [source]="notificationList">
+        </ng2-smart-table>
+    </nb-card-body>
+</nb-card>
+<!--    <p  >{{notification.massage}}</p>-->
+<!--<div class="custom-modal" *ngIf="isModalOpen">-->
+<!--    <div class="custom-modal-content">-->
+<!--        <span class="close-modal" (click)="closeModal()">&times;</span>-->
+<!--        <h2>Notification Details</h2>-->
+<!--        <p>{{notification?.massage}}</p>-->
+<!--    </div>-->
+<!--</div>-->

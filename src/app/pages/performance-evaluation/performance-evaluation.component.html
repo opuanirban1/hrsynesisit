@@ -1,0 +1,853 @@
+<div class="performance-evaluation-container">
+  <nb-card>
+    <nb-card-body>
+      <!-- Not eligible for this cycle banner -->
+      <div *ngIf="isEligibleForCycle === false" class="eligibility-banner not-eligible">
+        <nb-icon icon="alert-circle-outline"></nb-icon>
+        <div class="eligibility-banner-text">
+          <strong>Not eligible for this cycle.</strong>
+          <span>{{ eligibilityMessage }}</span>
+          <span *ngIf="nextCycleMessage" class="next-cycle-msg">{{ nextCycleMessage }}</span>
+        </div>
+      </div>
+
+      <!-- Cycle On Hold Banner -->
+      <div *ngIf="cyclePhase === 'HOLD'" class="cycle-hold-banner">
+        <span class="hold-blink-dot"></span>
+        <nb-icon icon="pause-circle-outline"></nb-icon>
+        <span>Cycle is currently <strong>On Hold</strong> — submissions are not permitted.</span>
+      </div>
+
+      <!-- Goal Setting Countdown Banner -->
+      <div *ngIf="isGoalSettingActive && !isViewingOtherEmployee && goalSettingDaysRemaining !== null" class="phase-countdown-banner goal-setting-countdown">
+        <nb-icon icon="clock-outline"></nb-icon>
+        <span>
+          <strong>Goal Setting Phase</strong> —
+          <ng-container *ngIf="goalSettingDaysRemaining > 0">
+            <span class="blink-days">{{ goalSettingDaysRemaining }} day{{ goalSettingDaysRemaining === 1 ? '' : 's' }}</span> remaining to set your KRAs &amp; KPIs.
+          </ng-container>
+          <ng-container *ngIf="goalSettingDaysRemaining === 0">
+            <span class="blink-days">Last day</span> to set your KRAs &amp; KPIs — deadline is today!
+          </ng-container>
+        </span>
+      </div>
+
+      <!-- Supervisor: Days Until Evaluation Starts Banner (Goal Setting only, not during overlap) -->
+      <div *ngIf="isGoalSettingActive && !isEvaluationActive && isViewingOtherEmployee && goalSettingDaysRemaining !== null" class="phase-countdown-banner supervisor-eval-start-countdown">
+        <span class="hold-blink-dot"></span>
+        <nb-icon icon="calendar-outline"></nb-icon>
+        <span>
+          <ng-container *ngIf="goalSettingDaysRemaining > 0">
+            <span class="blink-days">{{ goalSettingDaysRemaining }} day{{ goalSettingDaysRemaining === 1 ? '' : 's' }}</span> remaining till evaluation starts.
+          </ng-container>
+          <ng-container *ngIf="goalSettingDaysRemaining === 0">
+            <span class="blink-days">Evaluation starts today!</span>
+          </ng-container>
+        </span>
+      </div>
+
+      <!-- Evaluation Countdown Banner -->
+      <div *ngIf="isEvaluationActive && evaluationDaysRemaining !== null" class="phase-countdown-banner evaluation-countdown">
+        <nb-icon icon="clock-outline"></nb-icon>
+        <span>
+          <strong>Evaluation Phase</strong> —
+          <ng-container *ngIf="evaluationDaysRemaining > 0">
+            <span class="blink-days">{{ evaluationDaysRemaining }} day{{ evaluationDaysRemaining === 1 ? '' : 's' }}</span> remaining to complete your evaluation.
+          </ng-container>
+          <ng-container *ngIf="evaluationDaysRemaining === 0">
+            <span class="blink-days">Last day</span> to complete your evaluation — deadline is today!
+          </ng-container>
+        </span>
+      </div>
+
+      <!-- Goal Setting Phase Banner -->
+      <div *ngIf="isGoalSettingPhase" class="eligibility-banner goal-setting-phase-banner">
+        <nb-icon icon="edit-2-outline"></nb-icon>
+        <div class="eligibility-banner-text">
+          <strong>Goal Setting Phase</strong>
+          <span>Please define your KRAs and KPIs. Self-scoring will be available once the Evaluation phase begins.</span>
+        </div>
+      </div>
+
+      <!-- Header Section -->
+      <div class="header-section">
+        <!-- <h1 class="company-name">Synesis IT PLC</h1> -->
+        <div class="header-title-row">
+          <h1 class="form-title">Performance Management Evaluation</h1>
+          <button nbButton status="info" size="medium" (click)="openGuideline()" class="guideline-button">
+            <nb-icon icon="book-open-outline"></nb-icon>
+            View Guideline
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <!-- <div class="progress-section">
+        <div class="progress-header">
+          <span class="progress-label">Form Completion</span>
+          <span class="progress-percentage">{{ overallProgress }}%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" [style.width.%]="overallProgress"></div>
+        </div>
+      </div> -->
+
+      <!-- Tabs Container -->
+      <nb-tabset #evalTabset fullWidth (changeTab)="onTabChange($event)">
+        <!-- Tab 1: Employee Information -->
+        <nb-tab tabTitle="Employee Information" [class.tab-complete]="isTabComplete(0)" [class.tab-incomplete]="!isTabComplete(0)">
+          <div class="tab-content">
+            <div class="section">
+              <h3 class="section-title">1. Employee Information</h3>
+              <div class="employee-info-grid">
+                <div class="info-item">
+                  <label>Name: <span class="required-indicator">*</span></label>
+                  <input type="text" nbInput fullWidth 
+                    [(ngModel)]="employeeInfo.name" 
+                    (ngModelChange)="validateField('name', employeeInfo.name); calculateProgress(); formHasChanges = true"
+                    [class.field-error]="hasFieldError('name')"
+                    [class.field-valid]="!hasFieldError('name') && employeeInfo.name && employeeInfo.name.trim().length >= 2"
+                    data-field="name"
+                    placeholder="Enter employee name"
+                    readonly>
+                  <span class="error-message" *ngIf="hasFieldError('name')">{{ getFieldError('name') }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Employee ID: <span class="required-indicator">*</span></label>
+                  <input type="text" nbInput fullWidth 
+                    [(ngModel)]="employeeInfo.employeeId" 
+                    (ngModelChange)="validateField('employeeId', employeeInfo.employeeId); calculateProgress(); formHasChanges = true"
+                    [class.field-error]="hasFieldError('employeeId')"
+                    [class.field-valid]="!hasFieldError('employeeId') && employeeInfo.employeeId && employeeInfo.employeeId.trim().length > 0"
+                    data-field="employeeId"
+                    placeholder="Employee ID"
+                    readonly>
+                  <span class="error-message" *ngIf="hasFieldError('employeeId')">{{ getFieldError('employeeId') }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Department (Employee):</label>
+                  <input type="text" nbInput fullWidth [value]="employeeInfo.employeeDepartment" readonly placeholder="—">
+                </div>
+                <div class="info-item">
+                  <label>Designation (Employee):</label>
+                  <input type="text" nbInput fullWidth [value]="employeeInfo.employeeDesignation" readonly placeholder="—">
+                </div>
+                <div class="info-item">
+                  <label>Supervisor Employee ID:</label>
+                  <input type="text" nbInput fullWidth [value]="supervisorEmployeeIdInput" readonly placeholder="—">
+                </div>
+                <div class="info-item" *ngIf="supervisorLookupLoading || employeeInfo.lineManager">
+                  <label>Supervisor Name:</label>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="text" nbInput fullWidth [value]="employeeInfo.lineManager" readonly placeholder="Resolving...">
+                    <nb-spinner *ngIf="supervisorLookupLoading" size="small" status="primary"></nb-spinner>
+                  </div>
+                </div>
+                <div class="info-item" *ngIf="employeeInfo.managerDesignation">
+                  <label>Designation (Manager):</label>
+                  <input type="text" nbInput fullWidth [value]="employeeInfo.managerDesignation" readonly>
+                </div>
+                <div class="info-item" *ngIf="employeeInfo.managerDepartment">
+                  <label>Department (Manager):</label>
+                  <input type="text" nbInput fullWidth [value]="employeeInfo.managerDepartment" readonly>
+                </div>
+                <div class="info-item" *ngIf="supervisorNotInCycle" style="grid-column: span 2;">
+                  <div class="supervisor-warning">
+                    <nb-icon icon="alert-triangle-outline" status="warning"></nb-icon>
+                    This supervisor is not enrolled in the current evaluation cycle.
+                  </div>
+                </div>
+                <div class="info-item">
+                  <label>Date of Joining:</label>
+                  <input nbInput fullWidth placeholder="Select date" [nbDatepicker]="joiningPicker" [(ngModel)]="employeeInfo.dateOfJoining" readonly>
+                  <nb-datepicker #joiningPicker></nb-datepicker>
+                </div>
+                <div class="info-item">
+                  <label>Confirmation Date:</label>
+                  <input nbInput fullWidth [nbDatepicker]="confirmationPicker" [(ngModel)]="employeeInfo.confirmationDate" readonly placeholder="—">
+                  <nb-datepicker #confirmationPicker></nb-datepicker>
+                </div>
+                <div class="info-item">
+                  <label>Project Name:</label>
+                  <input type="text" nbInput fullWidth [value]="employeeInfo.projectName" readonly placeholder="—">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </nb-tab>
+
+        <!-- Tab 2: Functional Performance Assessment -->
+        <nb-tab tabTitle="Functional Performance" [class.tab-complete]="isTabComplete(1)" [class.tab-incomplete]="!isTabComplete(1)">
+          <div class="tab-content">
+            <div class="section">
+              <h3 class="section-title">2. Functional Performance Assessment (KRA – KPI)</h3>
+              
+              <!-- Revert Self-Scoring (Team lead only, when viewing submitted evaluation) -->
+              <div *ngIf="showRevertButton" class="revert-section">
+                <button nbButton status="warning" size="medium" (click)="revertSelfScoring()"
+                        [disabled]="revertingSelfScoring"
+                        nbTooltip="Revert self-scoring so employee can edit again">
+                  <nb-icon icon="undo-2-outline"></nb-icon>
+                  Revert Self-Scoring
+                </button>
+              </div>
+              
+              <!-- Weightage Validation Warning -->
+              <div class="weightage-warning" *ngIf="getTotalWeightage() !== 100 && getTotalWeightage() > 0">
+                <nb-icon icon="alert-circle-outline"></nb-icon>
+                <span>Total Weightage: <strong>{{ getTotalWeightage() }}/100</strong>. Total must equal 100.</span>
+              </div>
+              
+              <div class="table-container">
+                <table class="evaluation-table kra-kpi-table">
+                  <thead>
+                    <tr>
+                      <th rowspan="2" class="col-slno">Sl. No.</th>
+                      <th rowspan="2" class="col-kra">KRA<br>(Key Result Area)</th>
+                      <th rowspan="2" class="col-kpi">
+                        <div class="kpi-header-content">
+                          <span>KPI Settings / Description</span>
+                        </div>
+                      </th>
+                      <th rowspan="2" class="col-target">Target</th>
+                      <th rowspan="2" class="col-weightage">Weightage<br>(Out of 100)</th>
+                      <th *ngIf="!isGoalSettingPhase" colspan="3" class="group-header">Self Evaluation</th>
+                      <th *ngIf="!isRegularEmployee && !isGoalSettingPhase" colspan="3" class="group-header supervisor-group-header">Supervisor Validation</th>
+                      <th rowspan="2" class="col-actions text-center">Action</th>
+                    </tr>
+                    <tr>
+                      <th *ngIf="!isGoalSettingPhase" class="col-achievements">Achievements against KPI</th>
+                      <th *ngIf="!isGoalSettingPhase" class="col-ka">Key achievements</th>
+                      <th *ngIf="!isGoalSettingPhase" class="col-score">Score</th>
+                      <th *ngIf="!isRegularEmployee && !isGoalSettingPhase" class="col-ka supervisor-sub-header">Key Achievements</th>
+                      <th *ngIf="!isRegularEmployee && !isGoalSettingPhase" class="col-score supervisor-sub-header">Score</th>
+                      <th *ngIf="!isRegularEmployee && !isGoalSettingPhase" class="col-comment col-remarks supervisor-sub-header">Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ng-container *ngFor="let kra of kraItems; let kraIndex = index">
+                      <!-- KRA Header Row -->
+                      <tr class="kra-header-row">
+                        <td class="text-center kra-cell" [attr.rowspan]="kra.isExpanded ? kra.kpis.length + 1 : 1">
+                          <div class="kra-number">{{ kra.slNo }}</div>
+                        </td>
+                        <td class="kra-cell" [attr.rowspan]="kra.kpis.length + 1">
+                          <div class="kra-content">
+                            <textarea nbInput fullWidth rows="3"
+                              [(ngModel)]="kra.kra"
+                              (ngModelChange)="updateSlNo(); validateKRAItems(); calculateProgress(); formHasChanges = true"
+                              [class.field-error]="hasFieldError('kra_' + kraIndex)"
+                              [readonly]="isKraStructureReadOnly || isFunctionalTabReadOnly || isFormLocked || isSupervisorOrHodViewingOther"
+                              data-field="kra_{{kraIndex}}"
+                              placeholder="Enter KRA"></textarea>
+                            <span class="error-message-small" *ngIf="hasFieldError('kra_' + kraIndex)">{{ getFieldError('kra_' + kraIndex) }}</span>
+                            <button nbButton status="success" size="small" (click)="addKPIItem(kra)" title="Add KPI to this KRA" class="add-kpi-header-btn" [disabled]="isKraStructureReadOnly || isFunctionalTabReadOnly || isFormLocked || isSupervisorOrHodViewingOther">
+                              <nb-icon icon="plus-circle-outline"></nb-icon>
+                              <span>Add KPI</span>
+                            </button>
+                          </div>
+                        </td>
+                        <td colspan="3"
+                            [class.kra-summary-cell]="!isGoalSettingPhase"
+                            [class.kra-goal-spacer]="isGoalSettingPhase">
+                          <div class="kra-summary"></div>
+                        </td>
+                        <td *ngIf="!isGoalSettingPhase" [attr.colspan]="isRegularEmployee ? 3 : 6" class="kra-summary-cell">
+                          <div class="kra-summary">
+                          </div>
+                        </td>
+                        <td class="text-center kra-cell" [attr.rowspan]="kra.kpis.length + 1">
+                          <button nbButton status="danger" size="small" (click)="removeKRAItem(kraIndex)" [disabled]="kraItems.length === 1 || isKraStructureReadOnly || isFunctionalTabReadOnly || isFormLocked || isSupervisorOrHodViewingOther" title="Remove KRA">
+                            <nb-icon icon="trash-2-outline"></nb-icon>
+                          </button>
+                        </td>
+                      </tr>
+
+                      <!-- KPI Rows (always shown) -->
+                      <ng-container>
+                        <tr *ngFor="let kpi of kra.kpis; let kpiIndex = index" class="kpi-row">
+                          <td class="kpi-cell">
+                            <div class="kpi-field-wrapper">
+                              <div class="kpi-number">{{ kpiIndex + 1 }}</div>
+                              <textarea nbInput fullWidth 
+                                [(ngModel)]="kpi.kpiSettings" 
+                                (ngModelChange)="validateKRAItems(); calculateProgress(); formHasChanges = true"
+                                [class.field-error]="hasFieldError('kpi_' + kraIndex + '_' + kpiIndex)"
+                                [readonly]="isKraStructureReadOnly || isFunctionalTabReadOnly || isFormLocked || isSupervisorOrHodViewingOther"
+                                data-field="kpi_{{kraIndex}}_{{kpiIndex}}"
+                                rows="3" placeholder="Enter KPI Settings / Description"></textarea>
+                              <button nbButton status="danger" size="tiny" (click)="removeKPIItem(kra, kpiIndex)" [disabled]="kra.kpis.length === 1 || isKraStructureReadOnly || isFunctionalTabReadOnly || isFormLocked || isSupervisorOrHodViewingOther" title="Remove this KPI" class="field-delete-btn">
+                                <nb-icon icon="close-outline"></nb-icon>
+                              </button>
+                            </div>
+                            <span class="error-message-small" *ngIf="hasFieldError('kpi_' + kraIndex + '_' + kpiIndex)">{{ getFieldError('kpi_' + kraIndex + '_' + kpiIndex) }}</span>
+                          </td>
+                          <td>
+                            <textarea nbInput fullWidth rows="2"
+                              [(ngModel)]="kpi.target"
+                              (ngModelChange)="calculateProgress(); formHasChanges = true"
+                              [readonly]="isKraStructureReadOnly || isFunctionalTabReadOnly || isFormLocked || isSupervisorOrHodViewingOther"
+                              placeholder="Enter target"></textarea>
+                          </td>
+                          <td>
+                            <div class="weightage-input-wrapper">
+                              <input type="number" nbInput
+                                [(ngModel)]="kpi.weightage"
+                                (ngModelChange)="onKpiWeightageChange(kra, kpi)"
+                                [class.field-error]="hasFieldError('weightage_' + kraIndex + '_' + kpiIndex) || hasFieldError('weightageTotal')"
+                                [readonly]="isKraStructureReadOnly || isFunctionalTabReadOnly || isFormLocked || isSupervisorOrHodViewingOther"
+                                min="0" max="100" placeholder="0-100">
+                              <span class="error-message-small" *ngIf="hasFieldError('weightage_' + kraIndex + '_' + kpiIndex)">{{ getFieldError('weightage_' + kraIndex + '_' + kpiIndex) }}</span>
+                            </div>
+                          </td>
+                          <td *ngIf="!isGoalSettingPhase">
+                            <textarea nbInput fullWidth [(ngModel)]="kpi.selfAchievements" (ngModelChange)="calculateProgress(); formHasChanges = true" rows="3" placeholder="Describe achievements" [readonly]="isSelfScoreReadOnly"></textarea>
+                          </td>
+                          <td *ngIf="!isGoalSettingPhase">
+                            <input type="number" nbInput fullWidth
+                              [(ngModel)]="kpi.selfKA"
+                              (ngModelChange)="onSelfKAChange(kra, kpi)"
+                              [class.field-error]="hasFieldError('selfKA_' + kraIndex + '_' + kpiIndex)"
+                              [readonly]="isSelfScoreReadOnly"
+                              data-field="selfKA_{{kraIndex}}_{{kpiIndex}}"
+                              min="0" placeholder="0+">
+                            <span class="error-message-small" *ngIf="hasFieldError('selfKA_' + kraIndex + '_' + kpiIndex)">{{ getFieldError('selfKA_' + kraIndex + '_' + kpiIndex) }}</span>
+                          </td>
+                          <td *ngIf="!isGoalSettingPhase" class="text-center calculated-value">{{ kpi.selfScore.toFixed(2) }}</td>
+                          <td *ngIf="!isRegularEmployee && !isGoalSettingPhase" class="supervisor-ka-cell">
+                            <input type="number" nbInput fullWidth
+                              [(ngModel)]="kpi.supervisorKA"
+                              (ngModelChange)="onSupervisorKAChange(kra, kpi)"
+                              (blur)="onSupervisorKABlur(kra, kpi)"
+                              [class.field-error]="hasFieldError('supervisorKA_' + kraIndex + '_' + kpiIndex) || hasFieldError('scoreDifference_' + kra.slNo + '_' + kpi.kpiId)"
+                              [readonly]="isSupervisorScoringReadOnly"
+                              data-field="supervisorKA_{{kraIndex}}_{{kpiIndex}}"
+                              min="0" placeholder="0+">
+                            <span class="error-message-small" *ngIf="hasFieldError('supervisorKA_' + kraIndex + '_' + kpiIndex)">{{ getFieldError('supervisorKA_' + kraIndex + '_' + kpiIndex) }}</span>
+                            <span class="warning-message-small" *ngIf="hasFieldError('scoreDifference_' + kra.slNo + '_' + kpi.kpiId)">{{ getFieldError('scoreDifference_' + kra.slNo + '_' + kpi.kpiId) }}</span>
+                          </td>
+                          <td *ngIf="!isRegularEmployee && !isGoalSettingPhase" class="supervisor-score-cell">
+                            <div class="supervisor-score-chip">{{ kpi.supervisorScore.toFixed(2) }}</div>
+                          </td>
+                          <td *ngIf="!isRegularEmployee && !isGoalSettingPhase" class="supervisor-remarks-cell">
+                            <textarea nbInput fullWidth [(ngModel)]="kpi.supervisorComment" rows="3" placeholder="Add remarks..." [readonly]="isSupervisorScoringReadOnly" (ngModelChange)="formHasChanges = true"></textarea>
+                          </td>
+                        </tr>
+                      </ng-container>
+                    </ng-container>
+
+                    <!-- Total Row -->
+                    <tr class="total-row">
+                      <td colspan="2" class="text-right"><strong>Total Weightage:</strong></td>
+                      <td colspan="2"></td>
+                      <td class="text-center" [class.weightage-error]="getTotalWeightage() !== 100" [class.weightage-valid]="getTotalWeightage() === 100">
+                        <strong>{{ getTotalWeightage() }}%</strong>
+                        <span class="error-message-small" *ngIf="hasFieldError('weightageTotal')">{{ getFieldError('weightageTotal') }}</span>
+                      </td>
+                      <td *ngIf="!isGoalSettingPhase"></td>
+                      <td *ngIf="!isGoalSettingPhase"></td>
+                      <td *ngIf="!isGoalSettingPhase" class="text-center"><strong>{{ getTotalSelfScore().toFixed(2) }}</strong></td>
+                      <td *ngIf="!isRegularEmployee && !isGoalSettingPhase"></td>
+                      <td *ngIf="!isRegularEmployee && !isGoalSettingPhase" class="text-center"><strong>{{ getTotalSupervisorScore().toFixed(2) }}</strong></td>
+                      <td *ngIf="!isRegularEmployee && !isGoalSettingPhase"></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+              <!-- Add More Button -->
+              <div class="add-more-section">
+                <button nbButton status="primary" size="medium" (click)="addKRAItem()" [disabled]="isSubmitting || isKraStructureReadOnly || isFunctionalTabReadOnly || isFormLocked || isSupervisorOrHodViewingOther">
+                  <nb-icon icon="plus-outline"></nb-icon>
+                  Add More KRA
+                </button>
+                <span class="error-message" *ngIf="hasFieldError('kraItems')">{{ getFieldError('kraItems') }}</span>
+              </div>
+              
+              <!-- Performance Bands Reference -->
+              <div class="reference-section">
+                <h4>Performance Bands Reference</h4>
+                <div class="bands-container">
+                  <div class="band-item" *ngFor="let band of performanceBands">
+                    <span class="band-code">{{ band.code }}</span>
+                    <span class="band-label">{{ band.label }}:</span>
+                    <span class="band-range">{{ band.range }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Discussion Confirmation Checkboxes -->
+              <!-- Employee: shown when viewing own form and not in pure goal-setting phase -->
+              <div class="discussion-confirmation-wrap"
+                   *ngIf="!isViewingOtherEmployee && !isGoalSettingPhase">
+                <label class="discussion-confirmation-label"
+                       [class.confirmation-error]="hasFieldError('kraDiscussionEmployee')">
+                  <input type="checkbox"
+                         [(ngModel)]="kraDiscussionConfirmedByEmployee"
+                         [disabled]="isKraKpiLocked"
+                         class="discussion-checkbox">
+                  <span class="discussion-text">
+                    I have discussed the above mentioned KRAs and KPIs with my supervisor.
+                  </span>
+                </label>
+                <span class="error-message-small discussion-error"
+                      *ngIf="hasFieldError('kraDiscussionEmployee')">
+                  {{ getFieldError('kraDiscussionEmployee') }}
+                </span>
+              </div>
+
+              <!-- Supervisor/HOD: shown when viewing someone else's evaluation -->
+              <div class="discussion-confirmation-wrap"
+                   *ngIf="isSupervisorOrHodViewingOther">
+                <label class="discussion-confirmation-label"
+                       [class.confirmation-error]="hasFieldError('kraDiscussionSupervisor')">
+                  <input type="checkbox"
+                         [(ngModel)]="kraDiscussionConfirmedBySupervisor"
+                         [disabled]="isSupervisorScoringReadOnly"
+                         class="discussion-checkbox">
+                  <span class="discussion-text">
+                    I have discussed the above mentioned KPIs and KRAs with my employee.
+                  </span>
+                </label>
+                <span class="error-message-small discussion-error"
+                      *ngIf="hasFieldError('kraDiscussionSupervisor')">
+                  {{ getFieldError('kraDiscussionSupervisor') }}
+                </span>
+              </div>
+
+            </div>
+
+          </div>
+        </nb-tab>
+
+        
+        <nb-tab *ngIf="showBehavioralTab" tabTitle="Behavioral Assessment" [class.tab-complete]="isTabComplete(2)" [class.tab-incomplete]="!isTabComplete(2)">
+          <div class="tab-content">
+            <div class="section">
+              <h3 class="section-title">3. Behavioral Assessment (Values & Competencies)</h3>
+
+              <!-- A. DEPICT Value Framework (70 Marks) -->
+              <div class="subsection">
+                <h4 class="subsection-title">
+                  A. DEPICT Value Framework (70 Marks)
+                  <span class="completion-badge" *ngIf="hasFieldError('depictCompletion')">{{ getFieldError('depictCompletion') }}</span>
+                </h4>
+                <div class="table-container">
+                  <table class="evaluation-table behavioral-table">
+                    <thead>
+                      <tr>
+                        <th class="col-slno">Sl. No.</th>
+                        <th class="col-depict-category">DEPICT Value Category</th>
+                        <th class="col-traits">Behavioral Trait</th>
+                        <ng-container *ngIf="!isRegularEmployee">
+                          <th colspan="5" class="group-header">Rating Scale</th>
+                          <th class="col-score">Trait Score</th>
+                          <th class="col-score">Category Score</th>
+                          <th class="col-total">Total</th>
+                          <th class="col-remarks">Remarks</th>
+                        </ng-container>
+                      </tr>
+                      <tr *ngIf="!isRegularEmployee">
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th class="rating-header">1</th>
+                        <th class="rating-header">2</th>
+                        <th class="rating-header">3</th>
+                        <th class="rating-header">4</th>
+                        <th class="rating-header">5</th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ng-container *ngFor="let item of depictValues">
+                        <tr *ngFor="let trait of item.traits; let ti = index">
+                          <td *ngIf="ti === 0" [attr.rowspan]="item.traits.length" class="text-center">{{ item.slNo }}</td>
+                          <td *ngIf="ti === 0" [attr.rowspan]="item.traits.length"><strong>{{ item.category }}</strong></td>
+                          <td>{{ trait.name || trait }}</td>
+                          <ng-container *ngIf="!isRegularEmployee">
+                            <td colspan="5" class="rating-cell-group">
+                              <nb-radio-group
+                                [(ngModel)]="trait.rating"
+                                (ngModelChange)="onTraitRatingChange(item, ti, $event)"
+                                [name]="'trait-' + item.slNo + '-' + ti"
+                                [disabled]="isDepictReadOnly"
+                                class="depict-rating-group">
+                                <nb-radio [value]="1" class="rating-option"></nb-radio>
+                                <nb-radio [value]="2" class="rating-option"></nb-radio>
+                                <nb-radio [value]="3" class="rating-option"></nb-radio>
+                                <nb-radio [value]="4" class="rating-option"></nb-radio>
+                                <nb-radio [value]="5" class="rating-option"></nb-radio>
+                              </nb-radio-group>
+                            </td>
+                            <td class="text-center calculated-value">{{ trait.score }}</td>
+                            <td *ngIf="ti === 0" [attr.rowspan]="item.traits.length" class="text-center calculated-value">{{ item.score | number:'1.1-1' }}</td>
+                            <td *ngIf="ti === 0" [attr.rowspan]="item.traits.length" class="text-center">{{ item.total }}</td>
+                            <td *ngIf="ti === 0" [attr.rowspan]="item.traits.length">
+                              <textarea nbInput fullWidth [(ngModel)]="item.remarks" rows="2" placeholder="Remarks" [readonly]="isDepictReadOnly"></textarea>
+                            </td>
+                          </ng-container>
+                        </tr>
+                      </ng-container>
+                      <tr class="total-row" *ngIf="!isRegularEmployee">
+                        <td colspan="9" class="text-right"><strong>Total DEPICT Score:</strong></td>
+                        <td class="text-center"><strong>{{ getTotalDEPICTScore() }}</strong></td>
+                        <td class="text-center"><strong>70</strong></td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+              </div>
+
+              <!-- B. Additional Competencies (30 Marks) -->
+              <div class="subsection">
+                <h4 class="subsection-title">B. Additional Competencies (30 Marks)</h4>
+                <div class="table-container">
+                  <table class="evaluation-table">
+                    <thead>
+                      <tr>
+                        <th class="col-slno">Sl. No.</th>
+                        <th class="col-competency">Competency</th>
+                        <th class="col-expected">Expected Outcome</th>
+                        <th *ngIf="!isRegularEmployee" class="col-comp-score">Score</th>
+                        <th *ngIf="!isRegularEmployee" class="col-remarks">Remarks</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of additionalCompetencies; let i = index">
+                        <td class="text-center">{{ item.slNo }}</td>
+                        <td>
+                          <input type="text" nbInput fullWidth
+                            [(ngModel)]="item.competency"
+                            (ngModelChange)="formHasChanges = true"
+                            [readonly]="isCompetencyNameReadOnly"
+                            placeholder="Competency">
+                        </td>
+                        <td>
+                          <textarea nbInput fullWidth
+                            [(ngModel)]="item.expectedOutcome"
+                            (ngModelChange)="formHasChanges = true"
+                            [readonly]="isExpectedOutcomeReadOnly"
+                            rows="2" placeholder="Expected outcome"></textarea>
+                        </td>
+                        <td *ngIf="!isRegularEmployee">
+                          <input type="number" nbInput fullWidth
+                            [(ngModel)]="item.score"
+                            (ngModelChange)="onCompetencyScoreChange(item)"
+                            [class.field-error]="hasFieldError('competency_' + i)"
+                            [readonly]="isDepictReadOnly"
+                            data-field="competency_{{i}}"
+                            min="0" placeholder="Score">
+                          <span class="error-message-small" *ngIf="hasFieldError('competency_' + i)">{{ getFieldError('competency_' + i) }}</span>
+                        </td>
+                        <td *ngIf="!isRegularEmployee">
+                          <textarea nbInput fullWidth [(ngModel)]="item.remarks" rows="2" placeholder="Remarks" [readonly]="isDepictReadOnly" (ngModelChange)="formHasChanges = true"></textarea>
+                        </td>
+                      </tr>
+                      <tr class="total-row" *ngIf="!isRegularEmployee">
+                        <td colspan="3" class="text-right"><strong>Total Additional Competencies Score:</strong></td>
+                        <td class="text-center">
+                          <strong [class.score-exceeded]="getTotalCompetencyScore() > 30">{{ getTotalCompetencyScore() }} / 30</strong>
+                          <div class="error-message-small" *ngIf="hasFieldError('competency_total')">{{ getFieldError('competency_total') }}</div>
+                        </td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="add-more-section">
+                  <button nbButton status="primary" size="medium" (click)="addAdditionalCompetencyItem()" [disabled]="isCompetencyNameReadOnly">
+                    <nb-icon icon="plus-outline"></nb-icon>
+                    Add more
+                  </button>
+                </div>
+              </div>
+
+              <!-- Behavioral Score Summary (Supervisor / HOD / HR only) -->
+              <div class="behavioral-summary-strip" *ngIf="!isRegularEmployee">
+                <div class="bss-item">
+                  <span class="bss-label">DEPICT Score</span>
+                  <span class="bss-value">{{ getTotalDEPICTScore() | number:'1.2-2' }} <span class="bss-max">/ 70</span></span>
+                </div>
+                <div class="bss-sep">+</div>
+                <div class="bss-item">
+                  <span class="bss-label">Competencies Score</span>
+                  <span class="bss-value" [class.score-exceeded]="getTotalCompetencyScore() > 30">{{ getTotalCompetencyScore() | number:'1.2-2' }} <span class="bss-max">/ 30</span></span>
+                </div>
+                <div class="bss-sep">=</div>
+                <div class="bss-item bss-total">
+                  <span class="bss-label">Total Behavioral Score</span>
+                  <span class="bss-value">{{ performanceSummary.behavioralScore.toFixed(2) }} <span class="bss-max">/ 100</span></span>
+                </div>
+                <div class="bss-grade" *ngIf="performanceSummary.behavioralGrade">
+                  <span class="bss-grade-code">{{ performanceSummary.behavioralGrade }}</span>
+                  <span class="bss-grade-label">{{ performanceSummary.behavioralGradeLabel }}</span>
+                </div>
+              </div>
+
+              <!-- Reference Tables -->
+              <div class="reference-section">
+                <h4>Reference</h4>
+
+                <!-- 8.1 Per-competency rating scale -->
+                <h5 class="ref-sub-title">8.1 &nbsp;Per-competency rating scale (1 – 5)</h5>
+                <div class="behavioral-score-ref">
+                  <table class="behavioral-ref-table">
+                    <thead>
+                      <tr>
+                        <th>Score</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="score-level-cell">1.00</td>
+                        <td><strong>Unsatisfactory</strong> – Consistently below expectations; behavioral goals not met.</td>
+                      </tr>
+                      <tr>
+                        <td class="score-level-cell">2.00</td>
+                        <td><strong>Requires Improvement</strong> – Does not fully meet behavioral expectations; significant gaps.</td>
+                      </tr>
+                      <tr>
+                        <td class="score-level-cell">3.00</td>
+                        <td><strong>Partially Meets Expectations</strong> – Meets some expectations, but consistency falls short.</td>
+                      </tr>
+                      <tr>
+                        <td class="score-level-cell">4.00</td>
+                        <td><strong>Meets Expectations</strong> – Consistently demonstrates required behaviors.</td>
+                      </tr>
+                      <tr>
+                        <td class="score-level-cell">5.00</td>
+                        <td><strong>Exceeds Expectations</strong> – Regularly demonstrates behaviors above required standards.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- 8.2 Accumulated behavioral assessment band -->
+                <h5 class="ref-sub-title" style="margin-top: 1.25rem;">8.2 &nbsp;Accumulated behavioral assessment band (out of 100)</h5>
+                <div class="behavioral-score-ref">
+                  <table class="behavioral-ref-table">
+                    <thead>
+                      <tr>
+                        <th style="width:60px;">Grade</th>
+                        <th>Description</th>
+                        <th style="width:120px;">Score Range</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let band of behavioralCompetencyBands" [class.ref-row-active]="performanceSummary.behavioralGrade === band.code && !isRegularEmployee">
+                        <td class="score-level-cell">{{ band.code }}</td>
+                        <td><strong>{{ band.label }}</strong></td>
+                        <td class="text-center">{{ band.range }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </nb-tab>
+
+        <!-- Tab 4: Performance Summary (Hidden for regular employees and until employee submits) -->
+        <nb-tab *ngIf="showSupervisorTabs" tabTitle="Performance Summary" [class.tab-complete]="isTabComplete(3)">
+          <div class="tab-content">
+            <div class="section">
+              <h3 class="section-title">4. Performance Summary</h3>
+              <div class="summary-layout">
+                <div class="summary-cards summary-cards-main">
+                  <div class="summary-card">
+                    <label>Functional Performance Score</label>
+                    <div class="summary-value">
+                      {{ performanceSummary.functionalScore.toFixed(2) }}
+                    </div>
+                    <div class="summary-caption">Weighted score from KRA &amp; KPI</div>
+                  </div>
+                  <div class="summary-card">
+                    <label>Behavioral Performance Score</label>
+                    <div class="summary-value">
+                      {{ performanceSummary.behavioralScore.toFixed(2) }}
+                    </div>
+                    <div class="summary-caption">DEPICT values + competencies</div>
+                  </div>
+                  <div class="summary-card">
+                    <label>KPI Performance Score</label>
+                    <div class="summary-value">
+                      {{ performanceSummary.performanceRating || '—' }}
+                    </div>
+                    <div class="summary-caption">{{ performanceSummary.kpiRatingLabel || 'Based on functional score band' }}</div>
+                  </div>
+                  <div class="summary-card">
+                    <label>Behavioral Grade</label>
+                    <div class="summary-value">
+                      {{ performanceSummary.behavioralGrade || '—' }}
+                    </div>
+                    <div class="summary-caption">{{ performanceSummary.behavioralGradeLabel || 'Based on behavioral score band' }}</div>
+                  </div>
+                </div>
+
+                <div class="summary-final-panel">
+                  <div class="final-label">Final Rating</div>
+                  <div class="final-score">
+                    {{ performanceSummary.finalCombinedRating || '—' }}
+                  </div>
+                  <div class="final-tags">
+                    <span class="chip chip-functional">
+                      KPI: {{ performanceSummary.performanceRating || '—' }} – {{ performanceSummary.kpiRatingLabel }}
+                    </span>
+                    <span class="chip chip-behavioral">
+                      Behavior: {{ performanceSummary.behavioralGrade || '—' }} – {{ performanceSummary.behavioralGradeLabel }}
+                    </span>
+                  </div>
+                  <div class="final-hint">
+                    Format: [KPI Score 1–5] - [Behavioral Grade A–E]
+                  </div>
+                  <div class="final-note">
+                    Use this section as the single reference point when discussing the employee&apos;s overall performance outcome.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </nb-tab>
+
+        <!-- Tab 5: Comments & Recommendations (Hidden for regular employees and until employee submits) -->
+        <nb-tab *ngIf="showSupervisorTabs" tabTitle="Comments & Recommendations" [class.tab-complete]="isTabComplete(4)" [class.tab-incomplete]="!isTabComplete(4)">
+          <div class="tab-content">
+            <!-- Comments Section (Line Manager) -->
+            <div class="section">
+              <h3 class="section-title">5. Comments Section (Line Manager)</h3>
+              <div class="comments-grid">
+                <div class="comment-item full-width">
+                  <label>Employee Strength:</label>
+                  <textarea nbInput fullWidth [(ngModel)]="lineManagerComments.employeeStrength" (ngModelChange)="calculateProgress(); formHasChanges = true" rows="4" placeholder="Describe employee strengths" [readonly]="isCommentsAndRecommendationsReadOnly"></textarea>
+                </div>
+                <div class="comment-item full-width">
+                  <label>Development Area & Career Plan:</label>
+                  <textarea nbInput fullWidth [(ngModel)]="lineManagerComments.developmentArea" (ngModelChange)="calculateProgress(); formHasChanges = true" rows="4" placeholder="Describe development areas and career plan" [readonly]="isCommentsAndRecommendationsReadOnly"></textarea>
+                </div>
+                <div class="comment-item">
+                  <label>Behavioral Issues:</label>
+                  <div class="radio-group">
+                    <nb-radio-group [(ngModel)]="lineManagerComments.behavioralIssues" (ngModelChange)="calculateProgress(); formHasChanges = true" [disabled]="isCommentsAndRecommendationsReadOnly">
+                      <nb-radio [value]="true">YES</nb-radio>
+                      <nb-radio [value]="false">NO</nb-radio>
+                    </nb-radio-group>
+                  </div>
+                </div>
+                <div class="comment-item full-width">
+                  <label>Summary of Discussion and Action Plan:</label>
+                  <textarea nbInput fullWidth [(ngModel)]="lineManagerComments.discussionSummary" (ngModelChange)="calculateProgress(); formHasChanges = true" rows="4" placeholder="Summarize discussion and action plan" [readonly]="isCommentsAndRecommendationsReadOnly"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recommendation to People & Culture -->
+            <div class="section">
+              <h3 class="section-title">6. Recommendation to People & Culture</h3>
+              <div class="recommendation-section">
+                <div class="recommendation-options">
+                  <label class="recommendation-label">Select Recommendation:</label>
+                  <div class="recommendation-checkboxes">
+                    <label class="recommendation-checkbox-item">
+                      <input type="checkbox"
+                        [checked]="recommendation.types.includes('increment')"
+                        [disabled]="isCommentsAndRecommendationsReadOnly"
+                        (change)="toggleRecommendationType('increment')">
+                      Increment
+                    </label>
+                    <label class="recommendation-checkbox-item">
+                      <input type="checkbox"
+                        [checked]="recommendation.types.includes('promotion')"
+                        [disabled]="isCommentsAndRecommendationsReadOnly"
+                        (change)="toggleRecommendationType('promotion')">
+                      Promotion
+                    </label>
+                    <label class="recommendation-checkbox-item">
+                      <input type="checkbox"
+                        [checked]="recommendation.types.includes('na')"
+                        [disabled]="isCommentsAndRecommendationsReadOnly"
+                        (change)="toggleRecommendationType('na')">
+                      N/A
+                    </label>
+                    <label class="recommendation-checkbox-item">
+                      <input type="checkbox"
+                        [checked]="recommendation.types.includes('pip')"
+                        [disabled]="isCommentsAndRecommendationsReadOnly"
+                        (change)="toggleRecommendationType('pip')">
+                      PIP
+                    </label>
+                  </div>
+                </div>
+
+                <div class="recommendation-details" *ngIf="recommendation.types.includes('promotion') || recommendation.types.includes('increment') || recommendation.types.includes('pip')">
+                  <div class="detail-item" *ngIf="recommendation.types.includes('promotion')">
+                    <label>New Position:</label>
+                    <nb-select fullWidth [(ngModel)]="recommendation.newPosition" (ngModelChange)="validateRecommendationFields(); calculateProgress(); formHasChanges = true" placeholder="Select new position" [disabled]="isCommentsAndRecommendationsReadOnly" [class.field-error]="hasFieldError('newPosition')">
+                      <nb-option *ngFor="let d of designationList" [value]="d.designationName">{{ d.designationName }}</nb-option>
+                    </nb-select>
+                    <span class="error-message" *ngIf="hasFieldError('newPosition')">{{ getFieldError('newPosition') }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <label>Remarks:<span *ngIf="recommendation.types.includes('promotion') || recommendation.types.includes('pip')" class="required-indicator">*</span></label>
+                    <textarea nbInput fullWidth rows="3"
+                      [(ngModel)]="recommendation.remarks"
+                      (ngModelChange)="validateRecommendationFields(); calculateProgress(); formHasChanges = true"
+                      [class.field-error]="hasFieldError('recommendationRemarks')"
+                      placeholder="Enter remarks"
+                      [readonly]="isCommentsAndRecommendationsReadOnly"></textarea>
+                    <span class="error-message" *ngIf="hasFieldError('recommendationRemarks')">{{ getFieldError('recommendationRemarks') }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </nb-tab>
+      </nb-tabset>
+
+      <!-- Single Tab Navigation & Submit (Next/Previous on all tabs; Submit/Print/Reset only on last tab) -->
+      <div *ngIf="!isLastTab" class="next-warning-text">
+        <nb-icon icon="alert-triangle-outline"></nb-icon>
+        Please proceed after confirming that all the above information is correct.
+      </div>
+      <div class="tab-action-buttons">
+        <button nbButton status="basic" size="medium" (click)="goToPreviousTab()" [disabled]="isFirstTab">
+          <nb-icon icon="arrow-back-outline"></nb-icon>
+          Previous
+        </button>
+        <ng-container *ngIf="!isLastTab">
+          <button nbButton status="primary" size="medium" (click)="goToNextTab()" [disabled]="isNextDisabledByDiscussion">
+            <nb-icon icon="arrow-forward-outline"></nb-icon>
+            Next
+          </button>
+        </ng-container>
+        <ng-container *ngIf="isLastTab">
+          <button nbButton status="success" size="medium" (click)="submitEvaluation()" [disabled]="!canSubmit() || isSubmitting || isEligibleForCycle === false || isKraKpiLocked || isSubmitDisabledByLock || isBlockedByPhase">
+            <nb-icon *ngIf="!isSubmitting" icon="checkmark-circle-outline"></nb-icon>
+            <nb-spinner *ngIf="isSubmitting" size="small" status="success"></nb-spinner>
+            {{ isSubmitting ? 'Submitting...' : 'Submit' }}
+          </button>
+          <button *ngIf="!isRegularEmployee" nbButton status="info" size="medium" (click)="printEvaluation()" [disabled]="isGeneratingPDF || isSubmitting">
+            <nb-icon *ngIf="!isGeneratingPDF" icon="printer-outline"></nb-icon>
+            <nb-spinner *ngIf="isGeneratingPDF" size="small" status="info"></nb-spinner>
+            {{ isGeneratingPDF ? 'Generating...' : 'Print' }}
+          </button>
+          <button nbButton status="warning" size="medium" (click)="resetForm()" [disabled]="isSubmitting || isFormLocked">
+            <nb-icon icon="refresh-outline"></nb-icon>
+            Reset
+          </button>
+        </ng-container>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</div>

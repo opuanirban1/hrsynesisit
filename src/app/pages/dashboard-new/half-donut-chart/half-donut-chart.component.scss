@@ -1,0 +1,415 @@
+/* Centered needle indicator */
+//.needle {
+//  position: absolute;
+//  bottom: 0%;
+//  left: 50%;
+//  width: 0;
+//  height: 60%;
+//  background-color: #333;
+//  transform-origin: bottom center;
+//  //transition: transform 0.5s ease-out;
+//  //position: absolute;
+//  //left: 50%;
+//  //bottom: 5%;
+//  //width: 0;
+//  //height: 0;
+//  border-left: 5px solid transparent;
+//  border-right: 5px solid transparent;
+//  border-bottom: solid #505D6F; /* Needle color */
+//  border-bottom-right-radius: 20px;
+//  border-bottom-left-radius: 20px;
+//  transform: translate(-0%, 100%) rotate(0deg); /* Adjust rotation angle */
+//  transition: transform 0.7s ease; /* Smooth transition for needle movement */
+//}
+
+////
+.chart {
+  position: relative;
+  width: 550px;
+  height: 275px;
+}
+
+.needle {
+  position: absolute;
+  left: 48%;
+  bottom: 0%;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 170px solid #505D6F; /* Needle color */
+  border-bottom-right-radius: 20px;
+  border-bottom-left-radius: 20px;
+  transform-origin: bottom center;
+  transform: translate(-0%, 100%) rotate(0deg); /* Adjust rotation angle */
+  transition: transform 0.7s ease; /* Smooth transition for needle movement */
+}
+
+.current-value {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+/* Extra Large Screens */
+@media (min-width: 1800px) {
+  .chart {
+    width: 580px !important;
+    height: 290px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 190px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 6%;
+    font-size: 1.4em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -35px !important;
+    padding: 0 15px !important;
+  }
+  
+  .chart label {
+    font-size: 14px !important;
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1501px) and (max-width: 1799px) {
+  .chart {
+    width: 550px !important;
+    height: 275px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-bottom: 180px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 1.3em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -32px !important;
+    padding: 0 12px !important;
+  }
+  
+  .chart label {
+    font-size: 13px !important;
+  }
+}
+
+/* Medium Desktop */
+@media (min-width: 1400px) and (max-width: 1500px) {
+  .chart {
+    width: 520px !important;
+    height: 260px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 170px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 1.2em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -30px !important;
+    padding: 0 10px !important;
+  }
+  
+  .chart label {
+    font-size: 12px !important;
+  }
+}
+
+/* Standard Desktop */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .chart {
+    width: 480px !important;
+    height: 240px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 155px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 1.1em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -28px !important;
+    padding: 0 8px !important;
+  }
+  
+  .chart label {
+    font-size: 11px !important;
+  }
+}
+
+/* Small Desktop / Large Tablet */
+@media (min-width: 993px) and (max-width: 1199px) {
+  .chart {
+    width: 450px !important;
+    height: 225px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 140px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 1em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -26px !important;
+    padding: 0 6px !important;
+  }
+  
+  .chart label {
+    font-size: 10px !important;
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 992px) {
+  .chart {
+    width: 400px !important;
+    height: 200px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 125px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 0.95em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -24px !important;
+    padding: 0 5px !important;
+  }
+  
+  .chart label {
+    font-size: 9px !important;
+  }
+}
+
+/* Large Mobile */
+@media (min-width: 577px) and (max-width: 768px) {
+  .chart {
+    width: 350px !important;
+    height: 175px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 110px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 0.9em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -22px !important;
+    padding: 0 4px !important;
+  }
+  
+  .chart label {
+    font-size: 8.5px !important;
+  }
+}
+
+/* Medium Mobile */
+@media (min-width: 481px) and (max-width: 576px) {
+  .chart {
+    width: 300px !important;
+    height: 150px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 95px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 0.85em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -20px !important;
+    padding: 0 3px !important;
+  }
+  
+  .chart label {
+    font-size: 8px !important;
+  }
+}
+
+/* Small Mobile */
+@media (min-width: 401px) and (max-width: 480px) {
+  .chart {
+    width: 280px !important;
+    height: 140px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 88px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 0.8em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -18px !important;
+    padding: 0 2px !important;
+  }
+  
+  .chart label {
+    font-size: 7.5px !important;
+  }
+}
+
+/* Extra Small Mobile */
+@media (min-width: 361px) and (max-width: 400px) {
+  .chart {
+    width: 260px !important;
+    height: 130px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-bottom: 82px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 0.75em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -16px !important;
+    padding: 0 1px !important;
+  }
+  
+  .chart label {
+    font-size: 7px !important;
+  }
+}
+
+/* Tiny Mobile */
+@media (min-width: 321px) and (max-width: 360px) {
+  .chart {
+    width: 240px !important;
+    height: 120px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-bottom: 75px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 0.7em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -15px !important;
+    padding: 0 1px !important;
+  }
+  
+  .chart label {
+    font-size: 6.5px !important;
+  }
+}
+
+/* Minimum Mobile */
+@media (max-width: 320px) {
+  .chart {
+    width: 220px !important;
+    height: 110px !important;
+  }
+  
+  .needle {
+    left: 50%;
+    border-left: 2px solid transparent;
+    border-right: 2px solid transparent;
+    border-bottom: 70px solid #505D6F;
+    transform: translate(-50%, 100%) rotate(0deg);
+  }
+  
+  .current-value {
+    bottom: 5%;
+    font-size: 0.65em;
+  }
+  
+  .chart div[style*="margin-top"] {
+    bottom: -14px !important;
+    padding: 0 0px !important;
+  }
+  
+  .chart label {
+    font-size: 6px !important;
+  }
+}

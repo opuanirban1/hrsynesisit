@@ -1,0 +1,18 @@
+<nb-card>
+  <nb-card-header>
+    Leave Applications
+    <span style="float: right" class="file-btn" *ngIf="userRole=='SUPER_ADMIN' || userRole=='ADMIN'">
+                        <button (click)="downloadLeaveApplicationReport()"
+                                nbButton
+                                status="primary" appearance="outline"
+                                shape="rectangle" size="small" class="add-button ">Leave Application List<nb-icon
+                          icon="download-outline"></nb-icon></button>
+                    </span>
+
+  </nb-card-header>
+
+  <nb-card-body>
+    <ng2-smart-table [settings]="settings" [source]="source">
+    </ng2-smart-table>
+  </nb-card-body>
+</nb-card>

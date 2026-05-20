@@ -1,0 +1,157 @@
+::ng-deep {
+  nb-card,
+  nb-card-header,
+  nb-card-body,
+  .card-body,
+  .report-filter,
+  .form-group {
+    overflow: visible !important;
+  }
+
+  .cdk-overlay-container {
+    z-index: 10000 !important;
+  }
+
+  nb-datepicker-container {
+    z-index: 10001 !important;
+  }
+}
+
+.header-btn {
+  background: #2d8ac7 !important;
+  color: white !important;
+  float: right;
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .header-btn {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+  }
+  .search-button {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+    margin-left: 0px;
+  }
+
+
+  .reset-button {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+
+  }
+
+}
+
+.search-button {
+  background-color: white;
+  color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+  padding: 5px 15px 5px 15px;
+  margin-right: 5px;
+  font-size: small;
+  margin-top: 6px;
+}
+
+.search-button:hover {
+  color: white;
+  background-color: #1c8a37;
+  border: 2px solid #1c8a37;
+  transition-duration: 0.2s;
+}
+
+.search-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+
+.reset-button {
+  background-color: white;
+  color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+  padding: 5px 15px 5px 15px;
+  margin-right: 5px;
+  font-size: small;
+  margin-top: 6px;
+}
+
+.reset-button:hover {
+  color: white;
+  background-color: #f77605;
+  border: 2px solid #f77605;
+  transition-duration: 0.2s;
+}
+
+.reset-button:disabled {
+  background-color: white;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  transition-duration: 0.2s;
+}
+.report-select {
+  max-width: 100% !important;
+  width: 100%;
+}
+.file-btn{
+  float: right;
+}
+
+.responsive-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.smart-table-container,
+.holiday-calendar-container {
+  flex: 1 1 100%;
+}
+
+/* Default order for desktop */
+.holiday-calendar-container {
+  order: 2;
+}
+
+.smart-table-container {
+  order: 1;
+}
+
+.holidayHeaderMob{
+  display: none;
+}
+
+.holidayHeader{
+  display: block;
+}
+
+
+
+@media screen and (min-width: 768px) and (max-width: 932px) {
+  .search-button {
+    margin-left: 50px;
+  }
+
+}
+@media screen and (min-width: 210px) and (max-width: 600px) {
+  .holidayHeader{
+    display: none;
+  }
+
+  .holidayHeaderMob{
+    display: block;
+  }
+
+  .holiday-calendar-container {
+    order: 1;
+  }
+
+  .smart-table-container {
+    order: 2;
+  }
+}

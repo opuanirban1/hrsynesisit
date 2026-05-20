@@ -1,0 +1,117 @@
+<div class="row">
+  <form [formGroup]="hrOfficialForm" (ngSubmit)="onSubmit()" #hrForm="ngForm">
+    <div class="col-lg-12">
+      <nb-card>
+        <nb-card-body>
+          <div class="row">
+            <!--            <div class="col-sm-6">-->
+            <!--              <div class="form-group">-->
+            <!--                <label for="inputWebsite" class="label">Salary Unit <span style="color: red;">*</span></label>-->
+            <!--                <nb-select fullWidth formControlName="salaryUnit" placeholder="Select Salary Unit" required>-->
+            <!--                  <nb-option value="Unit A">Unit A</nb-option>-->
+            <!--                  <nb-option value="Unit B">Unit B</nb-option>-->
+            <!--                  <nb-option value="Unit C">Unit C</nb-option>-->
+            <!--                </nb-select>-->
+            <!--              </div>-->
+            <!--            </div>-->
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Salary Configuration <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="salaryConfiguration" placeholder="Select Salary Configuration"
+                           required>
+                  <nb-option *ngFor="let item of configLIst" value="{{item.id}}">{{item.configName}}</nb-option>
+
+                </nb-select>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Gross Salary <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="grossSalary" placeholder="Gross Salary"
+                       (keyup)="onGrossSalaryChange($event)" required>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Basic Salary</label>
+                <input type="text" nbInput fullWidth formControlName="basicSalary" readonly placeholder="Basic Salary">
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">SBU <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="sbu" placeholder="Select Strategic business unit" required>
+                  <nb-option *ngFor="let item of sbuList" value="{{item.id}}">{{item.unitName}}</nb-option>
+
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Service Status <span style="color: red;">*</span></label>
+                <nb-select fullWidth formControlName="serviceStatus" placeholder="Select Service Status"
+                           (selectedChange)="onStatusSelect($event)" required>
+                  <nb-option value="Active">Active</nb-option>
+                  <nb-option value="Inactive">Inactive</nb-option>
+                </nb-select>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Permanent Date</label>
+                <input nbInput fullWidth placeholder="Select Permanent Date" [nbDatepicker]="permanentDatepicker"
+                       formControlName="permanentDate">
+                <nb-datepicker #permanentDatepicker></nb-datepicker>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">In Time <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="inTime" placeholder="In Time" required>
+                <span class="label">format should be HH:mm:ss </span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Out Time <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="outTime" placeholder="Out Time" required>
+                <span class="label">format should be HH:mm:ss </span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Departure Date</label>
+                <input nbInput fullWidth placeholder="Select Departure Date" [nbDatepicker]="departureDatepicker"
+                       formControlName="departureDate">
+                <nb-datepicker #departureDatepicker></nb-datepicker>
+              </div>
+            </div>
+
+
+          </div>
+          <div class="row submit-button">
+            <button type="submit" nbButton [disabled]="hrForm.invalid">Submit</button>
+          </div>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </form>
+</div>
+
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card class="hr-table">
+      <nb-card-header class="info-header">
+        HR Information
+      </nb-card-header>
+      <ng2-smart-table
+        class="smart-table"
+        [settings]="settings"
+        [source]="source">
+      </ng2-smart-table>
+    </nb-card>
+  </div>
+</div>

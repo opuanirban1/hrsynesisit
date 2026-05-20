@@ -1,0 +1,349 @@
+<form [formGroup]="nomineeInformationFrom">
+  <nb-card>
+    <nb-card-body>
+      <!-- Checkboxes at top -->
+      <div class="row input-container">
+        <div class="col-md-3" style="margin-top: 10px;">
+          <input type="checkbox" formControlName="isNominee"
+                 [ngClass]="[isThisChange('isNominee')?'red-solid-border':'']">
+          Nominee
+        </div>
+        <div class="col-md-3" style="margin-top: 10px;">
+          <input type="checkbox" formControlName="isSynesisEmployee"
+                 [ngClass]="[isThisChange('isSynesisEmployee')?'red-solid-border':'']">
+          Working in Synesis IT PLC
+        </div>
+      </div>
+
+      <!-- Always show Name and Relation -->
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Name</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="nomineeName"
+                 [ngClass]="[isThisChange('nomineeName')?'red-solid-border':'']"
+                 placeholder="Enter name">
+          <div class="alert-message"
+               *ngIf="nomineeInformationFrom.controls['nomineeName']?.invalid && nomineeInformationFrom.controls['nomineeName']?.touched">
+            <p class="alert-message"
+               [hidden]="!nomineeInformationFrom.controls['nomineeName'].errors['required']">
+              Name is required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Relation</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="relationWithNominee" placeholder="Select Relation" required
+                     [ngClass]="[isThisChange('relationWithNominee')?'red-solid-border':'']">
+            <nb-option *ngFor="let option of relationTypes" [value]="option">{{option}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="nomineeInformationFrom.controls['relationWithNominee']?.invalid && nomineeInformationFrom.controls['relationWithNominee']?.touched">
+            <p class="alert-message"
+               [hidden]="!nomineeInformationFrom.controls['relationWithNominee'].errors['required']">
+              Relation is required!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Show these fields only when NOT Synesis Employee -->
+      <div *ngIf="!nomineeInformationFrom.get('isSynesisEmployee')?.value">
+        <div class="row input-container">
+          <div class="col-md-6">
+            <label>Phone Number</label>
+            <span class="text-danger" *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value !== 'Child'">*</span>
+            <input class="form-control" formControlName="nomineePhoneNumber"
+                   [ngClass]="[isThisChange('nomineePhoneNumber')?'red-solid-border':'']"
+                   placeholder="Enter phone number">
+            <div class="alert-message"
+                 *ngIf="nomineeInformationFrom.controls['nomineePhoneNumber']?.invalid && nomineeInformationFrom.controls['nomineePhoneNumber']?.touched">
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['nomineePhoneNumber'].errors['required']">
+                Contact Number is required!
+              </p>
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['nomineePhoneNumber'].errors['maxlength']">
+                Maximum length
+                is {{nomineeInformationFrom.controls['nomineePhoneNumber'].errors['maxlength']?.requiredLength}}
+              </p>
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['nomineePhoneNumber'].errors['pattern']">
+                Invalid Contact Number.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label>Date Of Birth</label>
+            <span class="text-danger">*</span>
+            <input nbInput fullWidth placeholder="Date Of Birth" [nbDatepicker]="dateOfBarthDatepicker"
+                   [ngClass]="[isThisChange('birthDate')?'red-solid-border':'']"
+                   formControlName="birthDate" required>
+            <nb-datepicker #dateOfBarthDatepicker [max]="maxBirthDate"></nb-datepicker>
+            <div class="alert-message"
+                 *ngIf="nomineeInformationFrom.controls['birthDate']?.invalid && nomineeInformationFrom.controls['birthDate']?.touched">
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['birthDate'].errors['required']">
+                Birth Date is required!
+              </p>
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['birthDate'].errors['futureDate']">
+                Birth date cannot be in the future!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row input-container">
+          <div class="col-md-6">
+            <label>Nid Number</label>
+            <span class="text-danger" *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value !== 'Child'">*</span>
+            <input class="form-control" formControlName="nomineeNidNumber"
+                   [ngClass]="[isThisChange('nomineeNidNumber')?'red-solid-border':'']"
+                   placeholder="Enter Nid Number">
+            <div class="alert-message"
+                 *ngIf="nomineeInformationFrom.controls['nomineeNidNumber']?.invalid && nomineeInformationFrom.controls['nomineeNidNumber']?.touched">
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['nomineeNidNumber'].errors['required']">
+                Nid number is required!
+              </p>
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['nomineeNidNumber']?.errors['maxlength']">
+                Maximum length
+                is {{nomineeInformationFrom.controls['nomineeNidNumber'].errors['maxlength']?.requiredLength}}
+              </p>
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['nomineeNidNumber']?.errors['minlength']">
+                Minimum length
+                is {{nomineeInformationFrom.controls['nomineeNidNumber'].errors['minlength']?.requiredLength}}
+              </p>
+            </div>
+          </div>
+
+          <!-- Gender: manual for Child/Cousin/Other, auto-display for others -->
+          <div class="col-md-6" *ngIf="isGenderManual(nomineeInformationFrom.get('relationWithNominee')?.value)">
+            <label>Gender</label>
+            <span class="text-danger">*</span>
+            <nb-select fullWidth formControlName="gender" placeholder="Select Gender" required
+                       [ngClass]="[isThisChange('gender')?'red-solid-border':'']">
+              <nb-option value="Male">Male</nb-option>
+              <nb-option value="Female">Female</nb-option>
+            </nb-select>
+          </div>
+
+
+          <div class="col-md-6" *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value === 'Spouse'">
+            <label>Occupation</label>
+            <span class="text-danger">*</span>
+            <input class="form-control" formControlName="occupation"
+                   [ngClass]="[isThisChange('occupation')?'red-solid-border':'']"
+                   placeholder="Enter Occupation">
+          </div>
+
+          <!-- Default field when no relation is selected -->
+          <div class="col-md-6" *ngIf="!nomineeInformationFrom.get('relationWithNominee')?.value">
+            <!-- Empty placeholder to maintain layout -->
+            <label>&nbsp;</label>
+            <div style="height: 40px;"></div>
+          </div>
+        </div>
+
+        <!-- Spouse: Gender dropdown when employee gender not available -->
+        <div class="row input-container" *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value === 'Spouse' && isSpouseWithoutEmployeeGender('Spouse')">
+          <div class="col-md-6">
+            <label>Gender</label>
+            <span class="text-danger">*</span>
+            <nb-select fullWidth formControlName="gender" placeholder="Select Gender (employee gender not found)" required
+                       [ngClass]="[isThisChange('gender')?'red-solid-border':'']">
+              <nb-option value="Male">Male</nb-option>
+              <nb-option value="Female">Female</nb-option>
+            </nb-select>
+          </div>
+        </div>
+
+        <!-- Academic Qualification row - shown for both Child and Spouse -->
+        <div class="row input-container" *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value === 'Child' || nomineeInformationFrom.get('relationWithNominee')?.value === 'Spouse'">
+          <div class="col-md-6">
+            <label>Academic Qualification</label>
+            <!-- Show required asterisk only for Spouse -->
+            <span class="text-danger" *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value === 'Spouse'">*</span>
+            <input class="form-control" formControlName="academicQualification"
+                   [ngClass]="[isThisChange('academicQualification')?'red-solid-border':'']"
+                   placeholder="Enter Academic Qualification">
+            <!-- Show validation message only for Spouse -->
+            <div class="alert-message"
+                 *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value === 'Spouse' && nomineeInformationFrom.controls['academicQualification']?.invalid && nomineeInformationFrom.controls['academicQualification']?.touched">
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['academicQualification'].errors['required']">
+                Academic Qualification is required!
+              </p>
+            </div>
+          </div>
+
+          <!-- Second column for Spouse only -->
+          <div class="col-md-6" *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value === 'Spouse'">
+            <label>Blood Group</label>
+            <span class="text-danger">*</span>
+            <nb-select fullWidth formControlName="bloodGroup" placeholder="Select Blood Group" required
+                       [ngClass]="[isThisChange('bloodGroup')?'red-solid-border':'']">
+              <nb-option *ngFor="let option of bloodTypes" [value]="option">{{option}}</nb-option>
+            </nb-select>
+          </div>
+
+          <!-- Blood Group for Child -->
+          <div class="col-md-6" *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value === 'Child'">
+            <label>Blood Group</label>
+            <span class="text-danger">*</span>
+            <nb-select fullWidth formControlName="bloodGroup" placeholder="Select Blood Group" required
+                       [ngClass]="[isThisChange('bloodGroup')?'red-solid-border':'']">
+              <nb-option *ngFor="let option of bloodTypes" [value]="option">{{option}}</nb-option>
+            </nb-select>
+          </div>
+        </div>
+
+        <!-- Address fields - hide for Child and Spouse relations -->
+        <div class="row input-container"
+             *ngIf="nomineeInformationFrom.get('relationWithNominee')?.value !== 'Child' &&
+                    nomineeInformationFrom.get('relationWithNominee')?.value !== 'Spouse'">
+          <div class="col-md-6">
+            <label>Present Address</label>
+            <input class="form-control" formControlName="presentAddress"
+                   [ngClass]="[isThisChange('presentAddress')?'red-solid-border':'']"
+                   placeholder="Enter Present Address">
+          </div>
+          <div class="col-md-6">
+            <label>Permanent Address</label>
+            <span class="text-danger">*</span>
+            <textarea class="form-control" formControlName="permanentAddress"
+                      [ngClass]="[isThisChange('permanentAddress')?'red-solid-border':'']"
+                      placeholder="Enter Permanent Address" required type="text"></textarea>
+            <div class="alert-message"
+                 *ngIf="nomineeInformationFrom.controls['permanentAddress']?.invalid && nomineeInformationFrom.controls['permanentAddress']?.touched">
+              <p class="alert-message"
+                 [hidden]="!nomineeInformationFrom.controls['permanentAddress'].errors['required']">
+                Permanent Address is required!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Show these fields only when IS Synesis Employee -->
+      <div class="row input-container" *ngIf="nomineeInformationFrom.get('isSynesisEmployee')?.value">
+        <div class="col-md-6">
+          <label>Designation</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="designation"
+                 [ngClass]="[isThisChange('designation')?'red-solid-border':'']"
+                 placeholder="Enter Designation">
+          <div class="alert-message"
+               *ngIf="nomineeInformationFrom.controls['designation']?.invalid && nomineeInformationFrom.controls['designation']?.touched">
+            <p class="alert-message"
+               [hidden]="!nomineeInformationFrom.controls['designation'].errors['required']">
+              Designation is required!
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label>Department</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="department"
+                 [ngClass]="[isThisChange('department')?'red-solid-border':'']"
+                 placeholder="Enter Department">
+          <div class="alert-message"
+               *ngIf="nomineeInformationFrom.controls['department']?.invalid && nomineeInformationFrom.controls['department']?.touched">
+            <p class="alert-message"
+               [hidden]="!nomineeInformationFrom.controls['department'].errors['required']">
+              Department is required!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add button at bottom -->
+      <div class="row input-container">
+        <div class="col-md-12" style="text-align: right;">
+          <button class="btn-add"
+                  [disabled]="!nomineeInformationFrom.valid ||
+                             (nomineeInformationFrom.get('relationWithNominee')?.value === 'Child' &&
+                              (!nomineeInformationFrom.get('nomineeName')?.value ||
+                               !nomineeInformationFrom.get('gender')?.value ||
+                               !nomineeInformationFrom.get('bloodGroup')?.value)) ||
+                             (nomineeInformationFrom.get('isSynesisEmployee')?.value )"
+                  type="submit"
+                  (click)="add()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            ADD
+          </button>
+        </div>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</form>
+
+<!-- Regular Nominees Table -->
+<div class="row input-container">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header class="info-header">
+        Family And Nominee Information
+      </nb-card-header>
+      <div class="table-responsive">
+        <ng2-smart-table
+          class="smart-table"
+          [settings]="regularNomineeSettings"
+          [source]="regularNomineeSource"
+          (deleteConfirm)="onDeleteConfirm($event)">
+        </ng2-smart-table>
+      </div>
+    </nb-card>
+  </div>
+</div>
+
+<!-- Synesis Employee Table -->
+<div class="row input-container" *ngIf="hasSynesisEmployees()">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header class="info-header">
+        Synesis IT PLC Relative Information
+      </nb-card-header>
+      <div class="table-responsive">
+        <ng2-smart-table
+          class="smart-table"
+          [settings]="synesisEmployeeSettings"
+          [source]="synesisEmployeeSource"
+          (deleteConfirm)="onDeleteConfirm($event)">
+        </ng2-smart-table>
+      </div>
+    </nb-card>
+  </div>
+</div>
+
+<div class="row input-container" *ngIf="nomineeList?.length!==0">
+  <div class="col-md-12" *ngIf="userRole === 'EMPLOYEE'|| isAdmin">
+    <button class="save" type="submit" [disabled]="changeLength===0"
+            (click)="onSubmit()">
+      <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+      Save & Continue
+    </button>
+  </div>
+  <div class="col-md-12"
+       *ngIf="status !== STATUS.APPROVED && (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')&& !isAdmin">
+    <button class="btn btn-verify" *ngIf="status === STATUS.PENDING && approvalPermission.includes('VERIFY')"
+            type="submit"
+            (click)="approveNomineeInformation()">
+      <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+      Verify
+    </button>
+    <p *ngIf="(status===STATUS.VERIFY || status===STATUS.APPROVED)&& (approvalPermission.includes('VERIFY') || approvalPermission.includes('APPROVE'))"
+       class="p-style"> Nominee information is already {{getStatusPastTense()}}</p>
+    <button class="btn btn-verify" *ngIf="status === STATUS.VERIFY && approvalPermission.includes('APPROVE')"
+            type="submit"
+            (click)="approveNomineeInformation()">
+      <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+      Approve
+    </button>
+  </div>
+</div>

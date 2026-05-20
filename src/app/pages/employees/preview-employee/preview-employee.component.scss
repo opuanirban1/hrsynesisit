@@ -1,0 +1,102 @@
+body {
+  font-family: Arial, sans-serif;
+}
+.container {
+  width: 90%;
+  margin: auto;
+  padding: 5px;
+  border: 1px solid #000;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  table-layout: fixed;
+}
+td, th {
+  padding: 5px;
+  border: 1px solid #000;
+  vertical-align: middle;
+  font-weight: bold;
+
+}
+.header td {
+  font-weight: bold;
+}
+.section-title {
+  font-weight: bold;
+  text-align: left;
+  background-color: #e4e4e4;
+}
+.section-img{
+  text-align: center;
+  vertical-align: middle;
+  padding: 0;
+}
+.signature-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.signature-table td {
+  // text-align: start;
+  width: 33.33%;
+  vertical-align: top;
+  border: 1px solid #ccc;
+  margin-bottom: 1px;
+}
+.signature-table th {
+  vertical-align: top;
+  padding: 4px ;
+
+}
+.signature-table td p {
+  border: none;
+  border-bottom: 1px solid #000;
+  width: 100%;
+  height: 10%;
+  text-align: center;
+  margin-top:5px;
+
+}
+.download-btn {
+  text-align: right;
+  margin-bottom: 10px !important;
+  margin-right: 95px !important;
+}
+
+.pp-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid #000;
+  padding: 0;
+}
+.signature-img {
+  width: 150px;
+  height: auto;
+  object-fit: cover;
+  text-align: center !important;
+  margin-left: 10px;
+  padding-top: 10px;
+}
+
+.signature-placeholder {
+  width: 100px;
+  height: 50px;
+  background-color: transparent;
+}
+
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .pp-image {
+    float: none;
+    margin-top: 5px;
+    width: 99%;
+    height: 99%;
+  }
+  .nb-theme-default [nbInput].size-medium:not(.input-full-width) {
+    max-width: 0rem!important;
+  }
+}

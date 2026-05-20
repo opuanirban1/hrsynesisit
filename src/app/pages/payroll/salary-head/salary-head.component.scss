@@ -1,0 +1,12 @@
+.reset-btn {
+  float: right;
+  font-weight: 500;
+  background: red;
+}
+@media screen and (min-width: 299px) and (max-width: 576px) {
+
+  .reset-btn {
+    width: 100%;
+    float: left;
+  }
+}

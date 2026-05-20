@@ -1,0 +1,153 @@
+<div class="row">
+  <div class="col-md-12">
+    <nb-card class="card">
+      <nb-card-header class="card-title d-flex justify-content-between align-items-center">
+        <div>
+          Call Center Attendance Land
+        </div>
+        <div>
+          <button nbButton status="success" (click)="downloadExcel()">
+            Download Excel
+          </button>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="row mb-4">
+          <div class="col-md-2">
+            <input
+              nbInput
+              placeholder="CC User ID"
+              [(ngModel)]="ccUserId"
+              type="number"
+              class="form-control">
+          </div>
+          <div class="col-md-2">
+            <input
+              nbInput
+              placeholder="User Unique ID"
+              [(ngModel)]="userUniqueId"
+              type="text"
+              class="form-control">
+          </div>
+          <div class="col-md-2">
+            <input
+              nbInput
+              placeholder="From Date"
+              [nbDatepicker]="fromDatepicker"
+              [(ngModel)]="fromDate"
+              class="form-control">
+            <nb-datepicker #fromDatepicker></nb-datepicker>
+          </div>
+          <div class="col-md-2">
+            <input
+              nbInput
+              placeholder="To Date"
+              [nbDatepicker]="toDatepicker"
+              [(ngModel)]="toDate"
+              class="form-control">
+            <nb-datepicker #toDatepicker></nb-datepicker>
+          </div>
+
+          <div class="col-md-2">
+            <button nbButton status="primary" (click)="applySearchConfig()">
+              Search
+            </button>
+          </div>
+        </div>
+        <ng2-smart-table [settings]="settings" [source]="source">
+        </ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+
+<!-- Bootstrap Modal for Attendance Details -->
+<div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpenForDetails, 'fade': true}"
+     [style.display]="isModalOpenForDetails ? 'block' : 'none'" (click)="closeDetailsModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-content" style="border-radius: 16px!important;">
+      <div class="modal-header">
+        <h6 class="modal-title">Land Call Center Attendance Details</h6>
+        <button type="button" class="close" (click)="closeDetailsModal()">
+          <span>&times;</span>
+        </button>
+      </div>
+      <hr class="hrLine">
+      <div class="modal-body">
+        <div class="row modalBodyAreaa">
+          <div class="col-sm-12">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>User Name</th>
+                  <th>Date</th>
+                  <th>In Time</th>
+                  <th>Out Time</th>
+                  <th>Duration</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of detailsData; let i = index">
+                  <td>{{ item.userName }}</td>
+                  <td>{{ item.attDate }}</td>
+                  <td>
+                    <input 
+                      *ngIf="item.isEditing; else showInTime"
+                      type="time" 
+                      class="form-control time-input"
+                      [(ngModel)]="item.inTime"
+                      [value]="item.inTime">
+                    <ng-template #showInTime>{{ item.inTime }}</ng-template>
+                  </td>
+                  <td>
+                    <input 
+                      *ngIf="item.isEditing; else showOutTime"
+                      type="time" 
+                      class="form-control time-input"
+                      [(ngModel)]="item.outTime"
+                      [value]="item.outTime">
+                    <ng-template #showOutTime>{{ item.outTime }}</ng-template>
+                  </td>
+                  <td class="duration-cell">
+                    {{ calculateDuration(item.inTime, item.outTime) }}
+                  </td>
+                  <td>
+                    <button 
+                      *ngIf="!item.isEditing; else saveCancel"
+                      type="button" 
+                      class="btn btn-primary btn-sm"
+                      (click)="editAttendance(item, i)">
+                      Edit
+                    </button>
+                    <ng-template #saveCancel>
+                      <button 
+                        type="button" 
+                        class="btn btn-success btn-sm me-1"
+                        (click)="saveAttendance(item, i)"
+                        [disabled]="isSaving">
+                        {{ isSaving ? 'Saving...' : 'Save' }}
+                      </button>
+                      <button 
+                        type="button" 
+                        class="btn btn-secondary btn-sm"
+                        (click)="cancelEdit(item, i)">
+                        Cancel
+                      </button>
+                    </ng-template>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <hr class="hrLine2">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="closeDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

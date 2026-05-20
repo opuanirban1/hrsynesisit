@@ -1,0 +1,20 @@
+<table style="margin-top: 20px" class="table table-bordered table-hover">
+  <thead>
+  <th scope="col">Salary Configuration</th>
+  <th scope="col">Percentage</th>
+  <th scope="col">Fixed</th>
+  <th scope="col">Strategic Business Unit</th>
+  </thead>
+  <tbody>
+  <tr *ngFor="let item of configList">
+    <td>{{item.configName}}</td>
+    <td>
+      <div *ngFor="let animal of item.basicList">{{ animal }}</div>
+    </td>
+    <td>
+      <div *ngFor="let animal of item.fixedList">{{ animal }}</div>
+    </td>
+    <td>{{item.sbu}}</td>
+  </tr>
+  </tbody>
+</table>

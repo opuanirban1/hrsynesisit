@@ -1,0 +1,223 @@
+<form [formGroup]="experienceInformationFrom">
+  <nb-card>
+    <nb-card-body>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Organization Name</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="organizationName"
+                 [ngClass]="[isThisChange('organizationName')?'red-solid-border':'']"
+                 placeholder="Enter Organization Name">
+          <div class="alert-message"
+               *ngIf="experienceInformationFrom.controls['organizationName']?.invalid && experienceInformationFrom.controls['organizationName']?.touched">
+            <p class="alert-message"
+               [hidden]="!experienceInformationFrom.controls['organizationName'].errors['required']">
+              Organization Name is
+              required!
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label>Department</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="department"
+                 [ngClass]="[isThisChange('department')?'red-solid-border':'']"
+                 placeholder="Enter Department " required>
+          <div class="alert-message"
+               *ngIf="experienceInformationFrom.controls['department']?.invalid && experienceInformationFrom.controls['department']?.touched">
+            <p class="alert-message"
+               [hidden]="!experienceInformationFrom.controls['department'].errors['required']">
+              Department is
+              required!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Designation</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="designation"
+                 [ngClass]="[isThisChange('designation')?'red-solid-border':'']"
+                 placeholder="Enter Designation" required>
+          <div class="alert-message"
+               *ngIf="experienceInformationFrom.controls['designation']?.invalid && experienceInformationFrom.controls['designation']?.touched">
+            <p class="alert-message"
+               [hidden]="!experienceInformationFrom.controls['designation'].errors['required']">
+              Designation is
+              required!
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label>Office Address</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="address"
+                 [ngClass]="[isThisChange('address')?'red-solid-border':'']"
+                 placeholder="Enter Office Address">
+          <div class="alert-message"
+               *ngIf="experienceInformationFrom.controls['address']?.invalid && experienceInformationFrom.controls['address']?.touched">
+            <p class="alert-message"
+               [hidden]="!experienceInformationFrom.controls['address'].errors['required']">
+              Office Address is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Total Duration</label>
+          <input class="form-control" formControlName="totalDuration" readonly
+                 [ngClass]="[isThisChange('totalDuration')?'red-solid-border':'']"
+                 placeholder="Enter Total Duration">
+          <div class="alert-message"
+               *ngIf="experienceInformationFrom.controls['totalDuration']?.invalid && experienceInformationFrom.controls['totalDuration']?.touched">
+            <p class="alert-message"
+               [hidden]="!experienceInformationFrom.controls['totalDuration'].errors['required']">
+              Total Duration Date is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6" style="margin-top: 10px;">
+          <label> </label>
+          <input fullWidth type="checkbox" formControlName="isCurrent"
+                 [ngClass]="[isThisChange('isCurrent')?'red-solid-border':'']"> Is Currently working
+
+          <!--          [disabled]="!nomineeInformationFrom.valid"-->
+
+        </div>
+
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Date Of Joining</label>
+          <span class="text-danger">*</span>
+          <input nbInput fullWidth placeholder="Date Of Joining" [nbDatepicker]="dateOfJoiningDatepicker"
+                 [ngClass]="[isThisChange('joiningDate')?'red-solid-border':'']"
+                 formControlName="joiningDate" required>
+          <nb-datepicker #dateOfJoiningDatepicker
+                         [max]="experienceInformationFrom.value.departureDate"></nb-datepicker>
+          <div class="alert-message"
+               *ngIf="experienceInformationFrom.controls['joiningDate']?.invalid && experienceInformationFrom.controls['joiningDate']?.touched">
+            <p class="alert-message"
+               [hidden]="!experienceInformationFrom.controls['joiningDate'].errors['required']">
+              Joining Date is
+              required!
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label>Responsibilities</label>
+          <span class="text-danger">*</span>
+          <textarea class="form-control" formControlName="responsibilities"
+                    [ngClass]="[isThisChange('responsibilities')?'red-solid-border':'']"
+                    placeholder="Enter Responsibilities" required type="text"></textarea>
+          <div class="alert-message"
+               *ngIf="experienceInformationFrom.controls['responsibilities']?.invalid && experienceInformationFrom.controls['responsibilities']?.touched">
+            <p class="alert-message"
+               [hidden]="!experienceInformationFrom.controls['responsibilities'].errors['required']">
+              Responsibilities is
+              required!
+            </p>
+          </div>
+        </div>
+
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6" *ngIf="!experienceInformationFrom.value.isCurrent">
+          <label>Date Of Departure</label>
+          <span class="text-danger">*</span>
+          <input nbInput fullWidth placeholder="Date Of Departure" [nbDatepicker]="dateOfDepartureDatepicker"
+                 [ngClass]="[isThisChange('departureDate')?'red-solid-border':'']"
+                 formControlName="departureDate">
+          <nb-datepicker #dateOfDepartureDatepicker [max]="maxDate"
+                         [min]="experienceInformationFrom.value.joiningDate"></nb-datepicker>
+          <div class="alert-message"
+               *ngIf="experienceInformationFrom.controls['departureDate']?.invalid && experienceInformationFrom.controls['departureDate']?.touched">
+            <p class="alert-message"
+               [hidden]="!experienceInformationFrom.controls['departureDate'].errors['required']">
+              Departure Date is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6" *ngIf="!experienceInformationFrom.value.isCurrent" style="margin-top: 10px;">
+          <button class="btn-add" [disabled]="!experienceInformationFrom.valid"
+                  type="submit" (click)="add()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            ADD
+          </button>
+
+        </div>
+        <div *ngIf="experienceInformationFrom.value.isCurrent" class="col-md-12" style="margin-top: 10px;">
+          <button class="btn-add" [disabled]="!experienceInformationFrom.valid"
+                  type="submit" (click)="add()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            ADD
+          </button>
+
+        </div>
+      </div>
+
+    </nb-card-body>
+  </nb-card>
+</form>
+<div class="row input-container">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header class="info-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <span>Experience Information</span>
+          <span class="total-experience" *ngIf="totalExperience">{{totalExperience}}</span>
+        </div>
+      </nb-card-header>
+      <ng2-smart-table
+        class="smart-table"
+        [settings]="settings"
+        [source]="source"
+
+        (deleteConfirm)="onDeleteConfirm($event)">
+        >
+<!--        (userRowSelect)="onRowSelect($event)"-->
+      </ng2-smart-table>
+      <div class="row input-container" *ngIf="experienceList.length!==0">
+
+        <div class="col-md-12" *ngIf="userRole === 'EMPLOYEE'|| isAdmin">
+          <button class="save" type="submit" [disabled]="changeLength===0"
+                  (click)="onSubmit()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Save & Continue
+          </button>
+        </div>
+        <div class="col-md-12"
+             *ngIf="status !== STATUS.APPROVED && (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')&& !isAdmin">
+          <button class="btn btn-verify" *ngIf="status === STATUS.PENDING && approvalPermission.includes('VERIFY')"
+                  type="submit"
+                  (click)="approveExperienceInformation()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Verify
+          </button>
+          <p *ngIf="(status===STATUS.VERIFY || status===STATUS.APPROVED)&& (approvalPermission.includes('VERIFY') || approvalPermission.includes('APPROVE'))"
+             class="p-style"> Experience information is already {{getStatusPastTense()}}</p>
+          <button class="btn btn-verify" *ngIf="status === STATUS.VERIFY && approvalPermission.includes('APPROVE')"
+                  type="submit"
+                  (click)="approveExperienceInformation()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Approve
+          </button>
+        </div>
+
+      </div>
+    </nb-card>
+  </div>
+</div>

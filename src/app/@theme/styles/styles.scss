@@ -1,0 +1,159 @@
+// themes - our custom or/and out of the box themes
+@import 'themes';
+
+// framework component themes (styles tied to theme variables)
+@import '~@nebular/theme/styles/globals';
+@import '~@nebular/auth/styles/globals';
+
+@import '~bootstrap/scss/functions';
+@import '~bootstrap/scss/variables';
+@import '~bootstrap/scss/mixins';
+@import '~bootstrap/scss/grid';
+
+// loading progress bar theme
+@import './pace.theme';
+
+@import './layout';
+@import './overrides';
+
+// install the framework and custom global styles
+@include nb-install() {
+  // framework global styles
+  @include nb-theme-global();
+  @include nb-auth-global();
+
+  @include ngx-layout();
+  // loading progress bar
+  @include ngx-pace-theme();
+
+  @include nb-overrides();
+};
+
+nb-auth-block{
+  max-width: inherit!important;
+}
+.canvasjs-chart-credit
+{
+  display: none !important;
+}
+nb-auth {
+  nb-layout-column{
+    // background: linear-gradient(45deg, #EEEEEE, #FAF8F9, #FFFFFF);
+    background: #EEEEEE;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  nb-card {
+    background: #6190E8;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to top, #dbe6fa, #ebf0f8);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to top, #dbe6fa, #ebf0f8); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+  }
+  nb-card-header{
+    display: none;
+  }
+
+  ngx-login {
+    .shape-rectangle {
+      border-radius: 3rem!important;
+    }
+  }
+
+  ngx-register {
+    .shape-rectangle {
+      border-radius: 3rem!important;
+    }
+  }
+}
+$base-font-size: 0.9300rem;
+
+html {
+  font-size: $base-font-size;
+}
+
+body {
+  font-size: $base-font-size;
+}
+.nb-theme-default nb-menu .menu-item a{
+  font-size: .90rem;
+}
+.nb-theme-default nb-layout .layout {
+  background-color: #EFF7F8;
+}
+//nb-table.title {
+//  font-size: $base-font-size;
+//}
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .nb-theme-default [nbInput].size-medium:not(.input-full-width) {
+    max-width: 100%!important;
+  }
+}
+@media screen and (min-width: 1200px) and (max-width: 1500px){
+  html {
+    font-size: 0.7000rem;
+  }
+
+  body {
+    font-size: 0.7000rem;
+  }
+}
+@media screen and (min-width: 1000px) and (max-width: 1199px){
+  html {
+    font-size: 0.6000rem;
+  }
+
+  body {
+    font-size: 0.6000rem;
+  }
+}
+@media screen and (min-width: 900px) and (max-width: 999px){
+  html {
+    font-size: 0.5000rem;
+  }
+
+  body {
+    font-size: 0.5000rem;
+  }
+}
+@media screen and (min-width: 1501px) and (max-width: 1750px){
+  html {
+    font-size: 0.8000rem;
+  }
+
+  body {
+    font-size: 0.8000rem;
+  }
+
+  .nb-theme-default nb-layout .layout .layout-container nb-sidebar .main-container-fixed, .nb-theme-default nb-layout .layout .layout-container nb-sidebar.fixed {
+    top: 6rem;
+  }
+}
+@media screen and (min-width: 1925px) and (max-width: 2399px){
+  .nb-theme-default nb-layout .layout .layout-container nb-sidebar .main-container-fixed, .nb-theme-default nb-layout .layout .layout-container nb-sidebar.fixed {
+    top: 7.75rem;
+  }
+}
+@media screen and (min-width: 2400px) and (max-width: 7000px){
+  .nb-theme-default nb-layout .layout .layout-container nb-sidebar .main-container-fixed, .nb-theme-default nb-layout .layout .layout-container nb-sidebar.fixed {
+    top: 9.75rem;
+  }
+}
+.nb-theme-default nb-layout .layout .layout-container .content .columns nb-layout-column {
+  padding: 1.25rem 2.25rem 0.75rem;
+}
+
+
+@media (max-width: 400px) {
+  .nb-theme-default nb-layout .layout .layout-container .content .columns nb-layout-column {
+    padding: 1.25rem 1.25rem 0.75rem;
+  }
+}
+
+.nb-theme-default nb-card.size-large {
+  height: unset !important;
+}
+
+.leaflet-bottom {
+  display: none !important;
+}

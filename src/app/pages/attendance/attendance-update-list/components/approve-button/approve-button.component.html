@@ -1,0 +1,28 @@
+<div *ngIf="rowData.isApproved==='pending' && rowData.employeeId !== userId.id" class="row"
+     style="justify-content: center">
+  <button style="margin-right: 4px; border-radius: 50%;" size="small"
+          class="tb-button" nbButton
+          status="success"
+          (click)="approve()">
+    <nb-icon icon="checkmark-outline"></nb-icon>
+  </button>
+  <button style="border-radius: 50%;" size="small" class="tb-button" nbButton status="danger"
+          (click)="reject()">
+    <nb-icon icon="close-outline"></nb-icon>
+  </button>
+</div>
+
+<div *ngIf="rowData.isApproved!=='pending' && rowData.employeeId !== userId.id" class="row" style="justify-content: center">
+  <div *ngIf="rowData.isApproved==='approved'" style="color: #3f4fda">
+    <nb-icon icon="checkmark-outline"></nb-icon>
+  </div>
+
+  <div *ngIf="rowData.isApproved==='rejected'" style="color: #3f4fda">
+    <nb-icon icon="close-outline"></nb-icon>
+  </div>
+</div>
+
+<div *ngIf="rowData.employeeId === userId.id" class="row" style="justify-content: center">
+  {{rowData.isApproved}}
+</div>
+

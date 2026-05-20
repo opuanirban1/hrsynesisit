@@ -1,0 +1,283 @@
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card class="card">
+      <nb-card-header class="card-title">Salary Record</nb-card-header>
+      <nb-card-body>
+        <form [formGroup]="salaryProcessForm">
+
+          <div class="row">
+            <div class="col-sm-3">
+              <div class="form-group">
+                <label for="salaryConfig" class="label">Salary Configuration</label>
+                <input id="salaryConfig" nbInput fullWidth placeholder="Salary Config" formControlName="salaryConfig"
+                       required disabled>
+              </div>
+            </div>
+
+            <div class="col-sm-3">
+              <div class="form-group">
+                <label for="tax" class="label">Tax</label>
+                <input (input)="adjustPayableAmount(-$event.target.value)" type="number" id="tax" nbInput fullWidth
+                       placeholder="Tax" formControlName="tax"
+                       required>
+              </div>
+            </div>
+
+            <div class="col-sm-3">
+              <div class="form-group">
+                <label for="basicSalary" class="label">Gross Salary</label>
+                <input id="grossSalary" nbInput fullWidth placeholder="Gross Salary" formControlName="grossSalary"
+                       required disabled>
+              </div>
+            </div>
+
+            <div class="col-sm-3">
+              <div class="form-group">
+                <label for="payableAmount" class="label">Payable Amount</label>
+                <input id="payableAmount" nbInput fullWidth placeholder="Payable Amount" formControlName="payableAmount"
+                       required disabled>
+              </div>
+            </div>
+
+          </div>
+          <nb-card *ngIf='loanInfo' class="card" style="margin-top: 1%">
+            <nb-card-header>Loan Information</nb-card-header>
+            <nb-card-body>
+              <div class="row">
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label for="loanAmount" class="label">Total Amount</label>
+                    <input id="loanAmount" nbInput fullWidth placeholder="Total Amount"
+                           formControlName="loanAmount"
+                           required disabled>
+                  </div>
+                </div>
+
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label for="loanInstallments" class="label">Installments per month</label>
+                    <input id="loanInstallments" nbInput fullWidth placeholder="No of Installments"
+                           formControlName="loanInstallments"
+                           required disabled>
+                  </div>
+                </div>
+
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label for="loanStartMonth" class="label">Starting Month</label>
+                    <input id="loanStartMonth" nbInput fullWidth placeholder="Starting Month"
+                           formControlName="loanStartMonth"
+                           required disabled>
+                  </div>
+                </div>
+
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label for="loanEndMonth" class="label">Ending Month</label>
+                    <input id="loanEndMonth" nbInput fullWidth placeholder="Ending Month"
+                           formControlName="loanEndMonth"
+                           required disabled>
+                  </div>
+                </div>
+              </div>
+            </nb-card-body>
+          </nb-card>
+          <div style="margin-top: 10px;" class="row">
+            <div class="col-sm-6">
+              <nb-card>
+                <nb-card-header class="card-title">Basic Info</nb-card-header>
+                <nb-card-body>
+
+                  <div class="row">
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="employeeId" class="label">Employee ID</label>
+                        <input id="employeeId" nbInput fullWidth placeholder="Employee ID" formControlName="employeeId"
+                               required disabled>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="month" class="label">Month</label>
+                        <input id="month" nbInput fullWidth placeholder="Month"
+                               formControlName="monthName"
+                               required disabled>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="year" class="label">Year</label>
+                        <input type="number" id="year" nbInput fullWidth placeholder="Year"
+                               formControlName="year"
+                               required disabled>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="employeeName" class="label">Employee Name</label>
+                    <input id="employeeName" nbInput fullWidth placeholder="Employee Name"
+                           formControlName="employeeName"
+                           required disabled>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="designation" class="label">Designation</label>
+                    <input id="designation" nbInput fullWidth placeholder="designation" formControlName="designation"
+                           required disabled>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="department" class="label">Department</label>
+                    <input id="department" nbInput fullWidth placeholder="department" formControlName="department"
+                           required disabled>
+
+                  </div>
+
+                </nb-card-body>
+              </nb-card>
+            </div>
+            <div class="col-sm-6">
+              <nb-card>
+                <nb-card-header class="card-title">Adjust Salary Record</nb-card-header>
+                <nb-card-body>
+
+                  <div class="row">
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="basic" class="label">Basic Salary</label>
+                        <input type="number" id="basic" nbInput fullWidth placeholder="Basic Salary"
+                               formControlName="basicSalary"
+                               required disabled>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="convence" class="label">Convence</label>
+                        <input type="number" id="convence" nbInput fullWidth placeholder="Convence"
+                               formControlName="convence"
+                               required disabled>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="allowance" class="label">Allowance</label>
+                        <input type="number" id="allowance" nbInput fullWidth placeholder="Allowance"
+                               formControlName="allowance"
+                               required disabled>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="houseRent" class="label">House Rent</label>
+                        <input id="houseRent" nbInput fullWidth placeholder="House Rent"
+                               formControlName="houseRent"
+                               required disabled>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="medicalAllowance" class="label">Medical Allowance</label>
+                        <input id="medicalAllowance" nbInput fullWidth placeholder="Medical Allowance"
+                               formControlName="medicalAllowance"
+                               required disabled>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="advanceSalary" class="label">Advance Salary</label>
+                        <input (input)="adjustPayableAmount(-$event.target.value)" type="number" id="advanceSalary"
+                               nbInput fullWidth placeholder="Advance Salary"
+                               formControlName="advanceSalary"
+                               required>
+
+                      </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label for="attendanceBonus" class="label">Attendance Bonus</label>
+                        <input (input)="adjustPayableAmount($event.target.value)" type="number" id="attendanceBonus"
+                               nbInput fullWidth placeholder="Attendance Bonus"
+                               formControlName="attendanceBonus"
+                               required>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="adjust" class="label">Adjust</label>
+                        <input (input)="adjustPayableAmount($event.target.value)" type="number" id="adjust" nbInput
+                               fullWidth placeholder="Adjust"
+                               formControlName="adjust"
+                               required>
+                        <span style="font-size: 0.7rem" class="label">add minus before value for deduction </span>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="penalty" class="label">Penalty</label>
+                        <input (input)="adjustPayableAmount(-$event.target.value)" type="number" id="penalty" nbInput
+                               fullWidth placeholder="Penalty"
+                               formControlName="penalty"
+                               required>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <label for="otherAllowance" class="label">Other Allowance</label>
+                        <input (input)="adjustPayableAmount($event.target.value)" type="number" id="otherAllowance"
+                               nbInput fullWidth placeholder="Other Allowance"
+                               formControlName="otherAllowance"
+                               required>
+                        <span style="font-size: 0.7rem" class="label">add minus before value for deduction </span>
+                      </div>
+                    </div>
+
+
+                  </div>
+
+                </nb-card-body>
+              </nb-card>
+
+            </div>
+          </div>
+
+        </form>
+
+
+      </nb-card-body>
+      <div class="row submit-button-class">
+        <button style="margin-left: 10px" class="col-sm-1" fullWidth nbButton status="info" appearance="outline"
+                (click)="onReset()">
+          <nb-icon
+            icon="flip-2-outline"></nb-icon>
+          Reset
+        </button>
+        <button style="margin-left: 10px" class="col-sm-1" fullWidth nbButton status="success" appearance="outline"
+                (click)="onSubmit()">
+          <nb-icon
+            icon="checkmark-outline"></nb-icon>
+          Update
+        </button>
+      </div>
+    </nb-card>
+  </div>
+</div>

@@ -1,0 +1,224 @@
+<ngx-attendance-leave-new-ui></ngx-attendance-leave-new-ui>
+<div class="container plr-0">
+    
+
+    <div class="col-sm-12 cardCustom mt-20">
+      <div class="d-flex bd-highlight">
+        <div class="p-2 flex-fill bd-highlight availableTxt ">
+          <b>12 Available Leave(s)</b>
+          <p><button (click)="openModal()" class="btn btn-primary btn-primary-two">Request for Leave</button></p>
+        </div>
+        <div class="p-2 flex-fill bd-highlight">
+          <div class="row">
+            <div class="col-sm-12">Available Leave(s) breakdown</div>
+            <div class="col-sm-2">
+              <div class="col-sm-12 boxDiv">
+                <b>Casual</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2">
+              <div class="col-sm-12 boxDiv">
+                <b>Sick</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2">
+              <div class="col-sm-12 boxDiv">
+                <b>Earned</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2">
+              <div class="col-sm-12 boxDiv">
+                <b>Alternative</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2 ">
+              <div class="col-sm-12 boxDiv ligthBGcColor">
+                <b>Paternal</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+            <div class="col-sm-2 ">
+              <div class="col-sm-12 boxDiv ligthBGcColor">
+                <b>Matrimonial</b><br>
+                Balance: 4<br>
+                Spent: 1
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex bd-highlight">
+      <div class="p-2 flex-grow-1 bd-highlight body-Heading mt-10">Leave Taken  <b>5days</b></div>
+        <div class="p-2 bd-highlight">
+          Leave History of
+          <button class="btn btn-link downloadBtn"> 
+             <img src="assets/images/calendar.png"> 2024
+          </button>
+        </div>
+        <div class="p-2 bd-highlight">
+            <button class="btn btn-link downloadBtn">
+               Download Card <img src="assets/images/download-icon.png">
+            </button>
+        </div>
+    </div>
+
+    
+
+    <div class="table-responsive">
+      <table class="table">
+        <tr class="whiteRow">
+          <td class="tableTitleFont">Applicable From</td>
+          <td class="tableTitleFont">Applicable To</td>
+          <td class="tableTitleFont">No of Days</td>
+          <td class="tableTitleFont">Leave Type</td>
+          <td class="tableTitleFont">Remarks</td>
+          <td class="tableTitleFont">Status</td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">1</td>
+          <td class="tableDataFont">Casual</td>
+          <td class="tableDataFont">Family Dependency</td>
+          <td class="tableDataFont"><b class="ligthFontColor">Pending</b></td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">1</td>
+          <td class="tableDataFont">Casual</td>
+          <td class="tableDataFont">Family Dependency</td>
+          <td class="tableDataFont"><b class="rejectedFontColor">Rejected</b></td>
+        </tr>
+        <tr class="whiteRow">
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">2024-09-01</td>
+          <td class="tableDataFont">1</td>
+          <td class="tableDataFont">Casual</td>
+          <td class="tableDataFont">Family Dependency</td>
+          <td class="tableDataFont"><b class="approvedFontColor">Approved</b></td>
+        </tr>
+      </table>
+    </div>
+ </div>
+
+
+ <div class="modal fade" tabindex="-1" [ngClass]="{'show': isModalOpen, 'fade': true}" [style.display]="isModalOpen ? 'block' : 'none'" (click)="closeModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-content">
+              <div class="modal-header">
+                  <h6 class="modal-title">Request for Leave</h6>
+                  <button type="button" class="close" (click)="closeModal()">
+                  <span>&times;</span>
+                  </button>
+              </div>
+              <hr class="hrLine">
+              <div class="modal-body">
+                  <div class="row modalBodyAreaa">
+                      <div class="col-sm-12">
+                          <div class="row">
+                            <div class="col-sm-3">
+                                <div class="d-flex justify-content-between bd-highlight mb-3 boxDiv2" (click)="leaveBox()">
+                                    <div class="p-2 bd-highlight">
+                                        <b>Casual</b><br><br>
+                                        <p>6</p>
+                                    </div>
+                                    <div class="p-2 bd-highlight" *ngIf="casualCheck"> <img src="assets/images/approvalCheck.png" style="width: 16px;"></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="d-flex justify-content-between bd-highlight mb-3 boxDiv2" (click)="sickleaveBox()">
+                                    <div class="p-2 bd-highlight">
+                                        <b>Sick</b><br><br>
+                                        <p>6</p>
+                                    </div>
+                                    <div class="p-2 bd-highlight" *ngIf="sickCheck"> <img src="assets/images/approvalCheck.png" style="width: 16px;"></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="d-flex justify-content-between bd-highlight mb-3 boxDiv2" (click)="earnedleaveBox()">
+                                    <div class="p-2 bd-highlight">
+                                        <b>Earned</b><br><br>
+                                        <p>6</p>
+                                    </div>
+                                    <div class="p-2 bd-highlight" *ngIf="earnedCheck"> <img src="assets/images/approvalCheck.png" style="width: 16px;"></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="d-flex justify-content-between bd-highlight mb-3 boxDiv2" (click)="alternativeleaveBox()">
+                                    <div class="p-2 bd-highlight">
+                                        <b>Alternative</b><br><br>
+                                        <p>6</p>
+                                    </div>
+                                    <div class="p-2 bd-highlight" *ngIf="alternativeCheck"> <img src="assets/images/approvalCheck.png" style="width: 16px;"></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="d-flex justify-content-between bd-highlight mb-3 boxDiv3" (click)="otherLeave()">
+                                    <div>Other Leaves</div>
+                                    <div> <img src="assets/images/VectorDown.png" style="width: 16px;"></div>
+                                </div>
+                                <div class="row" *ngIf="otherleavDescreption">
+                                    <div class="col-sm-4">
+                                        <div class="d-flex justify-content-between bd-highlight mb-3 boxDiv2" (click)="matermonialDiv()">
+                                            <div class="p-2 bd-highlight">
+                                                <b>Matermonial</b><br><br>
+                                                <p>6</p>
+                                            </div>
+                                            <div class="p-2 bd-highlight" *ngIf="matermonialCheck"> <img src="assets/images/approvalCheck.png" style="width: 16px;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="d-flex justify-content-between bd-highlight mb-3 boxDiv2" (click)="paternalDiv()">
+                                            <div class="p-2 bd-highlight">
+                                                <b>Paternal</b><br><br>
+                                                <p>6</p>
+                                            </div>
+                                            <div class="p-2 bd-highlight" *ngIf="paternalCheck"> <img src="assets/images/approvalCheck.png" style="width: 16px;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="d-flex justify-content-between bd-highlight mb-3 boxDiv2" (click)="withoutpayDiv()">
+                                            <div class="p-2 bd-highlight">
+                                                <b>Without Pay</b><br><br>
+                                                <p>6</p>
+                                            </div>
+                                            <div class="p-2 bd-highlight" *ngIf="withoutpayCheck"> <img src="assets/images/approvalCheck.png" style="width: 16px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngIf="dateInputDiv" style="margin-bottom: 20px;">
+                                    <div class="col-sm-12">Select Leave Duration</div>
+                                    <div class="col-sm-6">
+                                        <input type="date" class="form-control">
+                                    </div>
+                                    <div class="col-sm-6">
+                                         <input type="date" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                           
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <hr class="hrLine2 mt-20">
+              <div class="modal-footer mt-20">
+                  <button type="button" class="btn btn-default" (click)="closeModal()">Cancel</button>
+                  <button type="button" class="btn btn-danger  btn-primary-two">Send Request</button>
+              </div>
+          </div>
+      </div>    
+  </div>

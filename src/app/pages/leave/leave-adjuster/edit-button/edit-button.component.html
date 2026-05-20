@@ -1,0 +1,161 @@
+<!-- <button class="btn edit-button" (click)="openModal()">Adjust</button> -->
+<button class="btn edit-button" size="medium"
+ nbButton
+status="adjust"
+(click)="openModal()">
+<!-- <nb-icon icon="adjust-outline"></nb-icon> -->
+<i class="fas fa-sliders-h"></i>
+</button>
+
+<div id="customModal" class="modal" [ngClass]="{'show': isModalOpen}">
+  <div class="modal-content">
+    <span class="close" (click)="closeModal()">&times;</span>
+    <h2>{{employeeName}}</h2> <br>
+
+    <table class="table-responsive-sm text-center">
+      <thead class="font-weight-bold">
+        <tr>
+          <th>Leave Type</th>
+          <th>Balance</th>
+          <th>Spent</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="text-center">
+          <td>Casual Leave</td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('casualLeave', casualLeave)"
+              [(ngModel)]="casualLeave" [disabled]="!isEditing['casualLeave']" />
+          </td>
+          <td>
+            <input class="text-center" type="number" [(ngModel)]="casualLeaveSpend"
+              [disabled]="!isEditing['casualLeaveSpend']" />
+          </td>
+          <td><button class="btn edit-button" (click)="toggleEdit('casualLeave')">Edit</button></td>
+        </tr>
+        <tr>
+          <td>Sick Leave</td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('sickLeave', sickLeave)"
+            [(ngModel)]="sickLeave" [disabled]="!isEditing['sickLeave']" />
+          </td>
+          <td>
+            <input class="text-center" type="number" [(ngModel)]="sickLeaveSpend"
+              [disabled]="!isEditing['sickLeaveSpend']" />
+          </td>
+          <td><button class="btn edit-button" (click)="toggleEdit('sickLeave')">Edit</button></td>
+        </tr>
+        <tr>
+          <td>Earned Leave</td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('earnedLeave', earnedLeave)"
+            [(ngModel)]="earnedLeave" [disabled]="!isEditing['earnedLeave']" />
+          </td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('casualLeave', casualLeave)"
+            [(ngModel)]="earnedLeaveSpend"
+              [disabled]="!isEditing['earnedLeaveSpend']" />
+          </td>
+          <td><button class="btn edit-button" (click)="toggleEdit('earnedLeave')">Edit</button></td>
+        </tr>
+
+        <tr>
+          <td>Paternal Leave</td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('paternalLeave', paternalLeave)"
+            [(ngModel)]="paternalLeave"
+              [disabled]="!isEditing['paternalLeave']" />
+          </td>
+          <td>
+            <input class="text-center" type="number" [(ngModel)]="paternalLeaveSpend"
+              [disabled]="!isEditing['paternalLeaveSpend']" />
+          </td>
+          <td><button class="btn edit-button" (click)="toggleEdit('paternalLeave')">Edit</button></td>
+        </tr>
+        <tr>
+          <td>Maternal Leave</td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('maternalLeave', maternalLeave)"
+            [(ngModel)]="maternalLeave"
+              [disabled]="!isEditing['maternalLeave']" />
+          </td>
+          <td>
+            <input class="text-center" type="number" [(ngModel)]="maternalLeaveSpend"
+              [disabled]="!isEditing['maternalLeaveSpend']" />
+          </td>
+          <td><button class="btn edit-button" (click)="toggleEdit('maternalLeave')">Edit</button></td>
+        </tr>
+        <tr>
+          <td>Matrimonial Leave</td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('matrimonialLeave', matrimonialLeave)"
+            (change)="onChange('casualLeave', casualLeave)"[(ngModel)]="matrimonialLeave"
+              [disabled]="!isEditing['matrimonialLeave']" />
+          </td>
+          <td>
+            <input class="text-center" type="number" [(ngModel)]="matrimonialLeaveSpend"
+              [disabled]="!isEditing['matrimonialLeaveSpend']" />
+          </td>
+          <td><button class="btn edit-button" (click)="toggleEdit('matrimonialLeave')">Edit</button></td>
+        </tr>
+        <tr>
+          <td>Pilgrimage Leave</td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('pilgrimageLeave', pilgrimageLeave)"
+            [(ngModel)]="pilgrimageLeave"
+              [disabled]="!isEditing['pilgrimageLeave']" />
+          </td>
+          <td>
+            <input class="text-center" type="number" [(ngModel)]="pilgrimageLeaveSpend"
+              [disabled]="!isEditing['pilgrimageLeaveSpend']" />
+          </td>
+          <td><button class="btn edit-button" (click)="toggleEdit('pilgrimageLeave')">Edit</button></td>
+        </tr>
+        <tr>
+          <td>Alternative Leave</td>
+          <td>
+            <input class="text-center" type="number" (change)="onChange('alternativeLeave', alternativeLeave)"
+            [(ngModel)]="alternativeLeave"
+              [disabled]="!isEditing['alternativeLeave']" />
+          </td>
+          <td>
+            <input class="text-center" type="number" [(ngModel)]="alternativeLeaveSpend"
+              [disabled]="!isEditing['alternativeLeaveSpend']" />
+          </td>
+          <td><button class="btn edit-button" (click)="toggleEdit('alternativeLeave')">Edit</button></td>
+        </tr>
+      </tbody>
+
+    </table>
+
+
+    <!-- Additional content -->
+    <div class="button-group">
+      <button class="btn btn-save" [disabled]="!saveButtonEnabled" (click)="saveChanges()">Save</button>
+      <button class="btn btn-reset" (click)="resetForm()">Reset</button>
+      <button class="btn btn-close" (click)="closeModal()">Close</button>
+    </div>
+
+
+  </div>
+</div>
+<div *ngIf="isConfirmationVisible" class="modal-container modal-overlay">
+  <div class="modal-content-confirm">
+
+    <h2>Change Confirmation</h2>
+    <p class="confirmation-message">
+      Are you sure you want to adjust leave?
+    </p>
+    <div class="checkbox-container">
+      <div class="checkbox-wrapper">
+        <input type="checkbox" id="confirmCheckbox" class="checkbox-below" (change)="toggleConfirmButton($event)">
+        <label for="confirmCheckbox">I confirm the adjustment</label>
+      </div>
+    </div>
+    <div class="button-container">
+      <button class="button confirm-button" (click)="confirmSave()" [disabled]="!isConfirmChecked">Yes</button>
+      <button class="button cancel-button" (click)="cancelSave()">No</button>
+    </div>
+  </div>
+</div>

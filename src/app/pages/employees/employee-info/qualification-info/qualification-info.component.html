@@ -1,0 +1,61 @@
+<div class="row">
+  <form [formGroup]="qualificationInfoForm" (ngSubmit)="onSubmit()" #qualificationForm="ngForm">
+    <div class="col-lg-12">
+      <nb-card>
+        <nb-card-body>
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Qualification Title <span style="color: red;">*</span></label>
+                <input type="text" nbInput fullWidth formControlName="qualificationTitle"
+                       placeholder="Qualification Title" required>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Certification Number</label>
+                <input type="text" nbInput fullWidth formControlName="certificationNumber"
+                       placeholder="Certification Number">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Name of Institute</label>
+                <input type="text" nbInput fullWidth formControlName="institute" placeholder="Name of Institute">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Duration</label>
+                <input type="text" nbInput fullWidth formControlName="duration" placeholder="Duration">
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="inputWebsite" class="label">Certification File</label>
+                <input nbInput type="file" formControlName="certificationFile"
+                       (change)="handleFileInput($event.target.files)" [required]="true" fullWidth>
+              </div>
+            </div>
+          </div>
+          <button type="submit" nbButton [disabled]="qualificationForm.invalid">Submit</button>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </form>
+</div>
+
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card>
+      <nb-card-header class="info-header">
+        Extra Qualification Information
+      </nb-card-header>
+      <ng2-smart-table
+        class="smart-table"
+        [settings]="settings"
+        [source]="source">
+      </ng2-smart-table>
+    </nb-card>
+  </div>
+</div>

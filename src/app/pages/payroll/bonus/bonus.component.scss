@@ -1,0 +1,44 @@
+.file-btn {
+  //border: solid;
+  display: flex;
+  margin-top: 12%;
+  position: relative;
+  justify-content: flex-end;
+}
+
+.file-btn-download {
+  //border: solid;
+  margin-left: -8%;
+  display: flex;
+  margin-top: 12%;
+  position: relative;
+  justify-content: flex-start;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.7%;
+}
+
+.fixed-column {
+  width: 10%;
+}
+
+.department-col {
+  width: 17rem;
+}
+.add-button {
+  float: right;
+  font-weight: 500;
+  background: red;
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .add-button{
+    float: none !important;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+}

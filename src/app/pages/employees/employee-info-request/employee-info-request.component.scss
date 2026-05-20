@@ -1,0 +1,54 @@
+.form-employee {
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/*:host deep/ ng2-smart-table table tr {
+  //background: white!important;
+  border: none;
+  border-bottom: 1px solid #edf1f7;
+}
+
+:host deep/ ng2-smart-table table tr td {
+  border: none;
+  text-align: center;
+}
+
+:host deep/ ng2-smart-table thead > tr {
+  text-align: center;
+}
+
+:host deep/ ng2-smart-table thead > tr > td {
+  background-color: #fff;
+}
+
+:host deep/ ng2-smart-table thead > tr > th {
+  font-weight: bold !important;
+  background-color: #f7f9fc;
+}*/
+
+.info-header {
+  text-align: center;
+  color: #8f9bb3;
+  text-transform: uppercase;
+}
+
+nb-card.size-large {
+  height: auto;
+}
+
+.tab-dropdown {
+  display: none;
+  margin-bottom: 10px;
+}
+
+/* Hide Nebular tab headers on small screens and show dropdown */
+@media (max-width: 768px) {
+  ::ng-deep nb-tabset .tabset {
+    display: none !important; /* hides the tab header bar */
+  }
+
+  .tab-dropdown {
+    display: block !important; /* shows dropdown */
+  }
+}

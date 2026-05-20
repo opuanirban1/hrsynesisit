@@ -1,0 +1,378 @@
+<form [formGroup]="basicEmployeeForm">
+  <nb-card>
+    <nb-card-body>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Official Phone Number</label>
+          <input class="form-control" [ngClass]="[isThisChange('officialPhoneNumber')?'red-solid-border':'']"
+                 formControlName="officialPhoneNumber"
+                 placeholder="Enter Official Phone Number">
+        </div>
+        <div class="col-md-6">
+          <label>Phone Number</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="phoneNumber"
+                 [ngClass]="[isThisChange('phoneNumber')?'red-solid-border':'']"
+                 placeholder="Enter Phone Number" required>
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['phoneNumber']?.invalid && basicEmployeeForm.controls['phoneNumber']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['phoneNumber'].errors['required']">
+              Contact Number is
+              required!
+            </p>
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['phoneNumber'].errors['maxlength']">
+              Maximum length
+              is {{basicEmployeeForm.controls['phoneNumber'].errors['maxlength']?.requiredLength}}
+            </p>
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['phoneNumber'].errors['pattern']">
+              Invalid Contact Number.
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Gender</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="gender" placeholder="Select Your Gender" required
+                     [ngClass]="[isThisChange('gender')?'red-solid-border':'']">
+            <nb-option *ngFor="let option of genders" [value]="option">{{option}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['gender']?.invalid && basicEmployeeForm.controls['gender']?.touched">
+            <p class="alert-message" [hidden]="!basicEmployeeForm.controls['gender'].errors['required']">
+              Gender is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Religion</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="religion" placeholder="Select Your religion"
+                     [ngClass]="[isThisChange('religion')?'red-solid-border':'']">
+            <nb-option *ngFor="let option of religions" [value]="option">{{option}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['religion']?.invalid && basicEmployeeForm.controls['religion']?.touched">
+            <p class="alert-message" [hidden]="!basicEmployeeForm.controls['religion'].errors['required']">
+              Religion is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Blood Group</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="bloodGroup" placeholder="Select Tour Blood Group" required
+                     [ngClass]="[isThisChange('bloodGroup')?'red-solid-border':'']">
+            <nb-option *ngFor="let option of bloodTypes" [value]="option">{{option}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['bloodGroup']?.invalid && basicEmployeeForm.controls['bloodGroup']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['bloodGroup'].errors['required']">
+              Blood Group is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Personal Email</label>
+          <input type="email" class="form-control" formControlName="personalEmail"
+                 placeholder="Enter Personal Email"
+                 [ngClass]="[isThisChange('personalEmail')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['personalEmail']?.invalid && basicEmployeeForm.controls['personalEmail']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['personalEmail'].errors['email']">
+              Please enter a valid email address!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Father's Name</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="fatherName"
+                 placeholder="Enter Father's Name"
+                 [ngClass]="[isThisChange('fatherName')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['fatherName']?.invalid && basicEmployeeForm.controls['fatherName']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['fatherName'].errors['required']">
+              Father's Name is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Mother's Name</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="motherName"
+                 placeholder="Enter Mother's Name"
+                 [ngClass]="[isThisChange('motherName')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['motherName']?.invalid && basicEmployeeForm.controls['motherName']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['motherName'].errors['required']">
+              Mother's Name is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Work Location</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="workLocation"
+                 placeholder="Enter Work Location"
+                 [ngClass]="[isThisChange('workLocation')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['workLocation']?.invalid && basicEmployeeForm.controls['workLocation']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['workLocation'].errors['required']">
+              Work Location is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>NID Number</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="nidNumber"
+                 placeholder="Enter NID Number" [ngClass]="[isThisChange('nidNumber')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['nidNumber']?.invalid && basicEmployeeForm.controls['nidNumber']?.touched">
+            <p class="alert-message" [hidden]="!basicEmployeeForm.controls['nidNumber'].errors['required']">
+              NID is
+              required!
+            </p>
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['nidNumber']?.errors['maxlength']">
+              Maximum length
+              is {{basicEmployeeForm.controls['nidNumber'].errors['maxlength']?.requiredLength}}
+            </p>
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['nidNumber'].errors['minlength']">
+              Minimum length
+              is {{basicEmployeeForm.controls['nidNumber'].errors['minlength']?.requiredLength}}
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Birth Place</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="birthPlace"
+                 placeholder="Enter Birth Place"
+                 [ngClass]="[isThisChange('birthPlace')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['birthPlace']?.invalid && basicEmployeeForm.controls['birthPlace']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['birthPlace'].errors['required']">
+              Birth Place is
+              required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Date Of Birth</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" fullWidth placeholder="Date Of Birth" [nbDatepicker]="dateOfBirth"
+                 formControlName="birthDate" required
+                 [ngClass]="[isThisChange('birthDate')?'red-solid-border':'']">
+          <nb-datepicker #dateOfBirth></nb-datepicker>
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['birthDate']?.invalid && basicEmployeeForm.controls['birthDate']?.touched">
+            <p class="alert-message" [hidden]="!basicEmployeeForm.controls['birthDate'].errors['required']">
+              Date Of Birth is
+              required!
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>eTin Number</label>
+          <input class="form-control" formControlName="tin"
+                 placeholder="Enter eTin Number" [ngClass]="[isThisChange('tin')?'red-solid-border':'']">
+        </div>
+        <div class="col-md-6">
+          <label>Marital Status</label>
+          <span class="text-danger">*</span>
+          <nb-select fullWidth formControlName="maritalStatus" placeholder="Select Marital Status" required
+                     [ngClass]="[isThisChange('maritalStatus')?'red-solid-border':'']">
+            <nb-option *ngFor="let option of maritalStatus" [value]="option">{{option}}</nb-option>
+          </nb-select>
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['maritalStatus']?.invalid && basicEmployeeForm.controls['maritalStatus']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['maritalStatus'].errors['required']">
+              Marital Status is
+              required!
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Nationality</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="nationality"
+                 [ngClass]="[isThisChange('nationality')?'red-solid-border':'']"
+                 placeholder="Enter Nationality">
+        </div>
+        <div class="col-md-6">
+          <label>Passport Number</label>
+          <input class="form-control" formControlName="passportNumber"
+                 [ngClass]="[isThisChange('passportNumber')?'red-solid-border':'']"
+                 placeholder="Enter Passport Number">
+        </div>
+      </div>
+      <div class="row input-container">
+        <div class="col-md-12">
+          <h5 class="section-title">Emergency Contact Information</h5>
+        </div>
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Emergency Contact Name</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="emergencyContactName"
+                 placeholder="Enter Emergency Contact Name"
+                 [ngClass]="[isThisChange('emergencyContactName')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['emergencyContactName']?.invalid && basicEmployeeForm.controls['emergencyContactName']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['emergencyContactName'].errors['required']">
+              Emergency Contact Name is required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Relationship</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="emergencyContactRelationship"
+                 placeholder="Enter Relationship"
+                 [ngClass]="[isThisChange('emergencyContactRelationship')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['emergencyContactRelationship']?.invalid && basicEmployeeForm.controls['emergencyContactRelationship']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['emergencyContactRelationship'].errors['required']">
+              Relationship is required!
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row input-container">
+        <div class="col-md-6">
+          <label>Mailing Address</label>
+          <span class="text-danger">*</span>
+          <textarea class="form-control" formControlName="emergencyContactAddress"
+                    placeholder="Enter Mailing Address"
+                    [ngClass]="[isThisChange('emergencyContactAddress')?'red-solid-border':'']"></textarea>
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['emergencyContactAddress']?.invalid && basicEmployeeForm.controls['emergencyContactAddress']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['emergencyContactAddress'].errors['required']">
+              Mailing Address is required!
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label>Mobile Number</label>
+          <span class="text-danger">*</span>
+          <input class="form-control" formControlName="emergencyContactMobile"
+                 placeholder="Enter Mobile Number"
+                 [ngClass]="[isThisChange('emergencyContactMobile')?'red-solid-border':'']">
+          <div class="alert-message"
+               *ngIf="basicEmployeeForm.controls['emergencyContactMobile']?.invalid && basicEmployeeForm.controls['emergencyContactMobile']?.touched">
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['emergencyContactMobile'].errors['required']">
+              Mobile Number is required!
+            </p>
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['emergencyContactMobile'].errors['maxlength']">
+              Maximum length is {{basicEmployeeForm.controls['emergencyContactMobile'].errors['maxlength']?.requiredLength}}
+            </p>
+            <p class="alert-message"
+               [hidden]="!basicEmployeeForm.controls['emergencyContactMobile'].errors['pattern']">
+              Invalid Mobile Number.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row input-container">
+        <div class="col-md-12" style="margin-top: 10px; display: flex; justify-content: end"
+             *ngIf="userRole === 'EMPLOYEE'|| isAdmin">
+          <button class="btn btn-submit" type="submit" [disabled]="isDisabled"
+                  (click)="onSubmit()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Save & Continue
+          </button>
+        </div>
+        <div class="col-md-12" style="margin-top: 10px; display: flex; justify-content: end"
+             *ngIf="status !== 'APPROVED' && (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN')">
+          <button class="btn verify-continue"
+                  *ngIf="status === STATUS.PENDING && approvalPermission.includes('VERIFY')"
+                  type="submit"
+                  (click)="approveAddressInformation()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Verify
+          </button>
+          <button class="btn reject-continue"
+                  *ngIf="status === STATUS.PENDING && approvalPermission.includes('VERIFY')"
+                  type="submit"
+                  (click)="openRejectModel()"
+          >
+            <nb-icon icon="close-circle-outline"></nb-icon>
+            Reject
+          </button>
+
+          <p *ngIf="(status===STATUS.VERIFY || status===STATUS.APPROVED)&& (approvalPermission.includes('VERIFY') || approvalPermission.includes('APPROVE'))"
+             class="p-style"> Employee basic information is already {{getStatusPastTense()}}</p>
+          <button class="btn verify-continue"
+                  *ngIf="status === STATUS.VERIFY && approvalPermission.includes('APPROVE')"
+                  type="submit"
+                  (click)="approveAddressInformation()">
+            <nb-icon icon="checkmark-circle-2-outline"></nb-icon>
+            Approve
+          </button>
+        </div>
+      </div>
+
+    </nb-card-body>
+  </nb-card>
+</form>
+<div class="custom-modal" *ngIf="isModalOpenForReject">
+  <div class="custom-modal-content-reject">
+              <span style="margin-bottom: 5px" class="close-modal" (click)="rejectEmployeeBasicInformation()"><nb-icon
+                icon="checkmark-outline"></nb-icon></span>
+    <span class="close-modal" (click)="closeModalForReject()"><nb-icon icon="close-outline"></nb-icon></span>
+    <textarea [(ngModel)]="rejectedReason" class="form-control"
+              placeholder="Enter Reason of Rejection"
+    ></textarea>
+    <div class="alert-message"
+         *ngIf="rejectedReason!==null">
+      <p>
+        Rejected reason is
+        required!
+      </p>
+    </div>
+  </div>
+</div>

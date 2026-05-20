@@ -1,0 +1,34 @@
+.pale-button {
+  background-color: #f0f0f0;
+  color: #ccc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.header-btn {
+  background: #15c0c5 !important;
+  color: white !important;
+  float: right;
+}
+.editDiv{
+  width: 100%; display: flex; justify-content: end;
+}
+.editBtn{
+  background:#00d68f !important; color: white !important;
+}
+
+.editBtn:disabled {
+  background-color: white !important;
+  color: #9d9d9d !important;
+  border: 2px solid #9d9d9d !important;
+  transition-duration: 0.2s !important;
+}
+
+@media screen and (min-width: 299px) and (max-width: 576px) {
+  .header-btn {
+    float: left;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+}

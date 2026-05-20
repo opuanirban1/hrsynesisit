@@ -1,0 +1,68 @@
+.chart-work-location {
+  display: block;
+  width: 100%;
+  height: 400px;
+}
+
+
+@media (max-width: 1399px){
+  .chart-work-location {
+    height: 290px !important;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1700px){
+  .chart-work-location {
+    height: 380px !important;
+  }
+}
+
+@media (min-width: 1701px) {
+  .chart-work-location {
+    height: 420px !important;
+  }
+}
+
+@media (min-width: 1800px) {
+  .chart-work-location {
+    height: 410px !important;
+  }
+}
+
+/* Additional Responsive Media Queries */
+@media (max-width: 1200px) {
+  .chart-work-location {
+    height: 350px !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .chart-work-location {
+    height: 300px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-work-location {
+    height: 250px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .chart-work-location {
+    height: 200px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-work-location {
+    height: 180px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .chart-work-location {
+    height: 160px !important;
+  }
+}
+

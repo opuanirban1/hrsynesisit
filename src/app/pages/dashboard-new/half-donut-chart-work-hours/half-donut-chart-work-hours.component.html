@@ -1,0 +1,19 @@
+<div class="chart">
+    <chart [type]="type" [data]="data" [options]="options">
+
+    </chart>
+
+    <!-- Needle (indicator) -->
+
+    <div class="needle" [style.transform]="'rotate(' + getNeedleRotation() + 'deg)'">
+
+    </div>
+    <div style="margin-top: 20px">
+      <label style="float: left; margin-left: 8%;">0hr</label>
+      <label style="padding-left: 35%">{{attendanceDurationCountInfo.presentHours}}hr</label>
+      <label style="float: right; margin-right: 8%;">{{attendanceDurationCountInfo.requiredWorkingHours}}hr</label>
+    </div>
+</div>
+
+
+

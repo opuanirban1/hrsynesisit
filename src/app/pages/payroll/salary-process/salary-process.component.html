@@ -1,0 +1,85 @@
+<div class="row">
+  <div class="col-lg-12">
+    <nb-card class="card">
+      <nb-card-header class="card-title">Salary Process</nb-card-header>
+      <nb-card-body>
+        <form [formGroup]="salaryProcessForm" class="row" style="display: flex; align-items: center;">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Month: </label>
+              <nb-select formControlName="month" fullWidth placeholder="Month">
+                <nb-option value="1">January</nb-option>
+                <nb-option value="2">February</nb-option>
+                <nb-option value="3">March</nb-option>
+                <nb-option value="4">April</nb-option>
+                <nb-option value="5">May</nb-option>
+                <nb-option value="6">June</nb-option>
+                <nb-option value="7">July</nb-option>
+                <nb-option value="8">August</nb-option>
+                <nb-option value="9">September</nb-option>
+                <nb-option value="10">October</nb-option>
+                <nb-option value="11">November</nb-option>
+                <nb-option value="12">December</nb-option>
+              </nb-select>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Year: </label>
+              <input nbInput fullWidth placeholder="Year"
+                     formControlName="year" required>
+            </div>
+          </div>
+
+<!--          <div class="col-md-3">-->
+<!--            <div class="form-group">-->
+<!--              <label>Deduction Type: </label>-->
+<!--              <nb-select formControlName="type" fullWidth placeholder="Select Deduction Type">-->
+<!--                <nb-option value="1">Hourly</nb-option>-->
+<!--                <nb-option value="2">Minute</nb-option>-->
+<!--                <nb-option value="3">Not Applicable</nb-option>-->
+<!--              </nb-select>-->
+<!--            </div>-->
+<!--          </div>-->
+
+          <div class="col-md-4 btn-row">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+              <span class="file-btn">
+                <button (click)="processSalary()" nbButton status="primary" appearance="outline" shape="rectangle"
+                        size="small" class="add-button"><nb-icon
+                  icon="repeat-outline"></nb-icon>Process</button></span>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-group">
+              <span class="file-btn-download">
+                <button (click)="onClickDownload()" nbButton status="success"
+                        appearance="outline" shape="rectangle"
+                        size="small" class="add-button"><nb-icon
+                  icon="download-outline"></nb-icon>Download</button></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>
+
+<div *ngIf="salaryRecordList" class="row">
+  <div class="col-lg-12">
+    <nb-card class="card">
+      <nb-card-header class="card-title">Salary Records</nb-card-header>
+      <nb-card-body>
+        <ng2-smart-table (rowSelect)="onRowSelect($event)" class="smart-table" [settings]="settings"
+                         [source]="salaryRecordList">
+        </ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </div>
+</div>

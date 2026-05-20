@@ -1,0 +1,176 @@
+<div class="row">
+  <div class="col-12">
+    <nb-card *ngIf="showLoanRequestForm" class="card">
+      <nb-card-header>
+        <div class="row">
+          <div class="col-lg-4">Loan Application Form</div>
+          <div style=" display: flex; justify-content: end; margin-left: 8%;" class="col-lg-7">
+            <button *ngIf="showLoanRequestForm" nbButton status="danger"
+                    size="small"
+                    appearance="outline"
+                    (click)="onPressLoanRequest()">
+              <nb-icon
+                icon="close-circle-outline"></nb-icon>
+              Cancel Form
+            </button>
+          </div>
+        </div>
+
+      </nb-card-header>
+      <nb-card-body>
+        <form [formGroup]="loanProcessForm">
+          <div class="row">
+
+            <div class="col-sm-3">
+              <div class="form-group">
+                <label for="employeeId" class="label">Employee ID</label>
+                <input (input)="getEmployeeById($event.target.value)" id="employeeId" nbInput fullWidth
+                       placeholder="Employee ID" formControlName="employeeId"
+                       required>
+              </div>
+            </div>
+
+            <div class="col-sm-3">
+              <div class="form-group">
+                <label for="employeeName" class="label">Employee Name</label>
+                <input id="employeeName" nbInput fullWidth placeholder="Employee Name" formControlName="employeeName"
+                       required disabled>
+              </div>
+            </div>
+
+            <div class="col-sm-3">
+              <div class="form-group">
+                <label for="designation" class="label">Designation</label>
+                <input id="designation" nbInput fullWidth placeholder="Designation" formControlName="designation"
+                       required disabled>
+              </div>
+            </div>
+
+            <div class="col-sm-3">
+              <div class="form-group">
+                <label for="department" class="label">Department</label>
+                <input id="department" nbInput fullWidth placeholder="Department" formControlName="department"
+                       required disabled>
+              </div>
+            </div>
+
+          </div>
+          <nb-card style="margin: 2rem 0.2rem;" class="card">
+
+            <nb-card-header>
+              <div class="row">
+                <div class="col-lg-4">Loan Application Form</div>
+                <div style=" display: flex; justify-content: end; margin-left: 8%;" class="col-lg-7">
+                  <button nbButton status="success"
+                          size="small"
+                          appearance="outline"
+                          (click)="onSubmit()">
+                    <nb-icon
+                      icon="checkmark-outline"></nb-icon>
+                    Submit
+                  </button>
+                </div>
+              </div>
+            </nb-card-header>
+
+
+            <nb-card-body>
+              <div class="row">
+                <div class="row">
+                  <div class="col-sm-4">
+                    <div class="form-group">
+                      <label for="amount" class="label">Amount</label>
+                      <input (input)="adjustInstallments()" type="number" id="amount" nbInput fullWidth
+                             placeholder="Amount" formControlName="amount"
+                             required>
+                    </div>
+                  </div>
+
+                  <div class="col-sm-4">
+                    <div class="form-group">
+                      <label for="noOfInstallments" class="label">No of Installments</label>
+                      <input (input)="adjustInstallments()" type="number" id="noOfInstallments" nbInput fullWidth
+                             placeholder="No of Installments"
+                             formControlName="noOfInstallments"
+                             required>
+                    </div>
+                  </div>
+
+                  <div class="col-sm-4">
+                    <div class="form-group">
+                      <label for="monthlyIns" class="label">Payable amount per month</label>
+                      <input type="number" id="monthlyIns" nbInput fullWidth placeholder="Monthly Installments"
+                             formControlName="monthlyIns"
+                             required disabled>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row" style="width: 100%">
+                  <div class="col-sm-4">
+                    <div class="form-group">
+                      <label for="adjustMonth" class="label">Starting Adjusting Month</label>
+                      <nb-select formControlName="adjustMonth" fullWidth placeholder="Starting Adjusting Month">
+                        <nb-option value="1">January</nb-option>
+                        <nb-option value="2">February</nb-option>
+                        <nb-option value="3">March</nb-option>
+                        <nb-option value="4">April</nb-option>
+                        <nb-option value="5">May</nb-option>
+                        <nb-option value="6">June</nb-option>
+                        <nb-option value="7">July</nb-option>
+                        <nb-option value="8">August</nb-option>
+                        <nb-option value="9">September</nb-option>
+                        <nb-option value="10">October</nb-option>
+                        <nb-option value="11">November</nb-option>
+                        <nb-option value="12">December</nb-option>
+                      </nb-select>
+                    </div>
+                  </div>
+
+                  <div class="col-sm-4">
+                    <div class="form-group">
+                      <label for="noOfInstallments" class="label">Year</label>
+                      <input type="number" id="year" nbInput fullWidth
+                             placeholder="Year"
+                             formControlName="year"
+                             required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </nb-card-body>
+          </nb-card>
+        </form>
+
+      </nb-card-body>
+    </nb-card>
+
+
+    <nb-card class="card">
+
+      <nb-card-header>
+        <div class="row">
+          <div class="col-md-6">Loan Application Form</div>
+          <div class="col-md-6">
+            <button *ngIf="!showLoanRequestForm" nbButton status="info"
+                    size="small"
+                    appearance="outline" class="loan-request"
+                    (click)="onPressLoanRequest()">
+              <nb-icon icon="arrow-upward-outline"></nb-icon>
+              Loan Request
+            </button>
+          </div>
+        </div>
+
+      </nb-card-header>
+      <nb-card-body>
+        <ng2-smart-table [settings]="settings" [source]="loanList">
+        </ng2-smart-table>
+      </nb-card-body>
+
+    </nb-card>
+
+  </div>
+</div>
+
